@@ -105,7 +105,7 @@ export default defineComponent({
 				Session.set('projectId','')
 				Session.set('token', res.data.data.accessToken);
 				Session.set('sign',res.data.data.id)
-				await initFrontEndControlRoutes();
+				// await initBackEndControlRoutes();
 				signInSuccess();
 			}else{
 				state.loading.signIn = false
