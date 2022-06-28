@@ -13,7 +13,7 @@ import { NextLoading } from '/@/utils/loading';
 export async function initFrontEndControlRoutes() {
 	if (window.nextLoading === undefined) NextLoading.start();
 	if (!Session.get('token')) return false;
-	useUserInfo(pinia).setUserInfos();
+	// useUserInfo(pinia).setUserInfos();
 	await setAddRoute();
 	await setFilterMenuAndCacheTagsViewRoutes();
 }

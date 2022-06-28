@@ -136,7 +136,6 @@ export default defineComponent({
 				.catch(() => {});
 		};
 		const handleSearch = () => {
-			debugger
 			initTableData()
 		}
 		// 分页改变

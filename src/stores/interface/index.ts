@@ -10,7 +10,8 @@ export interface UserInfosState {
 	roles: string[];
 	time: number;
 	userName: string;
-	sign:string;
+	uid:string;
+	projectId:string;
 }
 export interface UserInfosStates {
 	userInfos: UserInfosState;
@@ -39,6 +40,14 @@ export interface RoutesListState {
 	isColumnsMenuHover: Boolean;
 	isColumnsNavHover: Boolean;
 	projectId:string,
+}
+
+export interface loginInfoState {
+	loginUser:{
+		projectId:string,
+		token:string,
+		uid:string,
+	}
 }
 
 // 布局配置
