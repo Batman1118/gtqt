@@ -12,6 +12,7 @@ export const useRoutesList = defineStore('routesList', {
 		routesList: [],
 		isColumnsMenuHover: false,
 		isColumnsNavHover: false,
+		projectId:'',
 	}),
 	actions: {
 		async setRoutesList(data: Array<string>) {

@@ -87,7 +87,6 @@ router.beforeEach(async (to, from, next) => {
 			const storesRoutesList = useRoutesList(pinia);
 			const { routesList } = storeToRefs(storesRoutesList);
 			if (routesList.value.length === 0) {
-				debugger
 					// 后端控制路由：路由数据初始化，防止刷新时丢失
 				await initBackEndControlRoutes();
 					// 动态添加路由：防止非首页刷新时跳转回首页的问题
