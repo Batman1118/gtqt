@@ -101,7 +101,7 @@ export default defineComponent({
 				userInfo.setUserInfos(res.data.data)
 				Session.set('token', res.data.data.accessToken);
 				Session.set('projectId','');
-				Session.set('uid',res.data.data.id);
+				Session.set('uid',res.data.data.uid);
 				await initBackEndControlRoutes();
 				signInSuccess();
 			}else{

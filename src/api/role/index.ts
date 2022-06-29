@@ -8,5 +8,19 @@ export function useRoleApi() {
                 method: 'post',
             });
         },
+        addRole: (data: object) => {
+            return request({
+                url: `/role/add`,
+                method: 'post',
+                data:data
+            });
+        },
+        modRole: (data: object) => {
+            return request({
+                url: `/role/mod`,
+                method: 'post',
+                data:data
+            });
+        },
     };
 }

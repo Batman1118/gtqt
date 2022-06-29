@@ -28,12 +28,12 @@ export function useMenuApi() {
 				data:value
 			});
 		},
-		// getMenuTest: (params?: string) => {
-		// 	return request({
-		// 		url: '/gitee/lyt-top/vue-next-admin-images/raw/master/menu/testMenu.json',
-		// 		method: 'get',
-		// 		params,
-		// 	});
-		// },
+		deleteMenu: (value?: object) => {
+			return request({
+				url: `/menu/del`,
+				method: 'post',
+				data:value,
+			});
+		},
 	};
 }

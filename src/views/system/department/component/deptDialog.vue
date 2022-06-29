@@ -90,8 +90,8 @@ export default defineComponent({
 					struct:[]
 				}
 			}else{
-				state.title = '编辑部门'
-				state.departmentForm = value
+				state.title = '修改部门'
+				state.departmentForm = JSON.parse(JSON.stringify(value))
 			}
 		};
 		// 关闭弹窗
@@ -113,11 +113,11 @@ export default defineComponent({
 				if(res.data.code === '200'){
 					ElMessage({
 						type:'success',
-						message:'菜单新增成功',
+						message:'部门新增成功',
 						duration:2000
 					})
 					closeDialog();
-					context.emit('getMenuList')
+					context.emit('getDepartmentList')
 				}else{
 					ElMessage({
 						type:'warning',
@@ -129,11 +129,11 @@ export default defineComponent({
 				if(res.data.code === '200'){
 					ElMessage({
 						type:'success',
-						message:'菜单修改成功',
+						message:'部门修改成功',
 						duration:2000
 					})
 					closeDialog();
-					context.emit('getMenuList')
+					context.emit('getDepartmentList')
 				}else{
 					ElMessage({
 						type:'warning',
