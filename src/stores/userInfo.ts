@@ -21,6 +21,7 @@ export const useUserInfo = defineStore('userInfo', {
 	}),
 	actions: {
 		async setUserInfos(value: any) {
+			debugger
 			this.userInfos.userName = value.username
 			this.userInfos.uid = value.id
 			this.userInfos.roles = value.role

@@ -91,6 +91,7 @@ export default defineComponent({
 				}
 			}else{
 				state.title = '编辑部门'
+				state.departmentForm = value
 			}
 		};
 		// 关闭弹窗
