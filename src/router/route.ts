@@ -69,7 +69,15 @@ export const staticRoutes: Array<RouteRecordRaw> = [
 	{
 		path: '/login',
 		name: 'login',
-		component: () => import('/@/views/login/index.vue'),
+		component: () => import('/@/views/loginPage/loginPage.vue'),
+		meta: {
+			title: '登录',
+		},
+	},
+	{
+		path: '/homeMenu',
+		name: 'homeMenu',
+		component: () => import('/@/views/homeMenu/homeMenu.vue'),
 		meta: {
 			title: '登录',
 		},
