@@ -82,7 +82,8 @@ export default defineComponent({
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background-image: radial-gradient(at center, #0075c3, #000b61);
+	background: url("../../assets/loginPage/login-bg.jpg") no-repeat center;
+	/*background-image: radial-gradient(at center, #0075c3, #000b61);*/
 
 	canvas {
 		display: block;
@@ -113,7 +114,7 @@ export default defineComponent({
 		.loginContL{
 			font-size: 48px;
 			font-weight: bold;
-			padding-top: 20px;
+			padding-top: 80px;
 			margin-right: 30px;
 
 			.apTitleT{
