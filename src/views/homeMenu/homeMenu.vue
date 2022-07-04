@@ -94,11 +94,7 @@ export default defineComponent({
 			Session.set('projectId',value)
 			userInfos.value.projectId = value
 			await initBackEndControlRoutes();
-			router.push('/layoutPage')
-		};
-		//点击进入特殊作业
-		const toSpecialWorkSys = () => {
-			router.push('/layoutPage');
+			router.push('/home')
 		};
 		// 页面加载时
 		onMounted(() => {
@@ -111,7 +107,6 @@ export default defineComponent({
 			loginIconTwo,
 			getThemeConfig,
 			renderMenu,
-			toSpecialWorkSys,
 			...toRefs(state),
 		};
 	},

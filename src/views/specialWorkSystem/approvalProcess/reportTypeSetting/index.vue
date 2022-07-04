@@ -1,5 +1,6 @@
 <template>
 	<div class="home-container">
+		<el-scrollbar height="100%">
 		<el-row>
 			<el-button type="primary" size="large" @click="addReport">新建上报类型</el-button>
 		</el-row>
@@ -43,6 +44,7 @@
 				</el-form-item>
 			</el-form>
 		</el-dialog>
+		</el-scrollbar>
 	</div>
 </template>
 
@@ -135,6 +137,7 @@
 <style scoped lang="scss">
 	$homeNavLengh: 8;
 	.home-container {
+		height: 100%;
 		overflow: hidden;
 		padding: 80px;
 		.el-row{

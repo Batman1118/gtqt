@@ -1,5 +1,6 @@
 <template>
 	<div class="home-container">
+		<el-scrollbar height="100%">
 		<el-row>
 			<el-col :span="6">
 				<div class="grid-content topInfo">
@@ -89,6 +90,7 @@
 			</el-row>
 			<div ref="myChart" style="width: 100%;height:400px;"></div>
 		</el-dialog>
+		</el-scrollbar>
 	</div>
 </template>
 
@@ -427,8 +429,9 @@
 <style scoped lang="scss">
 	$homeNavLengh: 8;
 	.home-container {
+		height: 100%;
 		overflow: hidden;
-		padding: 20px 40px;
+		padding: 40px;
 		.el-row{
 			margin-bottom: 20px;
 		}
