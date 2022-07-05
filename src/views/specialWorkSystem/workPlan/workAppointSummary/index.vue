@@ -66,7 +66,7 @@
 							v-model="dateRange"
 							type="daterange"
 							unlink-panels
-							range-separator="To"
+							range-separator="至"
 							start-placeholder="Start date"
 							end-placeholder="End date"
 							:shortcuts="shortcuts"
@@ -442,7 +442,7 @@
 		.el-col{
 			display: flex;
 			align-items: center;
-			margin: 40px 0;
+			margin: 20px 0;
 		}
 		.grid-content{
 			display: flex;
