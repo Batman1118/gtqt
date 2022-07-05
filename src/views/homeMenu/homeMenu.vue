@@ -94,7 +94,7 @@ export default defineComponent({
 			Session.set('projectId',value)
 			userInfos.value.projectId = value
 			await initBackEndControlRoutes();
-			router.push('/layoutPage')
+			router.push('/home')
 		};
 		//点击进入特殊作业
 		const toSpecialWorkSys = () => {

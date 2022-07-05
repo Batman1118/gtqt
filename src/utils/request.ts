@@ -3,7 +3,9 @@ import { ElMessage, ElMessageBox } from 'element-plus';
 import { Session } from '/@/utils/storage';
 import {useUserInfo} from "/@/stores/userInfo";
 import {storeToRefs} from "pinia";
+import JSONbig from 'json-bigint'
 
+// var jsonBig = require('json-bigint')({ "storeAsString": true });
 // 配置新建一个 axios 实例
 const service = axios.create({
 	baseURL: import.meta.env.VITE_API_URL as any,
@@ -28,6 +30,22 @@ service.interceptors.request.use(
 	}
 );
 
+service.defaults.transformResponse = [
+    function(data) {
+
+        try {
+            // 正常同通过return JSON.parse(data)对数据进行转换
+            // 但是转化完成的数据可能超出安全数据长度
+            // 因此我们定制使用第三包来转化
+            return JSONbig.parse(data)
+        } catch (err) {
+            console.log(err);
+            // 转换失败返回一个空对象
+            return {}
+        }
+    }
+]
+
 service.interceptors.response.use(
 
 	(response) => {
@@ -37,7 +55,7 @@ service.interceptors.response.use(
 			window.location.href = '/'
 			return Promise.reject(response)
 		}
-		// if(response.data.code && response.data.code !== '200'){
+		// if(response.data.code && response.data.code !== '200'){		
 			return Promise.resolve(response)
 		// }
 		// Session.clear()

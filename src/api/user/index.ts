@@ -23,5 +23,11 @@ export function userApi() {
                 data:data
             });
         },
+        getUserLByDepartment: (depId : number | null) => {
+            return request({
+                url: `/account/dep/list?depId=${depId}`,
+                method: 'get',
+            });
+        },
     };
 }

@@ -30,5 +30,11 @@ export function productionDeviceApi() {
                 data:data
             });
         },
+        getAllProductionDeviceList: () => {
+            return request({
+                url: `/prevent/device/select/listDevices`,
+                method: 'post',
+            });
+        },
     }
 }

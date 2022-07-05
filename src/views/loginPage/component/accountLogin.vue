@@ -66,8 +66,8 @@ export default defineComponent({
 		const state = reactive({
 			isShowPassword: false,
 			ruleForm: {
-				username: 'admin',
-				password: '123456',
+				username: '',
+				password: '',
 			},
 			loading: {
 				signIn: false,

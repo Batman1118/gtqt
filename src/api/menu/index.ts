@@ -35,5 +35,11 @@ export function useMenuApi() {
 				data:value,
 			});
 		},
+		getProjectList: () => {
+			return request({
+				url: `/project/list`,
+				method: 'post',
+			});
+		},
 	};
 }

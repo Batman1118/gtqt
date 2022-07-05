@@ -146,6 +146,20 @@
 					})
 				}
 			};
+
+			const getProjectList = async () => {
+				let res = await useMenuApi().getProjectList()
+				if(res.data.code === '200'){
+					state.menuTableData = res.data.data
+					if(Session.get('projectId') == state.projectId) await initBackEndControlRoutes()
+				}else{
+					ElMessage({
+						type:'warning',
+						message:res.data.msg
+					})
+				}
+			};
+
 			onMounted( () => {
 				getMenuList()
 			});
