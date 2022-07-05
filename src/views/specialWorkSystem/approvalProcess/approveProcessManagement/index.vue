@@ -231,7 +231,6 @@
 		.el-row{
 			display: flex;
 			align-items: center;
-			margin-bottom: 20px;
 			&:last-child {
 				margin-bottom: 0;
 			}
@@ -271,6 +270,7 @@
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
+				margin-bottom: 20px;
 				.mainCardBtn{
 					margin: 0;
 				}
