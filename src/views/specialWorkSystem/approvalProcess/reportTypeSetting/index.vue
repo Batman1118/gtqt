@@ -1,6 +1,7 @@
 <template>
 	<div class="home-container">
 		<el-scrollbar height="100%">
+		<div class="homeCard">
 		<el-row>
 			<el-button type="primary" size="large" @click="addReport">新建上报类型</el-button>
 		</el-row>
@@ -20,6 +21,7 @@
 				</el-table-column>
 			</el-table>
 		</el-row>
+		</div>
 		<el-dialog v-model="dialogAddForm" title="新建上报类型" @close="dialogColse">
 			<el-form :model="reportForm" label-width="120px" ref="ruleFormRef" :rules="addRules">
 				<el-form-item label="上报数据类型" prop="type">
@@ -184,9 +186,14 @@
 	$homeNavLengh: 8;
 	.home-container {
 		height: 100%;
-		background: #fff;
 		overflow: hidden;
-		padding: 40px;
+		padding: 20px;
+		.homeCard{
+			width: 100%;
+			padding: 20px;
+			background: #fff;
+			border-radius: 4px;
+		}
 		.el-row{
 			margin-bottom: 20px;
 		}
