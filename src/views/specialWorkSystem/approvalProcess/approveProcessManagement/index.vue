@@ -226,6 +226,7 @@
 	.home-container {
 		height: 100%;
 		overflow: hidden;
+		background: #fff;
 		padding: 40px;
 		.el-row{
 			display: flex;

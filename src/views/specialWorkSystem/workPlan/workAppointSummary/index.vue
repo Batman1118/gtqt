@@ -430,6 +430,7 @@
 	$homeNavLengh: 8;
 	.home-container {
 		height: 100%;
+		background: #fff;
 		overflow: hidden;
 		padding: 40px;
 		.el-row{
