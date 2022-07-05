@@ -96,10 +96,10 @@ export default defineComponent({
 			await initBackEndControlRoutes();
 			router.push('/home')
 		};
-		//点击进入特殊作业
-		const toSpecialWorkSys = () => {
-			router.push('/layoutPage');
-		};
+		// //点击进入特殊作业
+		// const toSpecialWorkSys = () => {
+		// 	router.push('/layoutPage');
+		// };
 		// 页面加载时
 		onMounted(() => {
 			NextLoading.done();
@@ -111,7 +111,6 @@ export default defineComponent({
 			loginIconTwo,
 			getThemeConfig,
 			renderMenu,
-			toSpecialWorkSys,
 			...toRefs(state),
 		};
 	},
