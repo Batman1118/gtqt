@@ -7,39 +7,44 @@ import request from '/@/utils/request';
  * @method getMenuTest 获取后端动态路由菜单(test)
  */
 export function useMenuApi() {
-	return {
-		getMenuAdmin: (value?: string) => {
-			return request({
-				url: `/auth/menu?projectId= ${value}`,
-				method: 'post',
-			});
-		},
-		addMenu: (value?: object) => {
-			return request({
-				url: `/menu/add`,
-				method: 'post',
-				data:value
-			});
-		},
-		modMenu: (value?: object) => {
-			return request({
-				url: `/menu/mod`,
-				method: 'post',
-				data:value
-			});
-		},
-		deleteMenu: (value?: object) => {
-			return request({
-				url: `/menu/del`,
-				method: 'post',
-				data:value,
-			});
-		},
-		getProjectList: () => {
-			return request({
-				url: `/project/list`,
-				method: 'post',
-			});
-		},
-	};
+    return {
+        // v1
+        getMenuAdmin: (value?: string) => {
+            return request({
+                url: `/auth/menu?projectId= ${value}`,
+                method: 'post'
+            });
+        },
+        // v1
+        addMenu: (value?: object) => {
+            return request({
+                url: `/menu/add`,
+                method: 'post',
+                data: value
+            });
+        },
+        // v1
+        modMenu: (value?: object) => {
+            return request({
+                url: `/menu/mod`,
+                method: 'post',
+                data: value
+            });
+        },
+        // v1
+        deleteMenu: (value?: object) => {
+            return request({
+                url: `/menu/del`,
+                method: 'post',
+                data: value
+            });
+        },
+        // v1
+        getProjectList: () => {
+            return request({
+                url: `/project/list`,
+                method: 'post'
+            });
+        }
+    };
 }
