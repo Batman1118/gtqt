@@ -87,17 +87,14 @@
 	}
 	export default defineComponent({
 		name: 'hangLoadForm',
-		setup() {
+		props: {
+			hlForm: Object
+		},
+		setup(props) {
 			const userInfo = useUserInfo()
 			const { userInfos } = storeToRefs(userInfo);
 			const state  = reactive<stateType>({});
-			const hlForm = reactive({
-				hlDepartment: '',
-				hlApplyName: '',
-				hlLevel: '',
-				hlWeight: '',
-				hlToolsName: ''
-			})
+			const hlForm1 = reactive(props.hlForm)
 			const ruleFormRef = ref<FormInstance>()
 			const hlFormRules = reactive<FormRules>({
 				hlDepartment:[{required: true,message: '此处不可为空',trigger: 'blur'}],
@@ -114,7 +111,7 @@
 			};
 			return {
 				renderMenu,
-				hlForm,
+				hlForm1,
 				hlFormRules,
 				ruleFormRef,
 				...toRefs(state),

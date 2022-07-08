@@ -102,17 +102,14 @@
 	}
 	export default defineComponent({
 		name: 'dirtWorkForm',
-		setup() {
+		props:{
+			dwForm: Object
+		},
+		setup(props) {
 			const userInfo = useUserInfo()
 			const { userInfos } = storeToRefs(userInfo);
 			const state  = reactive<stateType>({});
-			const dwForm = reactive({
-				dwDepartment: '',
-				dwApplyName: '',
-				dwRange: '',
-				dwWay: '',
-				fileList: []
-			})
+			const dwForm1 = reactive(props.dwForm)
 			const ruleFormRef = ref<FormInstance>()
 			const dwFormRules = reactive<FormRules>({
 				dwDepartment:[{required: true,message: '此处不可为空',trigger: 'blur'}],
@@ -161,7 +158,7 @@
 			};
 			return {
 				renderMenu,
-				dwForm,
+				dwForm1,
 				dwFormRules,
 				ruleFormRef,
 				fileList,
