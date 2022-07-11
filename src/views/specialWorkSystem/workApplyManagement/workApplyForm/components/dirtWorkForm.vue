@@ -1,6 +1,6 @@
 <template>
 	<div class="comp-container">
-		<el-form :model="dwForm" label-width="180px" :rules="dwFormRules" ref="ruleFormRef">
+		<el-form :model="dwForm" label-width="180px" :rules="dwFormRules" ref="dwRef">
 			<div class="homeCard">
 				<el-row>
 					<el-col :span="8">
@@ -110,7 +110,7 @@
 			const { userInfos } = storeToRefs(userInfo);
 			const state  = reactive<stateType>({});
 			const dwForm1 = reactive(props.dwForm)
-			const ruleFormRef = ref<FormInstance>()
+			const dwRef = ref<FormInstance>()
 			const dwFormRules = reactive<FormRules>({
 				dwDepartment:[{required: true,message: '此处不可为空',trigger: 'blur'}],
 				dwApplyName:[{required: true,message: '此处不可为空',trigger: 'blur'}],
@@ -150,6 +150,17 @@
 						() => false
 				)
 			}
+			const validateForm = async () => {
+				let flag = null
+				await dwRef.value.validate(valid=>{
+					if(valid){
+						flag = true
+					}else{
+						flag = false
+					}
+				})
+				return flag
+			}
 			// 折线图
 			const renderMenu = async (value: string) => {
 				Session.set('projectId',value)
@@ -160,8 +171,9 @@
 				renderMenu,
 				dwForm1,
 				dwFormRules,
-				ruleFormRef,
+				dwRef,
 				fileList,
+				validateForm,
 				handleRemove,
 				handlePreview,
 				handleExceed,
