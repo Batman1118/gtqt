@@ -3,16 +3,14 @@
 		<el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
 			<el-tab-pane label="申请中" name="Applying">
 				<el-scrollbar height="100%">
-					<el-row>
-						<div class="homeCard">
-							<el-col :span="12">
+					<el-row class="homeCard">
+							<el-col :span="8">
 								<div class="grid-content topInfo">
 									<el-input v-model="searchWord" placeholder="作业证名称"></el-input>
 									<el-button type="primary">查询</el-button>
 									<el-button plain>重置</el-button>
 								</div>
 							</el-col>
-						</div>
 					</el-row>
 					<div class="homeCard">
 						<div class="main-card">
@@ -22,7 +20,7 @@
 <!--									<el-button type="danger" :icon="Delete" size="default">删除</el-button>-->
 <!--									<el-button type="success" size="default">设置分类</el-button>-->
 								</el-col>
-								<el-button type="primary" :icon="Refresh" />
+								<el-button type="primary" :icon="Refresh" size="default"/>
 							</el-row>
 							<el-table
 									ref="multipleTableRef"

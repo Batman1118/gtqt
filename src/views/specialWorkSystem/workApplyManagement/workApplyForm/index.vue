@@ -2,10 +2,10 @@
 	<div class="home-container">
 		<el-scrollbar height="100%">
 		<el-form :model="form" label-width="150px" :rules="applyRules" ref="ruleFormRef2">
-<!--			<blind-panel-form :bpForm="form.addForm" ref="additionalForm"></blind-panel-form>-->
+			<blind-panel-form :bpForm="form.addForm" ref="additionalForm"></blind-panel-form>
 <!--			<cut-line-form :clForm="form.addForm" ref="additionalForm"></cut-line-form>-->
 <!--			<dirt-work-form :dwForm="form.addForm" ref="additionalForm"></dirt-work-form>-->
-			<fire-work-form :fwForm="form.addForm" ref="additionalForm"></fire-work-form>
+<!--			<fire-work-form :fwForm="form.addForm" ref="additionalForm"></fire-work-form>-->
 <!--			<hang-load-form :hlForm="form.addForm" ref="additionalForm"></hang-load-form>-->
 <!--			<high-work-form :hwForm="form.addForm" ref="additionalForm"></high-work-form>-->
 <!--			<limited-space-form :lsForm="form.addForm" ref="additionalForm"></limited-space-form>-->

@@ -1,27 +1,23 @@
 <template>
 	<div class="home-container">
 		<el-scrollbar height="100%">
-		<el-row>
-			<div class="homeCard">
-			<el-col :span="12">
+		<el-row class="homeCard">
+			<el-col :span="8">
 				<div class="grid-content topInfo">
-					<div>流程名称</div>
-					<el-input v-model="searchWord" placeholder="请输入关键词"></el-input>
+					<el-input v-model="searchWord" placeholder="作业证编号"></el-input>
 					<el-button type="primary">查询</el-button>
 					<el-button plain>重置</el-button>
 				</div>
 			</el-col>
-			</div>
 		</el-row>
 		<div class="homeCard">
 			<div class="main-card">
 				<el-row class="cardTop">
 					<el-col :span="12" class="mainCardBtn">
-						<el-button type="primary" :icon="Plus" size="default">新建</el-button>
-						<el-button type="danger" :icon="Delete" size="default">删除</el-button>
-						<el-button type="success" size="default">设置分类</el-button>
+						<el-button type="warning" :icon="Edit" size="default" plain>修改</el-button>
+						<el-button type="danger" :icon="Delete" size="default" plain>删除</el-button>
 					</el-col>
-					<el-button type="primary" :icon="Refresh" />
+					<el-button type="primary" :icon="Refresh" size="default"/>
 				</el-row>
 				<el-table
 						ref="multipleTableRef"
@@ -31,25 +27,13 @@
 						@selection-change="handleSelectionChange"
 				>
 					<el-table-column type="selection" width="55" />
-					<el-table-column property="name" label="流程名称" width="200" />
-					<el-table-column property="flowKey" label="流程key" width="180" />
-					<el-table-column property="sort" label="分类"/>
-					<el-table-column label="版本" width="180">
-						<template #default="scope">
-							<el-tag>{{ scope.row.version }}</el-tag>
-						</template>
-					</el-table-column>
-					<el-table-column label="流程状态" width="180">
-						<template #default="scope">
-							<el-tag type="success">{{ scope.row.status }}</el-tag>
-						</template>
-					</el-table-column>
-					<el-table-column property="updateTime" label="更新时间"/>
+					<el-table-column property="id" label="作业证编号" width="200" sortable/>
+					<el-table-column property="worker" label="签到人" width="180" />
+					<el-table-column property="checkinTime" label="签到时间" sortable/>
+					<el-table-column property="remark" label="备注"/>
 					<el-table-column fixed="right" label="操作" width="180">
-						<template #default>
-							<el-button link type="primary" size="small">修改</el-button>
-							<el-button link type="success" size="small">发布</el-button>
-							<el-button link type="danger" size="small">删除</el-button>
+						<template #default="scope">
+							<el-button link type="primary" size="small" @click="viewDetails(scope.row)">查看</el-button>
 						</template>
 					</el-table-column>
 				</el-table>
@@ -68,6 +52,39 @@
 				/>
 			</div>
 		</div>
+		<el-dialog v-model="dialogDetails" title="签到记录" @close="dialogColse">
+			<el-form :model="details" label-width="120px">
+				<el-form-item label="作业证编号">
+					<el-input v-model="details.id" readonly/>
+				</el-form-item>
+				<el-form-item label="签到人">
+					<el-input
+						v-model="details.worker"
+						class="input-with-select"
+						readonly
+					>
+						<template #append>
+							<el-button :icon="Search" />
+						</template>
+					</el-input>
+				</el-form-item>
+<!--				<el-form-item label="签到状态">-->
+<!--					<el-select v-model="details.status" readonly>-->
+<!--						<el-option label="已签到" value="已签到" />-->
+<!--						<el-option label="未签到" value="未签到" />-->
+<!--					</el-select>-->
+<!--				</el-form-item>-->
+				<el-form-item label="签到时间">
+					<el-input v-model="details.checkinTime" readonly/>
+				</el-form-item>
+				<el-form-item label="备注">
+					<el-input v-model="details.remark" type="textarea" readonly/>
+				</el-form-item>
+				<el-form-item>
+					<el-button type="primary" @click="dialogDetails = false" size="default">确认</el-button>
+				</el-form-item>
+			</el-form>
+		</el-dialog>
 		</el-scrollbar>
 	</div>
 </template>
@@ -78,7 +95,7 @@
 	import { initBackEndControlRoutes } from '/@/router/backEnd';
 	import {useUserInfo} from "/@/stores/userInfo";
 	import { Session } from '/@/utils/storage';
-	import { Plus, Delete, Refresh } from '@element-plus/icons-vue'
+	import { Edit, Delete, Refresh, Search } from '@element-plus/icons-vue'
 	import { ElTable } from 'element-plus'
 	let global: any = {
 		homeChartOne: null,
@@ -99,7 +116,7 @@
 		address: string
 	}
 	export default defineComponent({
-		name: 'reportTypeSetting',
+		name: 'workCheckinRecord',
 		setup() {
 			const userInfo = useUserInfo()
 			const { userInfos } = storeToRefs(userInfo);
@@ -119,86 +136,26 @@
 			}
 			const tableData: User[] = [
 				{
-					name: '风险点复评预警',
-					flowKey: 'process111',
-					sort: '未设置',
-					version: 'V:4',
-					status: '已发布',
-					updateTime: '2021-04-22 15:21:31'
+					id: '11011',
+					worker: '吴海涛',
+					checkinTime: '2021-04-22 15:21:31',
+					remark: ''
 				},
 				{
-					name: '风险点复评预警',
-					flowKey: 'process111',
-					sort: '未设置',
-					version: 'V:4',
-					status: '已发布',
-					updateTime: '2021-04-22 15:21:31'
-				},
-				{
-					name: '风险点复评预警',
-					flowKey: 'process111',
-					sort: '未设置',
-					version: 'V:4',
-					status: '已发布',
-					updateTime: '2021-04-22 15:21:31'
-				},
-				{
-					name: '风险点复评预警',
-					flowKey: 'process111',
-					sort: '未设置',
-					version: 'V:4',
-					status: '已发布',
-					updateTime: '2021-04-22 15:21:31'
-				},
-				{
-					name: '风险点复评预警',
-					flowKey: 'process111',
-					sort: '未设置',
-					version: 'V:4',
-					status: '已发布',
-					updateTime: '2021-04-22 15:21:31'
-				},
-				{
-					name: '风险点复评预警',
-					flowKey: 'process111',
-					sort: '未设置',
-					version: 'V:4',
-					status: '已发布',
-					updateTime: '2021-04-22 15:21:31'
-				},
-				{
-					name: '风险点复评预警',
-					flowKey: 'process111',
-					sort: '未设置',
-					version: 'V:4',
-					status: '已发布',
-					updateTime: '2021-04-22 15:21:31'
-				},
-				{
-					name: '风险点复评预警',
-					flowKey: 'process111',
-					sort: '未设置',
-					version: 'V:4',
-					status: '已发布',
-					updateTime: '2021-04-22 15:21:31'
-				},
-				{
-					name: '风险点复评预警',
-					flowKey: 'process111',
-					sort: '未设置',
-					version: 'V:4',
-					status: '已发布',
-					updateTime: '2021-04-22 15:21:31'
-				},
-				{
-					name: '风险点复评预警',
-					flowKey: 'process111',
-					sort: '未设置',
-					version: 'V:4',
-					status: '已发布',
-					updateTime: '2021-04-22 15:21:31'
+					id: '11012',
+					worker: '吴沈峰',
+					checkinTime: '2021-04-22 15:21:31',
+					remark: ''
 				}
 			]
+			const dialogDetails = ref(false)
+			const details = ref({})
+			const viewDetails = (row)=> {
+				console.log(row,'row')
+				details.value = JSON.parse(JSON.stringify(row))
+				console.log(details,'details')
+				dialogDetails.value = true
+			}
 			// 折线图
 			const renderMenu = async (value: string) => {
 				Session.set('projectId',value)
@@ -211,10 +168,14 @@
 				tableData,
 				currentPage,
 				pageSize,
+				dialogDetails,
+				details,
+				viewDetails,
 				handleSizeChange,
 				handleCurrentChange,
-				Plus,
+				Edit,
 				Delete,
+				Search,
 				handleSelectionChange,
 				Refresh,
 				...toRefs(state),

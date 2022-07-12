@@ -1,8 +1,8 @@
 <template>
 	<div class="home-container">
 		<el-scrollbar height="100%">
-		<el-row>
-			<div class="homeCard">
+		<el-row class="homeCard">
+<!--			<div class="homeCard">-->
 			<el-col :span="6">
 				<div class="grid-content topInfo">
 					<div>当前所属部门：</div>
@@ -43,7 +43,7 @@
 					<div><el-button type="success" @click="dialogFormVisible = true">新增预约</el-button></div>
 				</div>
 			</el-col>
-		</div>
+<!--		</div>-->
 		</el-row>
 		<el-row>
 			<div class="homeCard">
