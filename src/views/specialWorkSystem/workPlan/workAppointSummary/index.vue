@@ -1,8 +1,8 @@
 <template>
 	<div class="home-container">
 		<el-scrollbar height="100%">
-		<el-row>
-			<div class="homeCard">
+		<el-row class="homeCard">
+<!--			<div class="homeCard">-->
 			<el-col :span="6">
 				<div class="grid-content topInfo">
 					<div>预约时间：</div>
@@ -37,7 +37,7 @@
 					<div><el-button type="primary" @click="dialogChartsVisible = true">查看统计图表</el-button></div>
 				</div>
 			</el-col>
-			</div>
+<!--			</div>-->
 		</el-row>
 		<el-row>
 			<div class="homeCard">
