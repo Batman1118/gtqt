@@ -2,14 +2,14 @@ import request from '/@/utils/request';
 
 export function useRoleApi() {
     return {
-        // v1
+        // v2
         getRoleList: () => {
             return request({
                 url: `/role/list`,
                 method: 'post'
             });
         },
-        // v1
+        // v2
         addRole: (data: object) => {
             return request({
                 url: `/role/add`,
@@ -17,13 +17,21 @@ export function useRoleApi() {
                 data: data
             });
         },
-        // v1
+        // v2
         modRole: (data: object) => {
             return request({
                 url: `/role/mod`,
                 method: 'post',
                 data: data
             });
-        }
+        },
+        // v2
+        deleteRole: (value?: object) => {
+            return request({
+                url: `/role/del`,
+                method: 'post',
+                data: value
+            });
+        },
     };
 }

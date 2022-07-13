@@ -14,6 +14,7 @@
 				v-model="ruleForm.password"
 				autocomplete="off"
 				size="large"
+                @keyup.enter.native="onSignIn"
 			>
 				<template #prefix>
 					<el-icon class="el-input__icon" style="margin-right: 20px"><img src="../../../assets/loginPage/login_icon_password.png" style="width: 24px;height: 24px"></el-icon>

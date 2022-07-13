@@ -49,7 +49,7 @@
                             <el-cascader
                                 @change="achieveUserList"
                                 :options="departmentList"
-                                :props="{ emitPath: false, checkStrictly: true, value: 'id', label: 'name' }"
+                                :props="{ emitPath: false, checkStrictly: true, value: 'depId', label: 'depName' }"
                                 placeholder="请选择部门"
                                 clearable
                                 filterable

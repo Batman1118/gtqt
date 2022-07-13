@@ -23,7 +23,7 @@
                         <el-form-item label="所属部门" prop="depId">
                             <el-cascader
                                 :options="departmentList"
-                                :props="{ emitPath: false, checkStrictly: true, value: 'id', label: 'name' }"
+                                :props="{ emitPath: false, checkStrictly: true, value: 'depId', label: 'depName' }"
                                 placeholder="请选择部门"
                                 clearable
                                 filterable

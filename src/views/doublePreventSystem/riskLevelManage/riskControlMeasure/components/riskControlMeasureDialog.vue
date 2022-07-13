@@ -194,7 +194,6 @@ export default {
         };
 
         const changeClassifyTwoList = () => {
-            debugger;
             state.riskControlMeasureForm.classify2 = null;
             state.classifyTwoList = [];
             state.classifyTwoList = state.classifyTwoListAll.filter((item: any) => item.parentId === state.riskControlMeasureForm.classify1);

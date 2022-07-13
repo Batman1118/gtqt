@@ -8,7 +8,7 @@ import request from '/@/utils/request';
  */
 export function useMenuApi() {
     return {
-        // v1
+        // v2
         getMenuAdmin: (value?: string) => {
             return request({
                 url: `/auth/menu?projectId= ${value}`,

@@ -38,7 +38,7 @@
                     </el-col>
                     <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
                         <el-form-item label="菜单图标">
-                            <input placeholder="请输入菜单图标" v-model="ruleForm.meta.icon" type="all" />
+                            <el-input placeholder="请输入菜单图标" v-model="ruleForm.meta.icon" type="all" />
                             <!--							<IconSelector placeholder="请输入菜单图标" v-model="ruleForm.meta.icon" type="all" />-->
                         </el-form-item>
                     </el-col>

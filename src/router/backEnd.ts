@@ -30,7 +30,7 @@ export async function initBackEndControlRoutes() {
 	if (window.nextLoading === undefined) NextLoading.start();
 	if (!Session.get('token')) return false;
 	const res = await getBackEndControlRoutes(Session.get('projectId') === null ? '' : Session.get('projectId'));
-	useRequestOldRoutes().setRequestOldRoutes(JSON.parse(JSON.stringify(res.data.data)));
+	await useRequestOldRoutes().setRequestOldRoutes(JSON.parse(JSON.stringify(res.data.data)));
 	dynamicRoutes[0].children = await backEndComponent(res.data.data);
 	await setAddRoute();
 	await setFilterMenuAndCacheTagsViewRoutes();

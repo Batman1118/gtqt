@@ -16,11 +16,10 @@ export function useLoginApi() {
             });
         },
         // v1
-        signOut: (params: object) => {
+        signOut: () => {
             return request({
-                url: '/user/signOut',
-                method: 'post',
-                data: params
+                url: '/auth/logout',
+                method: 'post'
             });
         }
     };

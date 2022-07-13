@@ -44,10 +44,16 @@ service.defaults.transformResponse = [
 service.interceptors.response.use(
     (response) => {
         // 对响应数据做点什么
-        if (response.data.code && (response.data.code === 'A0215' || response.data.code === 'A0214' || response.data.code === 'A0213')) {
+        if (response.data.code && response.data.code === 'A0213') {
+            ElMessage.error('用户uid不存在');
+            setTimeout(() => {
+                Session.clear();
+                window.location.href = '/';
+            }, 2000);
+        } else if (response.data.code && response.data.code === 'A0215') {
+            ElMessage.error('token失效');
             Session.clear();
             window.location.href = '/';
-            return Promise.reject(response);
         }
         // if(response.data.code && response.data.code !== '200'){
         return Promise.resolve(response);
