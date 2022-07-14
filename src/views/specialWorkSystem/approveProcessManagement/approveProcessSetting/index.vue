@@ -62,8 +62,8 @@
     		<span>您确定要删除该审批流吗？</span>
 			<template #footer>
 			  <span class="dialog-footer">
+				  <el-button @click="deleteDialog = false" size="default">取消</el-button>
 				<el-button type="primary" @click="conFirmDelete" size="default">确认</el-button>
-			  	<el-button @click="deleteDialog = false" size="default">取消</el-button>
 			  </span>
 			</template>
 		</el-dialog>

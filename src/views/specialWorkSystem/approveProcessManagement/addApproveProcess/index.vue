@@ -13,7 +13,7 @@
 				<el-table-column prop="createTime" label="创建时间" width="180" />
 				<el-table-column prop="editor" label="最新编辑人" width="180" />
 				<el-table-column prop="editeTime" label="最新编辑时间" width="180" />
-				<el-table-column fixed="right" label="操作" width="180">
+				<el-table-column fixed="right" label="操作" align="center" width="180">
 					<template #default="scope">
 						<el-button link type="primary" size="small" @click="editeRow(scope.$index,scope.row)">编辑</el-button>
 						<el-button link type="danger" size="small" @click="deleteRow(scope.$index)">删除</el-button>

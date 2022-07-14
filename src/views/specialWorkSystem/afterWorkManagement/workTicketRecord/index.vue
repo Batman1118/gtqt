@@ -33,6 +33,12 @@
 					<el-table-column property="name" label="申请人" width="300" />
 					<el-table-column property="department" label="申请部门" />
 					<el-table-column property="date" label="归档日期" sortable />
+					<el-table-column fixed="right" label="操作" align="center" width="180">
+						<template #default="scope">
+							<el-button link type="primary" size="small" @click="">查看</el-button>
+							<el-button link type="danger" size="small" @click="">删除</el-button>
+						</template>
+					</el-table-column>
 				</el-table>
 			</div>
 			<div class="pageBtn">
