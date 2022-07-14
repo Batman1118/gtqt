@@ -6,7 +6,7 @@ export const dynamicRoutes: Array<RouteRecordRaw> = [
 		path: '/',
 		name: '/',
 		component: () => import('/@/layout/index.vue'),
-		redirect: '/loginPage',
+		redirect: '/home',
 		meta: {
 			isKeepAlive: true,
 		},
@@ -83,8 +83,8 @@ export const staticRoutes: Array<RouteRecordRaw> = [
 		],
 	},
 	{
-		path: '/loginPage',
-		name: 'loginPage',
+		path: '/login',
+		name: 'login',
 		component: () => import('/@/views/loginPage/loginPage.vue'),
 		meta: {
 			title: '登录',
