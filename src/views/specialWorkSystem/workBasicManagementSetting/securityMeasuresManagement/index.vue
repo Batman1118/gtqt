@@ -238,6 +238,15 @@
 				]
 			)
 			const addRef = ref<FormInstance>()
+			const timeForm = {
+				hour12: false,
+				year: 'numeric',
+				month: '2-digit',
+				day: '2-digit',
+				hour: '2-digit',
+				minute: '2-digit',
+				second: '2-digit'
+			}
 			const addRules = reactive<FormRules>({
 				jobType:[{required: true, message: '该内容不能为空',trigger:'blur'}],
 				type:[{required: true, message: '该内容不能为空',trigger:'blur'}],
@@ -268,10 +277,10 @@
 				await formEl.validate((valid, fields) => {
 					if (valid) {
 						if(chosenIndex.value == -1){
-							addRecord.value.updateTime = new Date().toLocaleString()
+							addRecord.value.updateTime = new Date().toLocaleString('zh', timeForm).replace(/\//g,'-')
 							tableData.push(addRecord.value)
 						}else{
-							addRecord.value.updateTime = new Date().toLocaleString()
+							addRecord.value.updateTime = new Date().toLocaleString('zh', timeForm).replace(/\//g,'-')
 							tableData[chosenIndex.value] = addRecord.value
 						}
 						dialogAddRecord.value =false
@@ -361,12 +370,6 @@
 					margin-right: 20px;
 				}
 			}
-		}
-		.mainPages{
-			height: 100%;
-			display: flex;
-			flex-direction: column;
-			justify-content: space-between;
 		}
 		.main-card{
 			width: 100%;

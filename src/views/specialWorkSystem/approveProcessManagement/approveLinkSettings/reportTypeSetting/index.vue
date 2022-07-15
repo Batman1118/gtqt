@@ -3,42 +3,41 @@
 		<el-scrollbar height="100%">
 		<div class="homeCard">
 		<el-row>
-			<el-button type="primary" size="large" @click="addApprove">新建审批环节</el-button>
+			<el-button type="primary" size="large" @click="addReport">新建上报类型</el-button>
 		</el-row>
 		<el-row>
 			<el-table :data="tableData" border style="width: 100%">
-				<el-table-column type="index" label="编号" width="100"/>
-				<el-table-column prop="step" label="环节名称"/>
-				<el-table-column prop="type" label="审核类型" width="180"/>
+				<el-table-column type="index" label="标识" width="100"/>
+				<el-table-column prop="type" label="上报数据类型名称" width="180" />
+				<el-table-column prop="founder" label="创建人"/>
 				<el-table-column prop="createTime" label="创建时间" width="180" />
 				<el-table-column prop="editor" label="最新编辑人" width="180" />
-				<el-table-column prop="editeTime" label="最新编辑时间" width="180" />
+				<el-table-column prop="editeTime" label="最新编辑时间" />
 				<el-table-column fixed="right" label="操作" align="center" width="180">
 					<template #default="scope">
-						<el-button link type="primary" size="small" @click="editeRow(scope.$index,scope.row)">编辑</el-button>
-						<el-button link type="danger" size="small" @click="deleteRow(scope.$index)">删除</el-button>
+						<el-button link type="primary" size="small" :icon="Edit" @click="editeRow(scope.$index,scope.row)">编辑</el-button>
+						<el-button link type="danger" size="small" :icon="Delete" @click="deleteRow(scope.$index)">删除</el-button>
 					</template>
 				</el-table-column>
 			</el-table>
 		</el-row>
 		</div>
-		<el-dialog v-model="dialogAddForm" title="新建审批环节" @close="dialogColse">
-			<el-form :model="reportForm" label-width="120px" ref="ruleFormRef" :rules="rules">
-				<el-form-item label="环节名称" prop="step">
-					<el-select v-model="reportForm.step" placeholder="选择环节名称">
-						<el-option label="作业负责人审批" value="作业负责人审批" />
-						<el-option label="作业负责人审批2" value="作业负责人审批2" />
-						<el-option label="作业负责人审批3" value="作业负责人审批3" />
-					</el-select>
-				</el-form-item>
-				<el-form-item label="审核类型" prop="type">
-					<el-select v-model="reportForm.type" placeholder="选择审核类型">
+		<el-dialog v-model="dialogAddForm" title="新建上报类型" @close="dialogColse">
+			<el-form :model="reportForm" label-width="120px" ref="ruleFormRef" :rules="addRules">
+				<el-form-item label="上报数据类型" prop="type">
+					<el-select v-model="reportForm.type" placeholder="选择上报数据类型">
 						<el-option label="上报审批意见" value="上报审批意见" />
-						<el-option label="上报气体检测数据" value="上报气体检测数据" />
+						<el-option label="上报气体监测数据" value="上报气体监测数据" />
 						<el-option label="上报安全措施确认" value="上报安全措施确认" />
 					</el-select>
 				</el-form-item>
-				<el-form-item label="最新编辑人">
+				<el-form-item label="创建人">
+					<el-select v-model="reportForm.founder" property="founder" placeholder="选择创建人">
+						<el-option label="创建人1" value="创建人1" />
+						<el-option label="创建人2" value="创建人2" />
+					</el-select>
+				</el-form-item>
+				<el-form-item label="最新编辑人" prop="editor">
 					<el-input v-model="reportForm.editor" />
 				</el-form-item>
 				<el-form-item>
@@ -57,8 +56,8 @@
 	import { initBackEndControlRoutes } from '/@/router/backEnd';
 	import {useUserInfo} from "/@/stores/userInfo";
 	import { Session } from '/@/utils/storage';
-	import type { FormInstance, FormRules } from 'element-plus'
-
+	import { Edit, Delete } from '@element-plus/icons-vue'
+	import { FormInstance, FormRules } from 'element-plus'
 	let global: any = {
 		homeChartOne: null,
 		homeChartTwo: null,
@@ -73,9 +72,9 @@
 
 	}
 	interface User {
-		step: string,
 		type: string,
-		createTime: string
+		founder: string,
+		editor: string
 	}
 	export default defineComponent({
 		name: 'reportTypeSetting',
@@ -83,65 +82,67 @@
 			const userInfo = useUserInfo()
 			const { userInfos } = storeToRefs(userInfo);
 			const state  = reactive<stateType>({});
-			const tableData = reactive([
+			const tableData =reactive([
 				{
-					step: '作业负责人审批',
-					type: '',
+					type: '上报审批意见',
+					founder: '',
 					createTime: '',
 					editor: '',
 					editeTime: ''
 				},
 				{
-					step: '作业负责人审批',
-					type: '',
+					type: '上报气体检测数据',
+					founder: '',
 					createTime: '',
 					editor: '',
 					editeTime: ''
 				},
 				{
-					step: '作业负责人审批',
-					type: '',
+					type: '上报安全措施确认',
+					founder: '',
 					createTime: '',
 					editor: '',
 					editeTime: ''
 				}
-			]);
+			])
 			const dialogAddForm = ref(false);
 			const rowIndex = ref(-1)
 			const reportForm = ref({
-				step: '',
 				type: '',
+				founder: '',
 				createTime: '',
 				editor: '',
 				editeTime: ''
 			})
-			const addApprove = ()=>{
+			const timeForm = {
+				hour12: false,
+				year: 'numeric',
+				month: '2-digit',
+				day: '2-digit',
+				hour: '2-digit',
+				minute: '2-digit',
+				second: '2-digit'
+			}
+			const addReport = ()=>{
 				dialogAddForm.value = true
 			};
 			const ruleFormRef = ref<FormInstance>()
-			const rules = reactive<FormRules>({
-				step:[{required: true, message: '该内容不能为空',trigger:'blur'}],
-				type:[{required: true, message: '该内容不能为空',trigger:'blur'}]
+			const addRules = reactive<FormRules>({
+				type:[{required: true, message: '该内容不能为空',trigger:'blur'}],
+				founder:[{required: true, message: '该内容不能为空',trigger:'blur'}],
+				editor:[{required: true, message: '该内容不能为空',trigger:'blur'}]
 			})
 			const onSubmitAddForm = async (formEl: FormInstance | undefined) => {
 				if (!formEl) return
 				await formEl.validate((valid, fields) => {
 					if (valid) {
 						if(rowIndex.value == -1){
-							reportForm.value.createTime = new Date().toLocaleString()
-							reportForm.value.editeTime = new Date().toLocaleString()
+							reportForm.value.createTime = new Date().toLocaleString('zh', timeForm).replace(/\//g,'-')
+							reportForm.value.editeTime = new Date().toLocaleString('zh', timeForm).replace(/\//g,'-')
 							tableData.push(reportForm.value)
 						}else{
 							tableData[rowIndex.value] = reportForm.value
 						}
-
-						// reportForm.value = {
-						// 	step: '',
-						// 	type: '',
-						// 	createTime: '',
-						// 	editor: '',
-						// 	editeTime: ''
-						// }
 						dialogAddForm.value = false
 					} else {
 						console.log('error submit!', fields)
@@ -152,15 +153,15 @@
 				dialogAddForm.value = true
 				rowIndex.value = index
 				reportForm.value = JSON.parse(JSON.stringify(row))
-				reportForm.value.editeTime = new Date().toLocaleString()
+				reportForm.value.editeTime = new Date().toLocaleString('zh', timeForm).replace(/\//g,'-')
 			}
 			const deleteRow = (index)=>{
 				tableData.splice( index,1)
 			}
 			const dialogColse = () =>{
 				reportForm.value = {
-					step: '',
 					type: '',
+					founder: '',
 					createTime: '',
 					editor: '',
 					editeTime: ''
@@ -179,12 +180,12 @@
 				dialogAddForm,
 				reportForm,
 				ruleFormRef,
-				rules,
-				rowIndex,
+				addRules,
+				timeForm,
 				dialogColse,
 				editeRow,
 				deleteRow,
-				addApprove,
+				addReport,
 				onSubmitAddForm,
 				...toRefs(state),
 			};
@@ -195,9 +196,9 @@
 <style scoped lang="scss">
 	$homeNavLengh: 8;
 	.home-container {
+		height: 100%;
 		overflow: hidden;
 		padding: 20px;
-		height: 100%;
 		.homeCard{
 			width: 100%;
 			padding: 20px;
