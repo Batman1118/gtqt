@@ -271,13 +271,13 @@
 								name: '第三班',
 								days: '5',
 								rest: '3',
-								timeRange: '三班三倒三班'
+								timeRange: '三班三倒夜班'
 							}
 						]
 					},
 					{
 						name: '常白班',
-						type: '固定板'
+						type: '固定班'
 					}
 				]
 			)
@@ -295,7 +295,7 @@
 			const addShiftRules = reactive<FormRules>({
 				name:[{required: true, message: '该内容不能为空',trigger:'blur'}],
 				days:[{required: true, message: '该内容不能为空',trigger:'blur'}],
-				rest:[{required: true, message: '该内容不能为空',trigger:'blur'}],
+				rest:[{required: true,message: '该内容不能为空',trigger: 'blur'}],
 				timeRange:[{required: true, message: '该内容不能为空',trigger:'blur'}]
 			})
 			const dialogDetails = ref(false)
