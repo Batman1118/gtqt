@@ -125,17 +125,9 @@ export const staticRoutes: Array<RouteRecordRaw> = [
 	{
 		path: '/reportTypeSetting',
 		name: 'reportTypeSetting',
-		component: () => import('/@/views/specialWorkSystem/approveProcessManagement/reportTypeSetting/index.vue'),
+		component: () => import('/@/views/specialWorkSystem/approveProcessManagement/approveLinkSettings/reportTypeSetting/index.vue'),
 		meta: {
-			title: '新建上报类型',
-		},
-	},
-	{
-		path: '/addApproveProcess',
-		name: 'addApproveProcess',
-		component: () => import('/@/views/specialWorkSystem/approveProcessManagement/addApproveProcess/index.vue'),
-		meta: {
-			title: '新建审批环节',
+			title: '上报类型设置',
 		},
 	},
 	{
@@ -224,6 +216,78 @@ export const staticRoutes: Array<RouteRecordRaw> = [
 		component: () => import('/@/views/specialWorkSystem/workBasicManagementSetting/securityMeasuresManagement/index.vue'),
 		meta: {
 			title: '安全措施管理',
+		},
+	},
+	{
+		path: '/approveTypeSetting',
+		name: 'approveTypeSetting',
+		component: () => import('/@/views/specialWorkSystem/approveProcessManagement/approveLinkSettings/approveTypeSetting/index.vue'),
+		meta: {
+			title: '审批类型设置',
+		},
+	},
+	{
+		path: '/approveLinkSetting',
+		name: 'approveLinkSetting',
+		component: () => import('/@/views/specialWorkSystem/approveProcessManagement/approveLinkSettings/approveLinkSetting/index.vue'),
+		meta: {
+			title: '审批环节设置',
+		},
+	},
+	{
+		path: '/generalShiftManagement',
+		name: 'generalShiftManagement',
+		component: () => import('/@/views/generalShiftManagement/index.vue'),
+		meta: {
+			title: '通用排班管理'
+		},
+	},
+	{
+		path: '/inspectionTaskSys',
+		name: 'inspectionTaskSys',
+		component: () => import('/@/views/IntelligentXjSys/inspectionTaskSys/index.vue'),
+		meta: {
+			title: '巡检任务管理'
+		},
+	},
+	{
+		path: '/workingHours',
+		name: 'workingHours',
+		component: () => import('/@/views/basicRightsManagement/personnelShiftManagement/workingHours/index.vue'),
+		meta: {
+			title: '工作时段管理'
+		},
+	},
+	{
+		path: '/holidayManagement',
+		name: 'holidayManagement',
+		component: () => import('/@/views/basicRightsManagement/personnelShiftManagement/holidayManagement/index.vue'),
+		meta: {
+			title: '休息日管理'
+		},
+	},
+	{
+		path: '/teamManagement',
+		name: 'teamManagement',
+		component: () => import('/@/views/basicRightsManagement/personnelShiftManagement/teamManagement/index.vue'),
+		meta: {
+			title: '班组管理'
+		},
+	},
+	{
+		path: '/personnelManagement',
+		name: 'personnelManagement',
+		component: () => import('/@/views/basicRightsManagement/personnelShiftManagement/personnelManagement/index.vue'),
+		meta: {
+			title: '人员排班管理'
+		},
+	},
+	{
+		path: '/shiftManagement',
+		name: 'shiftManagement',
+		component: () => import('/@/views/basicRightsManagement/personnelShiftManagement/shiftManagement/index.vue'),
+		meta: {
+			title: '排班方案管理'
 		},
 	}
 ];
