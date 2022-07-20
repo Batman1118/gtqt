@@ -289,5 +289,13 @@ export const staticRoutes: Array<RouteRecordRaw> = [
 		meta: {
 			title: '巡检任务'
 		},
+	},
+	{
+		path: '/inspectionManagement',
+		name: 'inspectionManagement',
+		component: () => import('/@/views/IntelligentXjSys/basicDataManagement/inspectionManagement/index.vue'),
+		meta: {
+			title: '巡检点管理'
+		},
 	}
 ];
