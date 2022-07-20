@@ -261,6 +261,7 @@
 				dialogAddRecord.value = true
 				chosenIndex.value = index
 				addRecord.value = JSON.parse(JSON.stringify(row))
+				addRecord.value.timeRange= [addRecord.value.startTime,addRecord.value.endTime]
 			}
 			// 折线图
 			const renderMenu = async (value: string) => {
