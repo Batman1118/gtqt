@@ -442,7 +442,6 @@
 	.home-container {
 		height: 100%;
 		overflow: hidden;
-		padding: 20px;
 		.homeCard{
 			width: 100%;
 			padding: 20px;
