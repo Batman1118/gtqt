@@ -2,7 +2,7 @@
 	<div class="home-container">
 		<el-scrollbar height="100%">
 		<el-row class="homeCard">
-			<el-col :span="16">
+			<el-col :span="14">
 				<div class="grid-content topInfo">
 					<div>当前所属部门：<span>电工部</span></div>
 					<el-date-picker
@@ -13,12 +13,9 @@
 							style="width: 100%;white-space: nowrap;margin-right: 20px"
 					/>
 					<el-select v-model="typeValue" placeholder="请选择预约类型" style="width: 100%">
-						<el-option
-								v-for="item in reserveOptions"
-								:key="item.value"
-								:label="item.label"
-								:value="item.value"
-						/>
+						<el-option label="类型1" value="类型1"/>
+						<el-option label="类型2" value="类型2"/>
+						<el-option label="类型3" value="类型3"/>
 					</el-select>
 					<el-button type="primary">查询</el-button>
 					<el-button plain>重置</el-button>
@@ -29,24 +26,36 @@
 			<div class="main-card">
 				<el-row class="cardTop">
 					<el-col :span="12" class="mainCardBtn">
-						<el-button type="primary" :icon="Plus" size="default" @click="dialogFormVisible = true">新增预约</el-button>
+						<el-button type="primary" :icon="Plus" size="default" @click="dialogAddRecord=true">新建</el-button>
+<!--						<el-button type="warning" :icon="Edit" size="default" plain>修改</el-button>-->
+						<el-button type="danger" :icon="Delete" size="default" plain>删除</el-button>
 					</el-col>
+					<el-button type="primary" :icon="Refresh" size="default"/>
 				</el-row>
-				<el-table :data="tableData" border style="width: 100%" :header-cell-style="{background: '#fafafa'}">
-					<el-table-column prop="id" label="编号" width="120" />
+				<el-table
+						ref="multipleTableRef"
+						:data="tableData"
+						style="width: 100%"
+						:header-cell-style="{background: '#fafafa'}"
+						@selection-change="handleSelectionChange"
+				>
+					<el-table-column type="selection" width="55" />
+					<el-table-column type="index" label="序号" width="120" />
 					<el-table-column prop="time" label="预约时间" width="150" />
 					<el-table-column prop="department" label="预约部门" width="180" />
 					<el-table-column prop="dirtyWork" label="动土作业" width="100" />
 					<el-table-column prop="fireWork" label="动火作业" width="100" />
 					<el-table-column prop="hangWork" label="吊装作业" width="100" />
 					<el-table-column prop="spaceWork" label="受限空间作业"/>
-					<el-table-column prop="cut" label="断路"/>
-					<el-table-column prop="high" label="高处" />
-					<el-table-column prop="block" label="盲板抽堵"/>
-					<el-table-column prop="tempUse" label="临时用电"/>
-					<el-table-column fixed="right" label="操作" align="center" width="180">
-						<template #default>
-							<el-button link type="primary" size="small">操作</el-button>
+					<el-table-column prop="cut" label="断路作业"/>
+					<el-table-column prop="high" label="高处作业" />
+					<el-table-column prop="block" label="盲板抽堵作业"/>
+					<el-table-column prop="tempUse" label="临时用电作业"/>
+					<el-table-column fixed="right" label="操作" align="center" width="250">
+						<template #default="scope">
+							<el-button link type="primary" size="small" :icon="View" @click="viewRecord(scope.row)">查看</el-button>
+							<el-button link type="primary" size="small" :icon="Edit" @click="editRecord(scope.$index ,scope.row)">修改</el-button>
+							<el-button link type="danger" size="small" :icon="Delete" @click="deleteRecord(scope.$index)">删除</el-button>
 						</template>
 					</el-table-column>
 				</el-table>
@@ -65,47 +74,156 @@
 				/>
 			</div>
 		</div>
-		<el-dialog v-model="dialogFormVisible" title="新增预约">
-			<el-form :model="reservationForm">
-				<el-form-item label="我的当前部门" :label-width="formLabelWidth">
-					<el-input v-model="reservationForm.department" placeholder="" />
-				</el-form-item>
-				<el-form-item label="预约作业时间" :label-width="formLabelWidth">
-					<el-date-picker
-							v-model="reservationForm.time"
-							type="date"
-							placeholder=""
-							size="large"
+		</el-scrollbar>
+		<el-dialog v-model="dialogDetails" title="作业预约">
+			<el-form :model="details" label-width="120px">
+				<el-form-item label="预约时间">
+					<el-input
+							v-model="details.time"
+							readonly
 					/>
 				</el-form-item>
-				<el-form-item label="预约作业类型" :label-width="formLabelWidth">
-					<el-select v-model="reservationForm.type">
-						<el-option label="类型1" value="type1" />
-						<el-option label="类型2" value="type2" />
-					</el-select>
+				<el-form-item label="预约部门">
+					<el-input
+							v-model="details.department"
+							readonly
+					/>
 				</el-form-item>
-				<el-form-item label="对应作业数量" :label-width="formLabelWidth">
-					<el-input v-model="reservationForm.amount" placeholder="" />
+				<el-form-item label="动土作业">
+					<el-input
+							v-model="details.dirtyWork"
+							readonly
+					/>
+				</el-form-item>
+				<el-form-item label="动火作业">
+					<el-input
+							v-model="details.fireWork"
+							readonly
+					/>
+				</el-form-item>
+				<el-form-item label="吊装作业">
+					<el-input
+							v-model="details.hangWork"
+							readonly
+					/>
+				</el-form-item>
+				<el-form-item label="受限空间作业">
+					<el-input
+							v-model="details.spaceWork"
+							readonly
+					/>
+				</el-form-item>
+				<el-form-item label="断路作业">
+					<el-input
+							v-model="details.cut"
+							readonly
+					/>
+				</el-form-item>
+				<el-form-item label="高处作业">
+					<el-input
+							v-model="details.high"
+							readonly
+					/>
+				</el-form-item>
+				<el-form-item label="盲板抽堵作业">
+					<el-input
+							v-model="details.block"
+							readonly
+					/>
+				</el-form-item>
+				<el-form-item label="临时用电作业">
+					<el-input
+							v-model="details.tempUse"
+							readonly
+					/>
+				</el-form-item>
+				<el-form-item>
+					<el-button type="primary" @click="dialogDetails = false" size="default">确认</el-button>
 				</el-form-item>
 			</el-form>
+		</el-dialog>
+		<el-dialog v-model="dialogAddRecord" title="作业预约编辑" @close="closeAdd">
+			<el-form :model="addRecord" label-width="120px" ref="addRef" :rules="addRules">
+				<el-form-item label="预约时间" prop="time">
+					<el-date-picker
+							v-model="addRecord.time"
+							type="datetime"
+							format="YYYY/MM/DD HH:mm:ss" value-format="YYYY-MM-DD HH:mm:ss"
+					/>
+				</el-form-item>
+				<el-form-item label="预约部门" prop="department">
+					<el-select v-model="addRecord.department" placeholder="请选择">
+						<el-option label="部门一" value="部门一" />
+						<el-option label="部门二" value="部门二" />
+					</el-select>
+				</el-form-item>
+				<el-form-item label="动土作业">
+					<el-input
+							v-model="addRecord.dirtyWork"
+					/>
+				</el-form-item>
+				<el-form-item label="动火作业">
+					<el-input
+							v-model="addRecord.fireWork"
+					/>
+				</el-form-item>
+				<el-form-item label="吊装作业">
+					<el-input
+							v-model="addRecord.hangWork"
+					/>
+				</el-form-item>
+				<el-form-item label="受限空间作业">
+					<el-input
+							v-model="addRecord.spaceWork"
+					/>
+				</el-form-item>
+				<el-form-item label="断路作业">
+					<el-input
+							v-model="addRecord.cut"
+					/>
+				</el-form-item>
+				<el-form-item label="高处作业">
+					<el-input
+							v-model="addRecord.high"
+					/>
+				</el-form-item>
+				<el-form-item label="盲板抽堵作业">
+					<el-input
+							v-model="addRecord.block"
+					/>
+				</el-form-item>
+				<el-form-item label="临时用电作业">
+					<el-input
+							v-model="addRecord.tempUse"
+					/>
+				</el-form-item>
+				<el-form-item>
+					<el-button type="warning" @click="dialogAddRecord = false" size="default" plain>取消</el-button>
+					<el-button type="primary" @click="confirmAddRecord(addRef)" size="default">确认</el-button>
+				</el-form-item>
+			</el-form>
+		</el-dialog>
+		<el-dialog v-model="deleteDialog" title="提示" width="30%" center @close="indexClear">
+			<span>您确定要删除该条记录吗？</span>
 			<template #footer>
-			  <span class="dialog-footer">
-				<el-button @click="dialogFormVisible = false" size="default">取消</el-button>
-				<el-button type="primary" @click="dialogFormVisible = false" size="default">确认</el-button>
-			  </span>
+		  <span class="dialog-footer">
+			  <el-button @click="deleteDialog = false" size="default">取消</el-button>
+			<el-button type="primary" @click="conFirmDelete" size="default">确认</el-button>
+		  </span>
 			</template>
 		</el-dialog>
-		</el-scrollbar>
 	</div>
 </template>
 
-<script lang="ts">
-	import { toRefs, reactive, defineComponent, ref } from 'vue';
+<script lang="ts" setup>
+	import { toRefs, reactive, ref } from 'vue';
 	import { storeToRefs } from 'pinia';
 	import { initBackEndControlRoutes } from '/@/router/backEnd';
 	import {useUserInfo} from "/@/stores/userInfo";
 	import { Session } from '/@/utils/storage';
-	import { Edit, View, Plus, Delete, Refresh, Search, Upload } from '@element-plus/icons-vue'
+	import { Edit, View, Plus, Delete, Refresh, Search, Download } from '@element-plus/icons-vue'
+	import { ElTable } from 'element-plus'
+	import { FormInstance, FormRules } from 'element-plus'
 	let global: any = {
 		homeChartOne: null,
 		homeChartTwo: null,
@@ -119,107 +237,117 @@
 	interface type {
 
 	}
-	export default defineComponent({
-		name: 'home',
-		setup() {
+	// export default defineComponent({
+	// 	name: 'workCheckinRecord',
+	// 	setup() {
 			const userInfo = useUserInfo()
-			const searchTime = ref('')
-			const typeValue = ref('')
-			const reserveOptions = [
-				{
-					value: 'Option1',
-					label: 'Option1',
-				},
-				{
-					value: 'Option2',
-					label: 'Option2',
-				},
-				{
-					value: 'Option3',
-					label: 'Option3',
-				},
-				{
-					value: 'Option4',
-					label: 'Option4',
-				},
-				{
-					value: 'Option5',
-					label: 'Option5',
-				},
-			];
-			const tableData = [
-				{
-					id: '10801920',
-					time: '2022-06-29',
-					department: '电工部',
-					dirtyWork: '',
-					fireWork: '',
-					hangWork: '',
-					spaceWork: '',
-					cut: '',
-					high: '',
-					block: '',
-					tempUse: ''
-				},
-				{
-					id: '10801920',
-					time: '2022-06-29',
-					department: '电工部',
-					dirtyWork: '',
-					fireWork: '',
-					hangWork: '',
-					spaceWork: '',
-					cut: '',
-					high: '',
-					block: '',
-					tempUse: ''
-				},
-				{
-					id: '10801920',
-					time: '2022-06-29',
-					department: '土木',
-					dirtyWork: '',
-					fireWork: '',
-					hangWork: '',
-					spaceWork: '',
-					cut: '',
-					high: '',
-					block: '',
-					tempUse: ''
-				}
-			];
-			const dialogFormVisible = ref(false);
-			const formLabelWidth = '140px';
-			const reservationForm = reactive({
-				department: '',
-				time: '',
-				type: '',
-				amount: ''
-			});
 			const { userInfos } = storeToRefs(userInfo);
-			const state  = reactive<stateType>({
-				homeOne:[{id:1,name:'基础数据权限管理系统'},{id:2,name:'双重预防系统'},{id:3,name:'系统2'},{id:4,name:'系统3'},{id:5,name:'系统4'}],
-			});
+			const typeValue = ref('')
+			const currentPage = ref(1)
+			const pageSize = ref(10)
+			const chosenIndex = ref(-1)
+			const handleSizeChange = (val: number) => {
+				console.log(`${val} items per page`)
+			}
+			const handleCurrentChange = (val: number) => {
+				console.log(`current page: ${val}`)
+			}
+			const tableData = reactive(
+					[
+						{
+							time: '2022-06-29 12:32:52',
+							department: '电工部',
+							dirtyWork: '',
+							fireWork: '',
+							hangWork: '',
+							spaceWork: '',
+							cut: '',
+							high: '',
+							block: '',
+							tempUse: ''
+						},
+						{
+							time: '2022-06-29 12:32:52',
+							department: '电工部',
+							dirtyWork: '',
+							fireWork: '',
+							hangWork: '',
+							spaceWork: '',
+							cut: '',
+							high: '',
+							block: '',
+							tempUse: ''
+						},
+						{
+							time: '2022-06-29 12:32:52',
+							department: '土木',
+							dirtyWork: '',
+							fireWork: '',
+							hangWork: '',
+							spaceWork: '',
+							cut: '',
+							high: '',
+							block: '',
+							tempUse: ''
+						}
+				]
+			)
+			const addRef = ref<FormInstance>()
+			const addRules = reactive<FormRules>({
+				time:[{required: true, message: '该内容不能为空',trigger:'blur'}],
+				department:[{required: true, message: '该内容不能为空',trigger:'blur'}]
+			})
+			const dialogDetails = ref(false)
+			const dialogAddRecord = ref(false)
+			const deleteDialog = ref(false)
+			const addRecord = ref({})
+			const details = ref({})
+			const viewRecord = (row) =>{
+				details.value = JSON.parse(JSON.stringify(row))
+				dialogDetails.value = true
+			}
+			const deleteRecord = (index) =>{
+				chosenIndex.value = index
+				deleteDialog.value = true
+			}
+			const conFirmDelete = ()=> {
+				tableData.splice(chosenIndex.value,1)
+				deleteDialog.value = false
+			}
+			const confirmAddRecord = async (formEl: FormInstance | undefined) =>{
+				if (!formEl) return
+				await formEl.validate((valid, fields) => {
+					if (valid) {
+						if(chosenIndex.value == -1){
+							tableData.push(addRecord.value)
+						}else{
+							tableData[chosenIndex.value] = addRecord.value
+						}
+						dialogAddRecord.value =false
+					} else {
+						console.log('error submit!', fields)
+					}
+				})
+
+			}
+			const closeAdd =()=>{
+				addRecord.value={}
+				chosenIndex.value = -1
+			}
+			const indexClear = ()=>{
+				chosenIndex.value = -1
+			}
+			const editRecord =(index, row)=>{
+				dialogAddRecord.value = true
+				chosenIndex.value = index
+				addRecord.value = JSON.parse(JSON.stringify(row))
+			}
 			// 折线图
 			const renderMenu = async (value: string) => {
 				Session.set('projectId',value)
 				userInfos.value.projectId = value
 				await initBackEndControlRoutes();
 			};
-			return {
-				renderMenu,
-				searchTime,
-				typeValue,
-				reserveOptions,
-				tableData,
-				Plus,
-				dialogFormVisible,
-				formLabelWidth,
-				reservationForm,
-				...toRefs(state),
-			};
-		},
-	});
 </script>
 
 <style scoped lang="scss">
@@ -257,6 +385,12 @@
 					margin-right: 20px;
 				}
 			}
+		}
+		.mainPages{
+			height: 100%;
+			display: flex;
+			flex-direction: column;
+			justify-content: space-between;
 		}
 		.main-card{
 			width: 100%;
