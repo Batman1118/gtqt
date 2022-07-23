@@ -95,7 +95,7 @@
 					/>
 				</el-form-item>
 				<el-form-item>
-					<el-button type="primary" @click="dialogDetails = false" size="default">确认</el-button>
+					<el-button type="primary" @click="dialogDetails = false" size="default" v-throttle>确认</el-button>
 				</el-form-item>
 			</el-form>
 		</el-dialog>
@@ -150,7 +150,7 @@
 				</el-form-item>
 				<el-form-item>
 					<el-button type="warning" @click="dialogAddRecord = false" size="default" plain>取消</el-button>
-					<el-button type="primary" @click="confirmAddRecord(addRef)" size="default">确认</el-button>
+					<el-button type="primary" @click="confirmAddRecord(addRef)" size="default" v-throttle>确认</el-button>
 				</el-form-item>
 			</el-form>
 		</el-dialog>
@@ -201,7 +201,7 @@
 				</el-form-item>
 				<el-form-item>
 					<el-button type="warning" @click="dialogAddShift = false" size="default" plain>取消</el-button>
-					<el-button type="primary" @click="confirmAddShift(addShiftRef)" size="default">确认</el-button>
+					<el-button type="primary" @click="confirmAddShift(addShiftRef)" size="default" v-throttle>确认</el-button>
 				</el-form-item>
 			</el-form>
 		</el-dialog>
