@@ -285,7 +285,7 @@ export const staticRoutes: Array<RouteRecordRaw> = [
 	{
 		path: '/inspectionTask',
 		name: 'inspectionTask',
-		component: () => import('/@/views/IntelligentXjSys/inspectionTaskManagement/inspectionTask/index.vue'),
+		component: () => import('/@/views/IntelligentXjSys/inspectionTaskManagement/index.vue'),
 		meta: {
 			title: '巡检任务'
 		},
@@ -320,6 +320,14 @@ export const staticRoutes: Array<RouteRecordRaw> = [
 		component: () => import('/@/views/IntelligentXjSys/basicDataManagement/facilityArea/index.vue'),
 		meta: {
 			title: '设施区域管理'
+		},
+	},
+	{
+		path: '/inspectionRecordManagement',
+		name: 'inspectionRecordManagement',
+		component: () => import('/@/views/IntelligentXjSys/inspectionRecordManagement/index.vue'),
+		meta: {
+			title: '巡检记录管理'
 		},
 	}
 ];

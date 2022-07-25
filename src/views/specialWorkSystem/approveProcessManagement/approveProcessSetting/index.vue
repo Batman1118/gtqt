@@ -127,6 +127,8 @@
 				department: [{required:true,message: '该选项不能为空',trigger: 'blur'}],
 				manager: [{required:true,message: '该选项不能为空',trigger: 'blur'}]
 			})
+
+			// 确认新增
 			const confirmClick = async (formEl: FormInstance | undefined) => {
 				if (!formEl) return
 				await formEl.validate((valid, fields) => {
@@ -142,10 +144,14 @@
 			const cancelClick=()=>{
 				showAdd.value = false
 			}
+
+			// 新增
 			const addFlow = (index) => {
 				showAdd.value = true
 				chosenIndex.value = index
 			}
+
+			// 删除记录
 			const deleteFlow = (index) => {
 				if(approveSteps.length>1){
 					deleteDialog.value = true
