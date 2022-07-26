@@ -330,7 +330,7 @@
 								})
 								return
 							}else{
-								tableData.push(addRecord.value)
+								tableData.unshift(addRecord.value)
 							}
 						}else{
 							if(addRecord.value.type == '循环班' && addRecord.value.shiftSteps.length == 0){

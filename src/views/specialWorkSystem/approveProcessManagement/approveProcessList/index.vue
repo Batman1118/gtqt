@@ -301,7 +301,7 @@
 			if (valid) {
 				if(chosenIndex.value == -1){
 					addRecord.value.updateTime = new Date().toLocaleString('zh', timeForm).replace(/\//g,'-')
-					tableData.push(addRecord.value)
+					tableData.unshift(addRecord.value)
 				}else{
 					addRecord.value.updateTime = new Date().toLocaleString('zh', timeForm).replace(/\//g,'-')
 					tableData[chosenIndex.value] = addRecord.value

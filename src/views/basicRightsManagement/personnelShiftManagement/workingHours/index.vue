@@ -208,7 +208,7 @@
 								addRecord.value.endTime = '次日' + addRecord.value.endTime
 							}
 							addRecord.value.range = addRecord.value.startTime + '\xa0-\xa0' + addRecord.value.endTime
-							tableData.push(addRecord.value)
+							tableData.unshift(addRecord.value)
 						}else{
 							if(addRecord.value.startTime >=  addRecord.value.endTime){
 								addRecord.value.endTime = '次日' + addRecord.value.endTime

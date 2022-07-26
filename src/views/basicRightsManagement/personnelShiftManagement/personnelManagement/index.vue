@@ -237,7 +237,7 @@
 						if(chosenIndex.value == -1){
 							addRecord.value.startTime = JSON.parse(JSON.stringify(addRecord.value.timeRange))[0]
 							addRecord.value.endTime = JSON.parse(JSON.stringify(addRecord.value.timeRange))[1]
-							tableData.push(addRecord.value)
+							tableData.unshift(addRecord.value)
 						}else{
 							addRecord.value.startTime =  JSON.parse(JSON.stringify(addRecord.value.timeRange))[0]
 							addRecord.value.endTimeTime =  JSON.parse(JSON.stringify(addRecord.value.timeRange))[1]

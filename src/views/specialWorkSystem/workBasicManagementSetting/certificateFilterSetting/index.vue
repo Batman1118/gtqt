@@ -197,7 +197,7 @@
 				await formEl.validate((valid, fields) => {
 					if (valid) {
 						if(chosenIndex.value == -1){
-							tableData.push(addRecord.value)
+							tableData.unshift(addRecord.value)
 						}else{
 							tableData[chosenIndex.value] = addRecord.value
 						}
