@@ -13,7 +13,7 @@
                         <el-form-item label="生产装置名称" prop="produceDeviceName">
                             <el-input
                                 class="input-length"
-                                v-model="productionDeviceForm.produceDeviceName"
+                                v-model.trim="productionDeviceForm.produceDeviceName"
                                 placeholder="请输入生产装置名称"
                                 clearable
                             ></el-input>
@@ -51,7 +51,7 @@
                         <el-form-item label="区域位置" prop="location">
                             <el-input
                                 class="input-length"
-                                v-model="productionDeviceForm.location"
+                                v-model.trim="productionDeviceForm.location"
                                 type="textarea"
                                 placeholder="请输入区域位置"
                                 maxlength="150"

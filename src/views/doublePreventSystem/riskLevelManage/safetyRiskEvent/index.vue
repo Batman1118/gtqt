@@ -13,9 +13,7 @@
                     <el-input v-model="safetyRiskEventData.params.riskEventName" class="input-box" placeholder="安全风险事件名称"> </el-input>
                 </div>
                 <el-button size="default" type="primary" class="ml10" v-throttle @click="handleSearch">
-                    <el-icon>
-                        <ele-Search />
-                    </el-icon>
+                    <el-icon><ele-Search /> </el-icon>
                     查询
                 </el-button>
                 <el-button size="default" type="success" class="ml10" @click="onOpenDialogRef('新增', '')">

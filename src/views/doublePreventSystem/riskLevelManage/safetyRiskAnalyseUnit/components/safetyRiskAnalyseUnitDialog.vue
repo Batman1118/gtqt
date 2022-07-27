@@ -13,7 +13,7 @@
                         <el-form-item label="安全风险分析对象编码" prop="riskCode">
                             <el-input
                                 class="input-length"
-                                v-model="safetyRiskAnalyseUnitForm.riskCode"
+                                v-model.trim="safetyRiskAnalyseUnitForm.riskCode"
                                 placeholder="请输入安全风险分析对象编码"
                             ></el-input>
                         </el-form-item>
@@ -22,7 +22,7 @@
                         <el-form-item label="安全风险分析单元名称" prop="riskUnitName">
                             <el-input
                                 class="input-length"
-                                v-model="safetyRiskAnalyseUnitForm.riskUnitName"
+                                v-model.trim="safetyRiskAnalyseUnitForm.riskUnitName"
                                 placeholder="请输入安全风险分析单元名称"
                             ></el-input>
                         </el-form-item>

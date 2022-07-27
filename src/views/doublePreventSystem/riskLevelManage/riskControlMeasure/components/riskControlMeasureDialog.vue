@@ -25,7 +25,7 @@
                         <el-form-item label="风险措施编码" prop="controlMeasureCode">
                             <el-input
                                 class="input-length"
-                                v-model="riskControlMeasureForm.controlMeasureCode"
+                                v-model.trim="riskControlMeasureForm.controlMeasureCode"
                                 placeholder="请输入风险措施编码"
                             ></el-input>
                         </el-form-item>
@@ -43,7 +43,7 @@
                                 class="input-length"
                                 type="textarea"
                                 :rows="3"
-                                v-model="riskControlMeasureForm.checkContent"
+                                v-model.trim="riskControlMeasureForm.checkContent"
                                 placeholder="请输入管控内容"
                                 clearable
                             >
@@ -54,7 +54,7 @@
                         <el-form-item label="管控措施分类1" prop="classify1">
                             <el-select
                                 class="input-length"
-                                v-model="riskControlMeasureForm.classify1"
+                                v-model.trim="riskControlMeasureForm.classify1"
                                 @change="changeClassifyTwoList"
                                 placeholder="请选择管控方式"
                                 clearable
@@ -72,7 +72,7 @@
                     </el-col>
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                         <el-form-item label="管控措施分类3" prop="classify3">
-                            <el-input class="input-length" v-model="riskControlMeasureForm.classify3" placeholder="请选择管控方式" clearable>
+                            <el-input class="input-length" v-model.trim="riskControlMeasureForm.classify3" placeholder="请选择管控方式" clearable>
                             </el-input>
                         </el-form-item>
                     </el-col>
@@ -82,7 +82,7 @@
                                 class="input-length"
                                 type="textarea"
                                 :rows="3"
-                                v-model="riskControlMeasureForm.measureDesc"
+                                v-model.trim="riskControlMeasureForm.measureDesc"
                                 placeholder="请输入措施说明"
                                 clearable
                             >

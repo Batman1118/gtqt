@@ -25,7 +25,7 @@
                         <el-form-item label="安全风险事件名称" prop="riskEventName">
                             <el-input
                                 class="input-length"
-                                v-model="safetyRiskEventForm.riskEventName"
+                                v-model.trim="safetyRiskEventForm.riskEventName"
                                 placeholder="请输入生产装置名称"
                                 clearable
                             ></el-input>
