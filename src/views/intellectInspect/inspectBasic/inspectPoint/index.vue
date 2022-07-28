@@ -2,8 +2,16 @@
     <div class="system-role-container">
         <el-card shadow="hover">
             <div class="system-user-search mb15">
-                <div class="basic-line"></div>
-                <div class="basic-line"></div>
+                <div class="basic-line">
+                    <span>巡检点名称：</span>
+                    <el-input class="input-box" v-model="inspectPointData.params.code" placeholder="巡检点名称" clearable> </el-input>
+                </div>
+                <div class="basic-line">
+                    <span>所属区域名称：</span>
+                    <el-select class="input-box" v-model="inspectPointData.params.regionId" placeholder="所属区域名称" filterable>
+                        <el-option v-for="item in regionNameList" :key="item.id" :label="item.region" :value="item.id"></el-option>
+                    </el-select>
+                </div>
                 <el-button size="default" type="primary" class="ml10" v-throttle @click="handleSearch">
                     <el-icon>
                         <ele-Search />
@@ -17,19 +25,19 @@
                     新增巡检指标
                 </el-button>
             </div>
-            <el-table :data="RFIDData.data" style="width: 100%">
+            <el-table :data="inspectPointData.data" style="width: 100%">
                 <el-table-column type="index" label="序号" width="60" />
-                <el-table-column prop="quota" label="指标名称" show-overflow-tooltip></el-table-column>
-                <el-table-column prop="quotaUnit" label="指标单位" show-overflow-tooltip></el-table-column>
-                <el-table-column prop="quotaType" label="指标类型" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="code" label="巡检点名称" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="regionName" label="所属设备区域" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="rfidName" label="关联RFID" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="createUserName" label="创建人" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="gmtCreate" label="创建时间" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="lastEditUserName" label="最后修改人" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="gmtModitify" label="最后修改时间" show-overflow-tooltip></el-table-column>
                 <el-table-column label="操作" width="150">
                     <template #default="scope">
-                        <el-button size="small" text type="primary" @click="onOpenDialogRef('修改', scope.row)">修改</el-button>
-                        <el-button size="small" text type="danger" @click="onDelProductionDevice(scope.row)">删除</el-button>
+                        <el-button size="small" text type="primary" :icon="Edit" @click="onOpenDialogRef('修改', scope.row)">修改</el-button>
+                        <el-button size="small" text type="danger" :icon="Delete" @click="onDelProductionDevice(scope.row)">删除</el-button>
                     </template>
                 </el-table-column>
             </el-table>
@@ -39,25 +47,28 @@
                 @current-change="onHandleCurrentChange"
                 :pager-count="5"
                 :page-sizes="[10, 20, 30]"
-                v-model:current-page="RFIDData.params.pageIndex"
+                v-model:current-page="inspectPointData.params.pageIndex"
                 background
-                v-model:page-size="RFIDData.params.pageSize"
+                v-model:page-size="inspectPointData.params.pageSize"
                 layout="total, sizes, prev, pager, next, jumper"
-                :total="RFIDData.total"
+                :total="inspectPointData.total"
                 class="page-position"
             >
             </el-pagination>
             <br />
             <br />
         </el-card>
-        <RFIDDialog ref="RFIDDialogRef" @refreshProductionDevice="initRFIDTableData" />
+        <inspectPointDialog ref="inspectPointDialogRef" @refreshInspectPoint="initInspectPointTableData" />
     </div>
 </template>
 
 <script lang="ts">
 import { toRefs, reactive, onMounted, ref, defineComponent } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
-import RFIDDialog from './components/RFIDDialog.vue';
+import inspectPointDialog from './components/inspectPointDialog.vue';
+import { inspectPointApi } from '/@/api/intellectInspectSystem/inspectPointManage';
+import { facilityAreaApi } from '/@/api/intellectInspectSystem/facilityAreaManage';
+import { Edit, View, Plus, Delete, Refresh, Search, Download } from '@element-plus/icons-vue';
 import { RFIDApi } from '/@/api/intellectInspectSystem/RFID';
 
 // 定义接口来定义对象的类型
@@ -71,43 +82,75 @@ interface TableData {
     gmtModitify: string;
 }
 interface TableDataState {
-    RFIDData: {
+    inspectPointData: {
         data: Array<TableData>;
         total: number;
         loading: boolean;
         params: {
             pageIndex: number;
             pageSize: number;
-            rfid: number | null;
-            rfidName: string | null;
+            code: string | null;
+            regionId: number;
         };
     };
+    regionNameList: Array<regionNameState>;
+    RFIDList: [];
 }
 
+interface regionNameState {}
+
 export default defineComponent({
-    name: 'RFID',
-    components: { RFIDDialog },
+    name: 'productionDevice',
+    components: { inspectPointDialog, Edit, Delete },
     setup() {
-        const RFIDDialogRef = ref();
+        const inspectPointDialogRef = ref();
         const state = reactive<TableDataState>({
-            RFIDData: {
+            inspectPointData: {
                 data: [],
                 total: 0,
                 loading: false,
                 params: {
                     pageIndex: 1,
                     pageSize: 10,
-                    rfid: null,
-                    rfidName: null
+                    code: null,
+                    regionId: 1
                 }
-            }
+            },
+            regionNameList: [],
+            RFIDList: []
         });
         // 初始化表格数据
-        const initRFIDTableData = async () => {
-            let res = await RFIDApi().getRFIDList(state.RFIDData.params);
+        const initInspectPointTableData = async () => {
+            let res = await inspectPointApi().getInspectPointList(state.inspectPointData.params);
             if (res.data.code === '200') {
-                state.RFIDData.data = res.data.data.records;
-                state.RFIDData.total = res.data.data.total;
+                state.inspectPointData.data = res.data.data.records;
+                state.inspectPointData.total = res.data.data.total;
+            } else {
+                ElMessage({
+                    type: 'warning',
+                    message: res.data.msg
+                });
+            }
+        };
+
+        //获取所有设施区域名称
+        const initFacilityAreaType = async () => {
+            let res = await facilityAreaApi().getAllFacilityAreaList();
+            if (res.data.code === '200') {
+                state.regionNameList = JSON.parse(JSON.stringify(res.data.data));
+            } else {
+                ElMessage({
+                    type: 'warning',
+                    message: res.data.msg
+                });
+            }
+        };
+
+        //获取所有RFID名称
+        const initRFIDList = async () => {
+            let res = await RFIDApi().getAllRFIDList();
+            if (res.data.code === '200') {
+                state.RFIDList = JSON.parse(JSON.stringify(res.data.data));
             } else {
                 ElMessage({
                     type: 'warning',
@@ -118,24 +161,24 @@ export default defineComponent({
 
         // 打开生产装置弹窗
         const onOpenDialogRef = (type: string, value: any) => {
-            RFIDDialogRef.value.openProductionDeviceDialog(type, value);
+            inspectPointDialogRef.value.openInspectPointDialog(type, value, state.regionNameList, state.RFIDList);
         };
         // 删除角色
         const onDelProductionDevice = (row: any) => {
-            ElMessageBox.confirm(`此操作将永久删除该条生产装置：“${row.produceDeviceName}”，是否继续?`, '提示', {
+            ElMessageBox.confirm(`此操作将永久删除该巡检点：“${row.code}”，是否继续?`, '提示', {
                 confirmButtonText: '确认',
                 cancelButtonText: '取消',
                 type: 'warning'
             })
                 .then(async () => {
-                    let res = await RFIDApi().deleteRFID({ id: row.id });
+                    let res = await inspectPointApi().deleteInspectPoint({ id: row.id });
                     if (res.data.code === '200') {
                         ElMessage({
                             type: 'success',
                             duration: 2000,
                             message: '删除成功'
                         });
-                        await initRFIDTableData();
+                        await initInspectPointTableData();
                     } else {
                         ElMessage({
                             type: 'warning',
@@ -147,32 +190,36 @@ export default defineComponent({
         };
 
         const handleSearch = () => {
-            initRFIDTableData();
+            initInspectPointTableData();
         };
         // 分页改变
         const onHandleSizeChange = (val: number) => {
-            state.RFIDData.params.pageSize = val;
-            initRFIDTableData();
+            state.inspectPointData.params.pageSize = val;
+            initInspectPointTableData();
         };
         // 分页改变
         const onHandleCurrentChange = (val: number) => {
-            state.RFIDData.params.pageIndex = val;
-            initRFIDTableData();
+            state.inspectPointData.params.pageIndex = val;
+            initInspectPointTableData();
         };
         // 页面加载时
         onMounted(() => {
-            initRFIDTableData();
+            initInspectPointTableData();
+            initFacilityAreaType();
+            initRFIDList();
         });
 
         return {
+            Edit,
+            Delete,
             handleSearch,
             onOpenDialogRef,
             onHandleSizeChange,
             onDelProductionDevice,
             onHandleCurrentChange,
-            RFIDDialog,
-            RFIDDialogRef,
-            initRFIDTableData,
+            inspectPointDialog,
+            inspectPointDialogRef,
+            initInspectPointTableData,
             ...toRefs(state)
         };
     }

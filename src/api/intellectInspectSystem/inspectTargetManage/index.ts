@@ -11,6 +11,13 @@ export function inspectTargetApi() {
             });
         },
         // v1
+        getInspectTargetById: (id: number) => {
+            return request({
+                url: `/safeCheckQuota/select/getQuotaById?id=${id}`,
+                method: 'get'
+            });
+        },
+        // v1
         addInspectTarget: (data: object) => {
             return request({
                 url: `/safeCheckQuota/insert/saveQuota`,
@@ -39,6 +46,13 @@ export function inspectTargetApi() {
             return request({
                 url: `/prevent/device/select/listDevices`,
                 method: 'post'
+            });
+        },
+        // v1
+        getQuotaTypeList: () => {
+            return request({
+                url: `/safeCheckQuotaType/select/listQuotaType`,
+                method: 'get'
             });
         }
     };

@@ -5,7 +5,7 @@ export function RFIDApi() {
         // v1
         getRFIDList: (data: object) => {
             return request({
-                url: `/SafeCheckRfid/select/listRfidByPag`,
+                url: `/SafeCheckRfid/select/listRfidByPage`,
                 method: 'post',
                 data: data
             });
@@ -37,8 +37,8 @@ export function RFIDApi() {
         // v1
         getAllRFIDList: () => {
             return request({
-                url: `/prevent/device/select/listDevices`,
-                method: 'post'
+                url: `/SafeCheckRfid/select/listRfidName`,
+                method: 'get'
             });
         }
     };
