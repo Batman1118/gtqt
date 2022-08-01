@@ -34,6 +34,12 @@ export function riskControlMeasureApi() {
                 data: data
             });
         },
+        getAllRiskControlMeasureList: () => {
+            return request({
+                url: `/prevent/riskControlMeasure/select/listControlMeasure`,
+                method: 'post'
+            });
+        },
         getClassifyData: () => {
             return request({
                 url: `/prevent/riskControlMeasure/select/listMeasures`,

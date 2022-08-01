@@ -1,5 +1,5 @@
 <template>
-    <div class="login-container">
+    <div class="login-container" :key="once">
         <div class="topPanel">
             <div class="topPanelCont">
                 <div class="topTit">
@@ -113,6 +113,7 @@ interface LoginState {
     isScan: boolean;
     count: number;
     projectId: string;
+    once: number;
 }
 
 export default defineComponent({
@@ -131,7 +132,8 @@ export default defineComponent({
             tabsActiveName: 'account',
             isScan: false,
             count: 0,
-            projectId: '1'
+            projectId: '1',
+            once: 0
         });
         // 获取布局配置信息
         const getThemeConfig = computed(() => {
@@ -236,6 +238,7 @@ export default defineComponent({
         // };
         // 页面加载时
         onMounted(() => {
+            state.once += 1;
             NextLoading.done();
             // loginBg();
             // loginApp()

@@ -159,11 +159,11 @@ export default defineComponent({
             }
         };
 
-        // 打开生产装置弹窗
+        // 打开弹窗
         const onOpenDialogRef = (type: string, value: any) => {
             inspectPointDialogRef.value.openInspectPointDialog(type, value, state.regionNameList, state.RFIDList);
         };
-        // 删除角色
+        // 删除
         const onDelProductionDevice = (row: any) => {
             ElMessageBox.confirm(`此操作将永久删除该巡检点：“${row.code}”，是否继续?`, '提示', {
                 confirmButtonText: '确认',

@@ -110,7 +110,7 @@ interface TableDataState {
 interface levelListState {}
 interface DepartmentState {}
 
-export default defineComponent({
+export default {
     name: 'productionDevice',
     components: { productionDeviceDialog },
     setup() {
@@ -225,7 +225,7 @@ export default defineComponent({
             ...toRefs(state)
         };
     }
-});
+};
 </script>
 
 <style scoped></style>

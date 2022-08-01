@@ -29,7 +29,7 @@ export function userApi() {
         // v1
         getUserLByDepartment: (depId: number | null) => {
             return request({
-                url: `/account/dep/list?depId=${depId}`,
+                url: `/account/dep/list?depId=${depId == null ? '' : depId}`,
                 method: 'get'
             });
         }

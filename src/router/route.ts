@@ -76,7 +76,8 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         name: 'homeMenu',
         component: () => import('/@/views/homeMenu/homeMenu.vue'),
         meta: {
-            title: '登录'
+            title: '首页',
+            isKeepAlive: false
         }
     }
 ];

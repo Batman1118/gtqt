@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { ElMessage } from 'element-plus';
+import { ElMessage, ElMessageBox } from 'element-plus';
 import { Session } from '/@/utils/storage';
 import JSONbig from 'json-bigint';
 
@@ -14,6 +14,11 @@ const service = axios.create({
 service.interceptors.request.use(
     (config) => {
         // 在发送请求之前做些什么 token
+        // for (let key in config.data) {
+        //     if (config.data[key] == null || config.data[key] === undefined) {
+        //         delete config.data[key];
+        //     }
+        // }
         if (Session.get('token')) {
             (<any>config.headers).common['Authorization'] = `${Session.get('token')}`;
             (<any>config.headers).common['uid'] = `${Session.get('uid')}`;
@@ -52,8 +57,10 @@ service.interceptors.response.use(
             }, 2000);
         } else if (response.data.code && response.data.code === 'A0215') {
             ElMessage.error('token失效');
-            Session.clear();
-            window.location.href = '/';
+            setTimeout(() => {
+                Session.clear();
+                window.location.href = '/';
+            }, 2000);
         }
         // if(response.data.code && response.data.code !== '200'){
         return Promise.resolve(response);
@@ -84,7 +91,7 @@ service.interceptors.response.use(
         } else if (error.message == 'Network Error') {
             ElMessage.error('网络连接错误');
         } else {
-            if (error.response.data) ElMessage.error(error.response.statusText);
+            if (error.response.data) ElMessage.error(error.response.data.error);
             else ElMessage.error('接口路径找不到');
         }
         return Promise.reject(error);
