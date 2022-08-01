@@ -5,31 +5,15 @@ export function hiddenCheckApi() {
         // v1
         getHiddenCheckList: (data: object) => {
             return request({
-                url: `/prevent/dangerRectify/select/getDangerRectifyPage`,
+                url: `/prevent/dangerRectify/select/getRectifyOverPage`,
                 method: 'post',
                 data: data
             });
         },
         // v1
-        addHiddenCheck: (data: object) => {
+        submitHiddenCheck: (data: object) => {
             return request({
-                url: `/prevent/dangerManage/select/saveDangerManage`,
-                method: 'post',
-                data: data
-            });
-        },
-        // v1
-        modHiddenCheck: (data: object) => {
-            return request({
-                url: `/prevent/dangerRectify/update/updateDangerRectify`,
-                method: 'post',
-                data: data
-            });
-        },
-        // v1
-        deleteHiddenCheck: (data: object) => {
-            return request({
-                url: `/prevent/dangerRectify/delete/deleteDangerRectify`,
+                url: `/prevent/dangerRectify/update/reportRectify`,
                 method: 'post',
                 data: data
             });

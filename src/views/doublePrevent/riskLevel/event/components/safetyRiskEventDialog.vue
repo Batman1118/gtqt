@@ -1,40 +1,24 @@
 <template>
     <div class="system-add-menu-container">
-        <el-dialog :title="title" v-model="isSafetyRiskEventDialog" width="600px">
-            <el-form
-                :model="safetyRiskEventForm"
-                :rules="safetyRiskEventFormRules"
-                ref="safetyRiskAnalyseUnitFormRef"
-                size="default"
-                label-width="180px"
-            >
+        <el-dialog :title="title" v-model="isSafetyRiskEventDialog" width="600px" :close-on-click-modal="false">
+            <el-form :model="safetyRiskEventForm" :rules="safetyRiskEventFormRules" ref="safetyRiskAnalyseUnitFormRef" size="default" label-width="180px">
                 <el-row :gutter="35">
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                         <el-form-item label="安全风险分析单元名称" prop="riskUnitId">
                             <el-select class="input-length" v-model="safetyRiskEventForm.riskUnitId" placeholder="请输入安全风险分析单元名称">
-                                <el-option
-                                    v-for="item in allSafetyRiskEventData"
-                                    :key="item.id"
-                                    :label="item.riskUnitName"
-                                    :value="item.id"
-                                ></el-option>
+                                <el-option v-for="item in allSafetyRiskEventData" :key="item.id" :label="item.riskUnitName" :value="item.id"></el-option>
                             </el-select>
                         </el-form-item>
                     </el-col>
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                         <el-form-item label="安全风险事件名称" prop="riskEventName">
-                            <el-input
-                                class="input-length"
-                                v-model.trim="safetyRiskEventForm.riskEventName"
-                                placeholder="请输入生产装置名称"
-                                clearable
-                            ></el-input>
+                            <el-input class="input-length" v-model.trim="safetyRiskEventForm.riskEventName" placeholder="请输入生产装置名称" clearable></el-input>
                         </el-form-item>
                     </el-col>
                 </el-row>
             </el-form>
             <template #footer>
-                <span class="dialog-footer">
+                <span class="dialog-footer" v-show="disabled">
                     <el-button @click="isSafetyRiskEventDialog = !isSafetyRiskEventDialog" size="default">取 消</el-button>
                     <el-button type="primary" @click="submitSafetyRiskEventDialog" v-throttle size="default">确 实</el-button>
                 </span>
@@ -46,6 +30,7 @@
 <script lang="ts">
 interface stateType {
     isSafetyRiskEventDialog: Boolean;
+    disabled: Boolean;
     safetyRiskEventForm: {
         riskEventName: string | null;
         riskUnitId: number | null;
@@ -64,6 +49,7 @@ export default {
         const safetyRiskAnalyseUnitFormRef = ref();
         const state = reactive<stateType>({
             title: '',
+            disabled: false,
             departmentList: [],
             allSafetyRiskEventData: [],
             isSafetyRiskEventDialog: false,
@@ -78,20 +64,25 @@ export default {
         });
 
         //打开模态框
-        const openSafetyRiskEventDialog = (type: string, value: object, department: [], allSafetyRiskEventData: []) => {
+        const openSafetyRiskEventDialog = (type: string, value: object, allSafetyRiskEventData: []) => {
             state.isSafetyRiskEventDialog = true;
             state.allSafetyRiskEventData = JSON.parse(JSON.stringify(allSafetyRiskEventData));
-            state.departmentList = department;
             setTimeout(() => {
                 safetyRiskAnalyseUnitFormRef.value.clearValidate();
             });
             if (type === '新增') {
+                state.disabled = true;
                 state.title = '新增风险事件';
                 state.safetyRiskEventForm = {
                     riskEventName: null,
                     riskUnitId: null
                 };
+            } else if (type === '查看') {
+                state.disabled = false;
+                state.title = '查看风险事件';
+                state.safetyRiskEventForm = JSON.parse(JSON.stringify(value));
             } else {
+                state.disabled = true;
                 state.title = '修改风险事件';
                 state.safetyRiskEventForm = JSON.parse(JSON.stringify(value));
             }
