@@ -88,7 +88,7 @@ import { toRefs, reactive, onMounted, ref, defineComponent } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import workDialog from './components/workDialog.vue';
 import { workApi } from '/@/api/doublePreventSystem/work/index.ts';
-import { departmentApi } from '/@/api/department';
+import { departmentApi } from '/@/api/systemManage/department';
 import { Edit, Delete, View } from '@element-plus/icons-vue';
 import { checkUnitApi } from '/@/api/doublePreventSystem/checkUnit';
 

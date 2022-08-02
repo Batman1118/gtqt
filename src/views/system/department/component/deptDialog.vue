@@ -5,15 +5,7 @@
                 <el-row :gutter="35">
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                         <el-form-item label="上级部门">
-                            <el-cascader
-                                :options="deptData"
-                                :props="{ emitPath: false, checkStrictly: true, value: 'depId', label: 'depName' }"
-                                placeholder="请选择部门"
-                                clearable
-                                class="w100"
-                                v-model="departmentForm.parentDepId"
-                            >
-                            </el-cascader>
+                            <el-cascader :options="deptData" :props="{ emitPath: false, checkStrictly: true, value: 'depId', label: 'depName' }" placeholder="请选择部门" clearable class="w100" v-model="departmentForm.parentDepId"> </el-cascader>
                         </el-form-item>
                     </el-col>
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
@@ -41,7 +33,7 @@
 <script lang="ts">
 import { ElMessage } from 'element-plus';
 import { reactive, toRefs, onMounted, defineComponent } from 'vue';
-import { departmentApi } from '/@/api/department';
+import { departmentApi } from '/@/api/systemManage/department';
 
 // 定义接口来定义对象的类型
 interface TableDataRow {

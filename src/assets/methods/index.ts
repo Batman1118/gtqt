@@ -1,4 +1,4 @@
-import { userApi } from '/@/api/user';
+import { userApi } from '/@/api/systemManage/user';
 import { ElMessage } from 'element-plus';
 
 export async function getUserByDepartment(value: number | null) {

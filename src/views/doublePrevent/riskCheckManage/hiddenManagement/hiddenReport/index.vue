@@ -95,7 +95,7 @@ import { ElMessageBox, ElMessage } from 'element-plus';
 import reportDialog from './components/reportDialog.vue';
 import { Edit, Delete, View } from '@element-plus/icons-vue';
 import { hiddenReportApi } from '/@/api/doublePreventSystem/report';
-import { departmentApi } from '/@/api/department';
+import { departmentApi } from '/@/api/systemManage/department';
 import { productionDeviceApi } from '/@/api/doublePreventSystem/productionDevice';
 import { safetyRiskAnalyseUnitApi } from '/@/api/doublePreventSystem/safetyRiskAnalyseUnit';
 

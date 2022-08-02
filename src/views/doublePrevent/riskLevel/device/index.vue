@@ -70,7 +70,7 @@ import { toRefs, reactive, onMounted, ref, defineComponent } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import productionDeviceDialog from './components/productionDeviceDialog.vue';
 import { productionDeviceApi } from '/@/api/doublePreventSystem/productionDevice/index.ts';
-import { departmentApi } from '/@/api/department';
+import { departmentApi } from '/@/api/systemManage/department';
 import { Edit, Delete, View } from '@element-plus/icons-vue';
 
 // 定义接口来定义对象的类型

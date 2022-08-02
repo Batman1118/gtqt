@@ -60,7 +60,7 @@ import { toRefs, reactive, onMounted, ref, defineComponent } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import checkDialog from './components/checkDialog.vue';
 import { Check, Delete, View } from '@element-plus/icons-vue';
-import { departmentApi } from '/@/api/department';
+import { departmentApi } from '/@/api/systemManage/department';
 import { hiddenCheckApi } from '/@/api/doublePreventSystem/check';
 
 // 定义接口来定义对象的类型

@@ -47,19 +47,7 @@
                 </el-table-column>
             </el-table>
             <br />
-            <el-pagination
-                @size-change="onHandleSizeChange"
-                @current-change="onHandleCurrentChange"
-                :pager-count="5"
-                :page-sizes="[10, 20, 30]"
-                v-model:current-page="rectifyData.params.pageIndex"
-                background
-                v-model:page-size="rectifyData.params.pageSize"
-                layout="total, sizes, prev, pager, next, jumper"
-                :total="rectifyData.total"
-                class="page-position"
-            >
-            </el-pagination>
+            <el-pagination @size-change="onHandleSizeChange" @current-change="onHandleCurrentChange" :pager-count="5" :page-sizes="[10, 20, 30]" v-model:current-page="rectifyData.params.pageIndex" background v-model:page-size="rectifyData.params.pageSize" layout="total, sizes, prev, pager, next, jumper" :total="rectifyData.total" class="page-position"> </el-pagination>
             <br />
             <br />
         </el-card>
@@ -73,7 +61,7 @@ import { ElMessageBox, ElMessage } from 'element-plus';
 import rectifyDialog from './components/rectifyDialog.vue';
 import { Edit, Delete } from '@element-plus/icons-vue';
 import { hiddenRectifyApi } from '/@/api/doublePreventSystem/rectify';
-import { departmentApi } from '/@/api/department';
+import { departmentApi } from '/@/api/systemManage/department';
 import { productionDeviceApi } from '/@/api/doublePreventSystem/productionDevice';
 
 // 定义接口来定义对象的类型

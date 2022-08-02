@@ -64,7 +64,7 @@ interface stateType {
 import { reactive, toRefs, ref } from 'vue';
 import { safetyRiskAnalyseUnitApi } from '/@/api/doublePreventSystem/safetyRiskAnalyseUnit';
 import { ElMessage } from 'element-plus';
-import { userApi } from '/@/api/user';
+import { userApi } from '/@/api/systemManage/user';
 import { getUserByDepartment } from '/@/assets/methods';
 export default {
     name: 'productionDeviceDialog',

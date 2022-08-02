@@ -72,7 +72,7 @@ import { ElMessageBox, ElMessage } from 'element-plus';
 import rectifyDialog from './components/rectifyDialog.vue';
 import { Edit, Delete, Check, View } from '@element-plus/icons-vue';
 import { hiddenRectifyApi } from '/@/api/doublePreventSystem/rectify';
-import { departmentApi } from '/@/api/department';
+import { departmentApi } from '/@/api/systemManage/department';
 import { productionDeviceApi } from '/@/api/doublePreventSystem/productionDevice';
 
 // 定义接口来定义对象的类型

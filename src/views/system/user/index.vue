@@ -34,34 +34,13 @@
                 <el-table-column prop="gmtCreate" label="创建时间" show-overflow-tooltip></el-table-column>
                 <el-table-column label="操作" width="100">
                     <template #default="scope">
-                        <el-button
-                            :disabled="scope.row.userName === 'admin'"
-                            size="small"
-                            text
-                            type="primary"
-                            @click="onOpenUserDialog('修改', scope.row)"
-                            >修改</el-button
-                        >
-                        <el-button :disabled="scope.row.userName === 'admin'" size="small" text type="primary" @click="onRowDel(scope.row)"
-                            >删除</el-button
-                        >
+                        <el-button :disabled="scope.row.userName === 'admin'" size="small" text type="primary" @click="onOpenUserDialog('修改', scope.row)">修改</el-button>
+                        <el-button :disabled="scope.row.userName === 'admin'" size="small" text type="primary" @click="onRowDel(scope.row)">删除</el-button>
                     </template>
                 </el-table-column>
             </el-table>
             <br />
-            <el-pagination
-                @size-change="onHandleSizeChange"
-                @current-change="onHandleCurrentChange"
-                class="page-position"
-                :pager-count="5"
-                :page-sizes="[10, 20, 30]"
-                v-model:current-page="userTableData.listQuery.pageIndex"
-                background
-                v-model:page-size="userTableData.listQuery.pageSize"
-                layout="total, sizes, prev, pager, next, jumper"
-                :total="userTableData.total"
-            >
-            </el-pagination>
+            <el-pagination @size-change="onHandleSizeChange" @current-change="onHandleCurrentChange" class="page-position" :pager-count="5" :page-sizes="[10, 20, 30]" v-model:current-page="userTableData.listQuery.pageIndex" background v-model:page-size="userTableData.listQuery.pageSize" layout="total, sizes, prev, pager, next, jumper" :total="userTableData.total"> </el-pagination>
             <br />
             <br />
         </el-card>
@@ -73,9 +52,9 @@
 import { toRefs, reactive, onMounted, ref, defineComponent } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import userDialog from '/@/views/system/user/component/userDialog.vue';
-import { userApi } from '/@/api/user';
-import { departmentApi } from '/@/api/department';
-import { useRoleApi } from '/@/api/role';
+import { userApi } from '/@/api/systemManage/user';
+import { departmentApi } from '/@/api/systemManage/department';
+import { useRoleApi } from '/@/api/systemManage/role';
 
 // 定义接口来定义对象的类型
 interface TableDataRow {

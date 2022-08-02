@@ -69,7 +69,7 @@ import { toRefs, reactive, onMounted, ref, defineComponent } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import recordDialog from './components/recordDialog.vue';
 import { recordApi } from '/@/api/doublePreventSystem/record/index.ts';
-import { departmentApi } from '/@/api/department';
+import { departmentApi } from '/@/api/systemManage/department';
 import { checkUnitApi } from '/@/api/doublePreventSystem/checkUnit';
 import { View, Check } from '@element-plus/icons-vue';
 

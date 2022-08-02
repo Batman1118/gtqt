@@ -62,8 +62,8 @@ import { toRefs, reactive, onMounted, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import safetyRiskAnalyseUnitDialog from './components/safetyRiskAnalyseUnitDialog.vue';
 import { safetyRiskAnalyseUnitApi } from '/@/api/doublePreventSystem/safetyRiskAnalyseUnit/index.ts';
-import { departmentApi } from '/@/api/department';
-import { userApi } from '/@/api/user';
+import { departmentApi } from '/@/api/systemManage/department';
+import { userApi } from '/@/api/systemManage/user';
 import { productionDeviceApi } from '/@/api/doublePreventSystem/productionDevice';
 import { Edit, Delete, View } from '@element-plus/icons-vue';
 

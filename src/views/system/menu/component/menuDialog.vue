@@ -5,15 +5,7 @@
                 <el-row :gutter="35">
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                         <el-form-item label="上级菜单">
-                            <el-cascader
-                                :options="menuData"
-                                :props="{ checkStrictly: true, value: 'id', label: 'title' }"
-                                placeholder="请选择上级菜单"
-                                clearable
-                                class="w100"
-                                v-model="ruleForm.menuSuperior"
-                            >
-                            </el-cascader>
+                            <el-cascader :options="menuData" :props="{ checkStrictly: true, value: 'id', label: 'title' }" placeholder="请选择上级菜单" clearable class="w100" v-model="ruleForm.menuSuperior"> </el-cascader>
                         </el-form-item>
                     </el-col>
                     <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
@@ -56,13 +48,7 @@
                     </el-col>
                     <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
                         <el-form-item label="项目名">
-                            <el-select
-                                @change="handelMenu"
-                                v-model="ruleForm.projectId"
-                                controls-position="right"
-                                placeholder="请输入排序"
-                                class="w100"
-                            >
+                            <el-select @change="handelMenu" v-model="ruleForm.projectId" controls-position="right" placeholder="请输入排序" class="w100">
                                 <el-option v-for="item in projectList" :key="item.key" :value="item.id" :label="item.name"> </el-option>
                             </el-select>
                         </el-form-item>
@@ -98,7 +84,7 @@ import { storeToRefs } from 'pinia';
 import { useRoutesList } from '/@/stores/routesList';
 import { i18n } from '/@/i18n/index';
 import IconSelector from '/@/components/iconSelector/index.vue';
-import { useMenuApi } from '/@/api/menu/index';
+import { useMenuApi } from '/@/api/systemManage/menu/index';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import { Session } from '/@/utils/storage';
 // import { setBackEndControlRefreshRoutes } from "/@/router/backEnd";

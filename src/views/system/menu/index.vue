@@ -66,13 +66,13 @@ import { ElMessageBox, ElMessage } from 'element-plus';
 import { storeToRefs } from 'pinia';
 import { useRoutesList } from '/@/stores/routesList';
 import menuDialog from '/@/views/system/menu/component/menuDialog.vue';
-import { useMenuApi } from '/@/api/menu';
+import { useMenuApi } from '/@/api/systemManage/menu';
 import { Session } from '/@/utils/storage';
 import pinia from '/@/stores';
 import { dynamicRoutes } from '/@/router/route';
 import { useUserInfo } from '/@/stores/userInfo';
 import { initBackEndControlRoutes } from '/@/router/backEnd';
-import { useRoleApi } from '/@/api/role';
+import { useRoleApi } from '/@/api/systemManage/role';
 
 export default defineComponent({
     name: 'systemMenu',
