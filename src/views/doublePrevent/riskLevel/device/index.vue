@@ -90,9 +90,9 @@ interface TableDataState {
         params: {
             pageIndex: number;
             pageSize: number;
-            riskLevel: number | null;
+            riskLevel: number | null | '';
             status: number;
-            depId: number | null;
+            depId: number | null | '';
             location: string | null;
             produceDeviceName: string | null;
         };
@@ -141,6 +141,8 @@ export default {
         });
         // 初始化表格数据
         const initProductionDeviceTableData = async () => {
+            state.productionDeviceData.params.riskLevel = state.productionDeviceData.params.riskLevel === '' ? null : state.productionDeviceData.params.riskLevel;
+            state.productionDeviceData.params.depId = state.productionDeviceData.params.depId === '' ? null : state.productionDeviceData.params.depId;
             let res = await productionDeviceApi().getProductionDeviceList(state.productionDeviceData.params);
             if (res.data.code === '200') {
                 state.productionDeviceData.data = res.data.data;

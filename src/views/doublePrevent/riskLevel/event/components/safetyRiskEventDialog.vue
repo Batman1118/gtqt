@@ -20,7 +20,7 @@
             <template #footer>
                 <span class="dialog-footer" v-show="disabled">
                     <el-button @click="isSafetyRiskEventDialog = !isSafetyRiskEventDialog" size="default">取 消</el-button>
-                    <el-button type="primary" @click="submitSafetyRiskEventDialog" v-throttle size="default">确 实</el-button>
+                    <el-button type="primary" @click="submitSafetyRiskEventDialog" v-throttle size="default">确 定</el-button>
                 </span>
             </template>
         </el-dialog>

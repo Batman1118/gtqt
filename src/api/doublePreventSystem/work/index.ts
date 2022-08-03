@@ -21,7 +21,7 @@ export function workApi() {
         // v1
         modWork: (data: object) => {
             return request({
-                url: `/prevent/checkTask/update/updateCheckWork`,
+                url: `/prevent/checkWork/update/updateCheckWork`,
                 method: 'post',
                 data: data
             });

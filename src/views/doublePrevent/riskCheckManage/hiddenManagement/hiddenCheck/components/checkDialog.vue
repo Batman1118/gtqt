@@ -13,7 +13,7 @@
             <template #footer>
                 <span class="dialog-footer">
                     <el-button @click="isShowCheckDialog = !isShowCheckDialog" size="default">取 消</el-button>
-                    <el-button type="primary" @click="submitCheck" v-throttle size="default">确 实</el-button>
+                    <el-button type="primary" @click="submitCheck" v-throttle size="default">确 定</el-button>
                 </span>
             </template>
         </el-dialog>

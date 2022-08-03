@@ -10,27 +10,14 @@
                     </el-col>
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                         <el-form-item label="指标类型" prop="quotaTypeId">
-                            <el-select
-                                class="input-length"
-                                v-model="inspectTargetForm.quotaTypeId"
-                                @change="changeQuotaUnit"
-                                placeholder="请选择指标类型"
-                                clearable
-                                filterable
-                            >
+                            <el-select class="input-length" v-model="inspectTargetForm.quotaTypeId" @change="changeQuotaUnit" placeholder="请选择指标类型" clearable filterable>
                                 <el-option v-for="item in quotaTypeList" :key="item.id" :label="item.type" :value="item.id"></el-option>
                             </el-select>
                         </el-form-item>
                     </el-col>
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                         <el-form-item label="指标单位" prop="quotaUnit">
-                            <el-input
-                                class="input-length"
-                                v-model.trim="inspectTargetForm.quotaUnit"
-                                type="textarea"
-                                placeholder="请输入指标单位"
-                                maxlength="150"
-                            ></el-input>
+                            <el-input class="input-length" v-model.trim="inspectTargetForm.quotaUnit" type="textarea" placeholder="请输入指标单位" maxlength="150"></el-input>
                         </el-form-item>
                     </el-col>
                 </el-row>
@@ -38,7 +25,7 @@
             <template #footer>
                 <span class="dialog-footer">
                     <el-button @click="isShowInspectTargetDialog = !isShowInspectTargetDialog" size="default">取 消</el-button>
-                    <el-button type="primary" @click="submitInspectTarget" v-throttle size="default">确 实</el-button>
+                    <el-button type="primary" @click="submitInspectTarget" v-throttle size="default">确 定</el-button>
                 </span>
             </template>
         </el-dialog>
@@ -116,9 +103,7 @@ export default {
         };
 
         const changeQuotaUnit = () => {
-            state.inspectTargetForm.quotaUnit = JSON.parse(JSON.stringify(state.quotaTypeList)).find(
-                (item: any) => item.id === state.inspectTargetForm.quotaTypeId
-            ).unit;
+            state.inspectTargetForm.quotaUnit = JSON.parse(JSON.stringify(state.quotaTypeList)).find((item: any) => item.id === state.inspectTargetForm.quotaTypeId).unit;
         };
 
         //新增修改提交

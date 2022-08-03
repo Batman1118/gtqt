@@ -117,7 +117,7 @@ export default {
         const getAllSafetyRiskEventData = async () => {
             let res = await safetyRiskAnalyseUnitApi().getAllSafetyRiskAnalyseUnitList();
             if (res.data.code === '200') {
-                state.allSafetyRiskEventData = res.data.data;
+                state.allSafetyRiskEventData = JSON.parse(JSON.stringify(res.data.data));
             } else {
                 ElMessage({
                     type: 'warning',

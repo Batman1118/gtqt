@@ -20,10 +20,9 @@ export function recordApi() {
             });
         },
 
-        // v1
-        deleteRecord: (data: object) => {
+        getTask: (data: object) => {
             return request({
-                url: `/prevent/checkWork/delete/deleteCheckWork`,
+                url: `/prevent/checkTask/update/taskToUser`,
                 method: 'post',
                 data: data
             });

@@ -67,7 +67,7 @@
             <template #footer>
                 <span class="dialog-footer">
                     <el-button @click="isShowUserDialog = !isShowUserDialog" size="default">取 消</el-button>
-                    <el-button type="primary" v-throttle @click="onSubmit" size="default">新 增</el-button>
+                    <el-button type="primary" v-throttle @click="onSubmit" size="default">确 定</el-button>
                 </span>
             </template>
         </el-dialog>
