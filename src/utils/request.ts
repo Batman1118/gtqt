@@ -13,12 +13,11 @@ const service = axios.create({
 
 service.interceptors.request.use(
     (config) => {
-        // 在发送请求之前做些什么 token
-        // for (let key in config.data) {
-        //     if (config.data[key] == null || config.data[key] === undefined) {
-        //         delete config.data[key];
-        //     }
-        // }
+        for (let key in config.data) {
+            if (config.data[key] == '') {
+                config.data[key] = null;
+            }
+        }
         if (Session.get('token')) {
             (<any>config.headers).common['Authorization'] = `${Session.get('token')}`;
             (<any>config.headers).common['uid'] = `${Session.get('uid')}`;
