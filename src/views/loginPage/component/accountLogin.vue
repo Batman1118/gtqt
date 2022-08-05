@@ -157,7 +157,7 @@ export default defineComponent({
 <style scoped lang="scss">
 .login-content-form {
     margin-top: 40px;
-    width: 420px;
+    width: 100%;
 
     .el-input::v-deep .el-input__wrapper {
         height: 56px;
