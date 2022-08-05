@@ -3,7 +3,7 @@ import request from '/@/utils/request';
 export function workingHoursApi() {
     return {
         // 获取工作时间段列表
-        getWorkTimePeriod: (value: { name: string }) => {
+        getWorkTimePeriod: () => {
             return request({
                 url: `/workTime/getWorkTimePeriod`,
                 method: 'get'
