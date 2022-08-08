@@ -3,6 +3,10 @@
         <el-card shadow="hover">
             <div class="system-user-search mb15">
                 <div class="basic-line">
+                    <span>生产装置名称:</span>
+                    <el-input v-model="productionDeviceData.params.produceDeviceName" class="input-box"> </el-input>
+                </div>
+                <div class="basic-line">
                     <span>风险等级：</span>
                     <el-select v-model="productionDeviceData.params.riskLevel" clearable filterable class="input-box" placeholder="请选择风险等级">
                         <el-option v-for="item in levelList" :key="item.id" :label="item.name" :value="item.id"></el-option>

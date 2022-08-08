@@ -188,8 +188,8 @@ export default defineComponent({
         });
         // 初始化表格数据
         const initWorkTableData = async () => {
-            state.workData.params.checkWorkType = state.workData.params.checkWorkType === '' ? null : state.workData.params.checkWorkType;
-            state.workData.params.checkWorkStatus = state.workData.params.checkWorkStatus === '' ? null : state.workData.params.checkWorkStatus;
+            // state.workData.params.checkWorkType = state.workData.params.checkWorkType === '' ? null : state.workData.params.checkWorkType;
+            // state.workData.params.checkWorkStatus = state.workData.params.checkWorkStatus === '' ? null : state.workData.params.checkWorkStatus;
             let res = await workApi().getWorkList(state.workData.params);
             if (res.data.code === '200') {
                 state.workData.data = res.data.data;

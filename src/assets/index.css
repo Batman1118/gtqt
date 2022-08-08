@@ -1,0 +1,10 @@
+.pot {
+	position: absolute;
+	top: 19px;
+	right: 40px;
+    border: none !important;
+    padding: 0;
+}
+.pot:focus,.pot:hover{
+  background-color: #fff !important;
+}

@@ -10,7 +10,7 @@ export function useLoginApi() {
         // v1
         signIn: (params: object) => {
             return request({
-                url: '/auth/login',
+                url: import.meta.env.VITE_API_URL + '/auth/login',
                 method: 'post',
                 data: params
             });
@@ -18,7 +18,7 @@ export function useLoginApi() {
         // v1
         signOut: () => {
             return request({
-                url: '/auth/logout',
+                url: import.meta.env.VITE_API_URL + '/auth/logout',
                 method: 'post'
             });
         }

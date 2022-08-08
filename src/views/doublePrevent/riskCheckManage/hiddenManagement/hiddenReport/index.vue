@@ -149,7 +149,7 @@ export default defineComponent({
                 loading: false,
                 params: {
                     pageIndex: 1,
-                    pageSize: 15,
+                    pageSize: 10,
                     dangerLevel: null,
                     dangerSource: null,
                     dangerStatus: null,

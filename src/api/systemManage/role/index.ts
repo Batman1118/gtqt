@@ -5,14 +5,14 @@ export function useRoleApi() {
         // v2
         getRoleList: () => {
             return request({
-                url: `/role/list`,
+                url: import.meta.env.VITE_API_URL + `/role/list`,
                 method: 'post'
             });
         },
         // v2
         addRole: (data: object) => {
             return request({
-                url: `/role/add`,
+                url: import.meta.env.VITE_API_URL + `/role/add`,
                 method: 'post',
                 data: data
             });
@@ -20,7 +20,7 @@ export function useRoleApi() {
         // v2
         modRole: (data: object) => {
             return request({
-                url: `/role/mod`,
+                url: import.meta.env.VITE_API_URL + `/role/mod`,
                 method: 'post',
                 data: data
             });
@@ -28,10 +28,10 @@ export function useRoleApi() {
         // v2
         deleteRole: (value?: object) => {
             return request({
-                url: `/role/del`,
+                url: import.meta.env.VITE_API_URL + `/role/del`,
                 method: 'post',
                 data: value
             });
-        },
+        }
     };
 }

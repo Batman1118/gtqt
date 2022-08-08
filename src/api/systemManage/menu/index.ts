@@ -11,14 +11,14 @@ export function useMenuApi() {
         // v2
         getMenuAdmin: (value?: string) => {
             return request({
-                url: `/auth/menu?projectId= ${value}`,
+                url: import.meta.env.VITE_API_URL + `/auth/menu?projectId= ${value}`,
                 method: 'post'
             });
         },
         // v1
         addMenu: (value?: object) => {
             return request({
-                url: `/menu/add`,
+                url: import.meta.env.VITE_API_URL + `/menu/add`,
                 method: 'post',
                 data: value
             });
@@ -26,7 +26,7 @@ export function useMenuApi() {
         // v1
         modMenu: (value?: object) => {
             return request({
-                url: `/menu/mod`,
+                url: import.meta.env.VITE_API_URL + `/menu/mod`,
                 method: 'post',
                 data: value
             });
@@ -34,7 +34,7 @@ export function useMenuApi() {
         // v1
         deleteMenu: (value?: object) => {
             return request({
-                url: `/menu/del`,
+                url: import.meta.env.VITE_API_URL + `/menu/del`,
                 method: 'post',
                 data: value
             });
@@ -42,7 +42,7 @@ export function useMenuApi() {
         // v1
         getProjectList: () => {
             return request({
-                url: `/project/list`,
+                url: import.meta.env.VITE_API_URL + `/project/list`,
                 method: 'post'
             });
         }

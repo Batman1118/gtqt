@@ -121,11 +121,14 @@ export default {
                 measureDesc: null
             },
             riskControlMeasureFormRules: {
-                riskCode: [{ required: true, message: '请填写安全风险分析对象编码', trigger: 'blur' }],
-                riskUnitName: [{ required: true, message: '请填写安全风险分析单元名称', trigger: 'blur' }],
-                liableDepId: [{ required: true, message: '请选择责任部门', trigger: 'change' }],
-                liablePersonId: [{ required: true, message: '请选择责任人', trigger: 'change' }],
-                produceDeviceId: [{ required: true, message: '请选择生产装置', trigger: 'change' }]
+                riskEventId: [{ required: true, message: '请选择风险事件', trigger: 'change' }],
+                controlMeasureCode: [{ required: true, message: '请填写风险措施编码', trigger: 'blur' }],
+                controlType: [{ required: true, message: '请选择管控方式', trigger: 'change' }],
+                checkContent: [{ required: true, message: '请填写管控内容', trigger: 'blur' }],
+                classify1: [{ required: true, message: '请选择管控措施分类1', trigger: 'change' }],
+                classify2: [{ required: true, message: '请选择管控措施分类2', trigger: 'change' }],
+                classify3: [{ required: true, message: '请填写管控措施分类3', trigger: 'blur' }],
+                measureDesc: [{ required: true, message: '请填写措施说明', trigger: 'blur' }]
             }
         });
 

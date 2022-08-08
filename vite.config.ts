@@ -14,9 +14,11 @@ const alias: Record<string, string> = {
 const viteConfig = defineConfig((mode: ConfigEnv) => {
     const env = loadEnv(mode.mode, process.cwd());
     return {
+        publicPath: './',
         plugins: [vue()],
         root: process.cwd(),
         resolve: { alias },
+        assetsInclude: ['**/*.JPG'],
         base: mode.command === 'serve' ? './' : env.VITE_PUBLIC_PATH,
         hmr: true,
         optimizeDeps: {

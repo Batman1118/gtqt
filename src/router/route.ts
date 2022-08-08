@@ -79,5 +79,13 @@ export const staticRoutes: Array<RouteRecordRaw> = [
             title: '首页',
             isKeepAlive: false
         }
+    },
+    {
+        path: '/intelligentMap',
+        name: 'intelligentMap',
+        component: () => import('/@/views/intellectInspect/intelligentMap/index.vue'),
+        meta: {
+            title: '巡检路线'
+        }
     }
 ];

@@ -114,7 +114,7 @@ interface controlTypeType {
 }
 interface classifyOneType {
     id: number;
-    classifyOneType: string;
+    riskMeasureName: string;
 }
 
 interface SafetyRiskEventDataState {}

@@ -1,0 +1,392 @@
+<template>
+	<div class="system-user-container">
+		<el-card shadow="hover">
+			<div class="system-user-search mb15">
+				<el-form size="default" label-width="80px" :inline="true">
+					<el-form-item prop="telephone">
+						<el-input v-model="listQuery.searchParams.suppliesName" placeholder="请选择应急物资" class="input-with-select">
+							<template #append>
+								<el-button :icon="Search" @click="daiInpt" />
+							</template>
+						</el-input>
+					</el-form-item>
+					<el-button size="default" type="primary" class="ml10" @click="onSubmit"> 查询 </el-button>
+					<el-button size="default" class="ml10" @click="submitReset"> 重置 </el-button>
+				</el-form>
+			</div>
+			<div class="button_Line">
+				<div class="button_Left">
+					<el-button size="default" type="primary" @click="onOpenAdd('新建')">
+						<el-icon> <Plus /> </el-icon>新建
+					</el-button>
+					<el-button size="default" type="warning" plain :disabled="warning">
+						<el-icon> <Edit /> </el-icon>修改
+					</el-button>
+					<el-button size="default" type="danger" plain @click="onDeleteAll" :disabled="danger">
+						<el-icon> <Delete /> </el-icon>删除
+					</el-button>
+				</div>
+				<div class="button_Right">
+					<el-button>
+						<el-icon>
+							<Download />
+						</el-icon>
+					</el-button>
+					<el-button>
+						<el-icon>
+							<Refresh />
+						</el-icon>
+					</el-button>
+				</div>
+			</div>
+			<el-table :data="tableData" style="width: 100%" ref="multipleTableRef" @selection-change="handleSelectionChange">
+				<el-table-column align="center" type="selection" width="55" />
+				<el-table-column align="center" prop="suppliesName" label="应急物资" min-width="120" show-overflow-tooltip sortable></el-table-column>
+				<el-table-column align="center" label="保养结果" min-width="120" show-overflow-tooltip sortable>
+					<template #default="scope">
+						<span v-if="scope.row.maintainResult == 1">正常</span>
+						<span v-if="scope.row.maintainResult == 2">异常</span>
+					</template>
+				</el-table-column>
+				<el-table-column align="center" prop="maintainTime" label="保养日期" min-width="120" show-overflow-tooltip sortable></el-table-column>
+				<el-table-column label="操作" width="200" align="center" fixed="right">
+					<template #default="scope">
+						<el-button size="small" text type="primary" @click="onEdit('查看', scope.row.id)">
+							<el-icon style="margin-right: 5px"> <View /> </el-icon>查看
+						</el-button>
+						<el-button size="small" text type="primary" @click="onEdit('修改', scope.row.id)">
+							<el-icon style="margin-right: 5px"> <EditPen /> </el-icon>修改
+						</el-button>
+						<el-button size="small" text type="primary" @click="onRowDel(scope.row.id)">
+							<el-icon> <Delete /> </el-icon>删除
+						</el-button>
+					</template>
+				</el-table-column>
+			</el-table>
+			<div class="pages">
+				<el-pagination
+					v-if="tableData.length == 0 ? false : true"
+					v-model:currentPage="pageIndex"
+					v-model:page-size="pageSize"
+					:page-sizes="[10, 20, 30]"
+					:pager-count="5"
+					layout="total, sizes, prev, pager, next, jumper"
+					:total="total"
+					@size-change="handleSizeChange"
+					@current-change="handleCurrentChange"
+				/>
+			</div>
+		</el-card>
+		<EmergencySupplies ref="showRef" @SearchUser="onUser" />
+		<OpenSee ref="editRef" />
+		<upData ref="upShow"></upData>
+		<OpenAdd ref="addRef" @myAdd="onMyAdd" />
+	</div>
+</template>
+
+<script lang="ts">
+import { reactive, onMounted, ref, defineComponent } from 'vue';
+import {
+	ElMessageBox,
+	ElMessage,
+	// ElTable,
+	// FormInstance,
+} from 'element-plus';
+import { Plus, Search, Delete, Edit, Download, Refresh, View, EditPen } from '@element-plus/icons-vue';
+// import OpenSee from '/@/views/contingencyManagement/emergencyPlanStartRecord/component/openSee.vue';
+// import UpData from '/@/views/contingencyManagement/panManagement/component/upData.vue';
+// import EmergencySupplies from '/@/components/emergencySupplies/index.vue';
+// import OpenAdd from '/@/views/contingencyManagement/emergencyResources/maintenanceOfEmergencyMaterials/component/openAdd.vue';
+// import { contingencyApi } from '/@/api/contingency';
+// import { emergencySuppliesMaintainApi } from '/@/api/emergencySuppliesMaintain';
+
+import OpenSee from '../../emergencyPlanStartRecord/component/openSee.vue';
+import UpData from '../../panManagement/component/upData.vue';
+import EmergencySupplies from '../../../../components/emergencySupplies/index.vue';
+import OpenAdd from '../maintenanceOfEmergencyMaterials/component/openAdd.vue';
+import { maintenanceEmergencyMaterialsApi } from '/@/api/contingencyManagement/maintenanceEmergencyMaterials';
+
+export default defineComponent({
+	name: 'systemUser',
+	components: {
+		OpenSee,
+		View,
+		OpenAdd,
+		EditPen,
+		Plus,
+		Edit,
+		Delete,
+		EmergencySupplies,
+		Download,
+		Refresh,
+		UpData,
+	},
+	setup() {
+		//定义表单
+		const listQuery = reactive({
+			pageIndex: 1,
+			pageSize: 10,
+			searchParams: {
+				suppliesId: '',
+			},
+		});
+		// 定义表格数据
+		const tableData = ref([]);
+		// 请求列表数据
+		const onSubmit = async () => {
+			let res = await maintenanceEmergencyMaterialsApi().getMaintenanceEmergencyMaterialsList(listQuery);
+			if (res.data.code == 200) {
+				tableData.value = res.data.data;
+				pageIndex.value = res.data.pageIndex;
+				pageSize.value = res.data.pageSize;
+				total.value = res.data.total;
+			} else {
+				ElMessage({
+					showClose: true,
+					message: res.data.msg,
+					type: 'error',
+				});
+			}
+		};
+		// 重置
+		const submitReset = () => {
+			listQuery.searchParams.suppliesId = '';
+			listQuery.searchParams.suppliesName="";
+			onSubmit();
+		};
+		const warning = ref(true);
+		const danger = ref(true);
+		const deletAll = ref();
+		const handleSelectionChange = (val: any) => {
+			let valId = JSON.parse(JSON.stringify(val));
+			let arr = [];
+			for (let i = 0; i < valId.length; i++) {
+				arr.push(valId[i].id);
+			}
+			deletAll.value = arr
+			if (val.length == 1) {
+				warning.value = false;
+				danger.value = false;
+			} else if (val.length == 0) {
+				warning.value = true;
+				danger.value = true;
+			} else {
+				warning.value = true;
+				danger.value = false;
+			}
+		};
+
+		// 打开新建用户弹窗
+		const addRef = ref();
+		const onOpenAdd = (data:any) => {
+			addRef.value.openDialog(data);
+		};
+		// 新增后刷新
+		const onMyAdd = (e: boolean) => {
+			if (e) {
+				onSubmit();
+			} else {
+				onSubmit();
+			}
+		};
+		// 打开修改用户弹窗
+		const onEdit = (val: string, row: object) => {
+			if (val == '详情') {
+				addRef.value.openDialog(val, row);
+			} else {
+				addRef.value.openDialog(val, row);
+			}
+		};
+		// 删除
+		const onRowDel = (data: any) => {
+			let arr=[]
+			arr.push(data)
+			ElMessageBox.confirm('确定删除所选项吗?', '提示', {
+				confirmButtonText: '确定',
+				cancelButtonText: '取消',
+				type: 'warning',
+			})
+				.then(() => {
+					maintenanceEmergencyMaterialsApi()
+						.deleteMaintenanceEmergencyMaterials(arr)
+						.then((res) => {
+							if (res.data.code == 200) {
+								ElMessage({
+									showClose: true,
+									message: res.data.msg,
+									type: 'success',
+								});
+								onSubmit();
+							} else {
+								ElMessage({
+									showClose: true,
+									message: res.data.msg,
+									type: 'error',
+								});
+								onSubmit();
+							}
+						});
+				})
+				.catch(() => {});
+		};
+		// 多选删除
+		const onDeleteAll = () => {
+			ElMessageBox.confirm('确定删除所选项吗?', '提示', {
+				confirmButtonText: '确定',
+				cancelButtonText: '取消',
+				type: 'warning',
+			})
+				.then(() => {
+					maintenanceEmergencyMaterialsApi()
+						.deleteMaintenanceEmergencyMaterials(deletAll.value)
+						.then((res) => {
+							if (res.data.code == 200) {
+								ElMessage({
+									showClose: true,
+									message: res.data.msg,
+									type: 'success',
+								});
+								onSubmit();
+							} else {
+								ElMessage({
+									showClose: true,
+									message: res.data.msg,
+									type: 'error',
+								});
+								onSubmit();
+							}
+						});
+				})
+				.catch(() => {});
+		};
+		// 上传
+		const upShow = ref();
+		const upButton = () => {
+			upShow.value.openDialog();
+		};
+		// 应急物资弹窗
+		const showRef = ref();
+		const daiInpt = () => {
+			showRef.value.openDailog();
+		};
+		const onUser = (e: any) => {
+			listQuery.searchParams.suppliesId = e.id;
+			listQuery.searchParams.suppliesName=e.name
+		};
+		// 分页
+		const pageIndex = ref();
+		const pageSize = ref();
+		const total = ref();
+		// 分页改变
+		const handleSizeChange = (val: number) => {
+			listQuery.pageSize = val;
+			onSubmit();
+		};
+		// 分页未改变
+		const handleCurrentChange = (val: number) => {
+			listQuery.pageIndex = val;
+			onSubmit();
+		};
+		// 页面加载时
+		onMounted(() => {
+			onSubmit();
+		});
+		return {
+			upButton,
+			upShow,
+			Edit,
+			onRowDel,
+			handleSizeChange,
+			handleCurrentChange,
+			Search,
+			daiInpt,
+			showRef,
+			onOpenAdd, //新增
+			addRef,
+			onSubmit,
+			submitReset,
+			onMyAdd,
+			listQuery,
+			warning,
+			danger,
+			tableData,
+			pageIndex,
+			pageSize,
+			total,
+			handleSelectionChange,
+			onDeleteAll,
+			onEdit,
+			onUser,
+		};
+	},
+});
+</script>
+<style scoped lang="scss">
+.table_Box {
+	padding: 20px;
+	background-color: #fff;
+}
+.tableForm {
+	margin-top: 10px;
+}
+/*按钮行*/
+.button_Line {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+}
+//弹窗底部边框线
+::v-deep .el-dialog__footer {
+	border-top: 1px solid #e8e8e8;
+	border-radius: 0 0 4px 4px;
+}
+//弹窗顶部边框线
+::v-deep .el-dialog__header {
+	border-bottom: 1px solid #e8e8e8;
+	margin-right: 0;
+	border-radius: 4px 4px 0 0;
+}
+//表头
+::v-deep .el-table th.el-table__cell {
+	background-color: #f6f7fa;
+	font-weight: 400;
+	color: #909399;
+}
+.el-table .sort-caret.ascending {
+	border-bottom-color: #c0c4cc;
+}
+//分页
+.pages {
+	display: flex;
+	justify-content: flex-end;
+	margin-top: 15px;
+}
+::v-deep .el-pagination .el-pager li {
+	margin: 0 5px;
+	background-color: #f4f4f5;
+	color: #606266;
+	min-width: 30px;
+	border-radius: 2px;
+}
+::v-deep .el-pagination .el-pager li.is-active {
+	background-color: #409eff;
+	color: #fff;
+}
+::v-deep .el-pagination .btn-prev {
+	margin: 0 5px;
+	background-color: #f4f4f5;
+	color: #606266;
+	min-width: 30px;
+	border-radius: 2px;
+}
+::v-deep .el-pagination button:disabled {
+	color: #c0c4cc;
+}
+::v-deep .el-pagination .btn-next {
+	margin: 0 5px;
+	background-color: #f4f4f5;
+	color: #606266;
+	min-width: 30px;
+	border-radius: 2px;
+}
+</style>
