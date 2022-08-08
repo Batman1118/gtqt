@@ -1,6 +1,6 @@
 <template>
   <div class="container">
-    <div class="big-title" @click="goBack()"><span></span>大型实验室智能巡检系统<span></span></div>
+    <div class="big-title" @click="goBack()"><span></span>国泰新华智能巡检系统<span></span></div>
     <div style="font-size: 14px;color: #00ffff">{{present}}</div>
     <div class="backBtn" @click="goBack()">
       <img src="../../../assets/loginPage/back-icon.png">
@@ -439,7 +439,7 @@ export default {
           .item{
             width: calc((100vw - 120px)/ 7);
             height: calc((100vh - 130px)/ 5);
-            padding: 20px 40px 20px 20px;
+            padding: 20px 30px 20px 20px;
             position: relative;
             box-sizing: border-box;
 
@@ -683,17 +683,20 @@ export default {
             display: flex;
             flex-direction: column;
             align-items: center;
-            font-size: 16px;
+            font-size: 20px;
             color: #36FCFC;
             border-right: 1px solid #36FCFC;
             padding-right: 20px;
+            img{
+              margin-bottom: 10px;
+            }
           }
           .task-des-r{
-            width: 320px;
+            width: calc((200vw - 240px)/ 7);
             display: flex;
             flex-direction: column;
             align-items: center;
-            font-size: 16px;
+            font-size: 20px;
             line-height: 28px;
             color: #FCFC36;
             padding-left: 20px;
@@ -759,12 +762,11 @@ export default {
       }
       .star-pic{
         position: absolute;
-        width: calc(40vh - 80px);
-        height: calc(40vh - 80px);
+        width: calc((100vw - 120px)/ 7);
+        height: calc((100vw - 120px)/ 7);
         z-index: 999999;
-        top: calc(40vh - 120px);
-        left: 50%;
-        transform: translateX(-65%);
+        bottom: 40px;
+        right: 40px;
         padding: 20px;
 
         .star-bg{
