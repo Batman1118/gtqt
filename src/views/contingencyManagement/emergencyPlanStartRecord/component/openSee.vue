@@ -52,7 +52,6 @@
     </el-dialog>
     <DailogSearchUser ref="userRef" @SearchUser="onUser"/>
     <AddEmergencyPersonnel ref="addRef" />
-    <EditEmergencyPersonnel ref="editRef" />
   </div>
 </template>
 
@@ -71,7 +70,6 @@ import {
 } from '@element-plus/icons-vue'
 import DailogSearchUser from "/@/components/DailogSearchUser/index.vue"
 import AddEmergencyPersonnel from "/@/views/contingencyManagement/contingency/component/addEmergencyPersonnel.vue";
-import EditEmergencyPersonnel from "/@/views/contingencyManagement/contingency/component/editEmergencyPersonnel.vue";
 import {emergencyPlanLogApi} from "/@/api/contingencyManagement/emergencyPlanLog";
 
 export default defineComponent({
@@ -79,7 +77,6 @@ export default defineComponent({
   components: {
     DailogSearchUser,
     AddEmergencyPersonnel,
-    EditEmergencyPersonnel
   },
   setup(props, { emit }) {
     const isShowDialog = ref(false);

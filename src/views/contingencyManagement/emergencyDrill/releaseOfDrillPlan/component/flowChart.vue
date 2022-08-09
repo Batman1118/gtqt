@@ -8,7 +8,7 @@
         :fullscreen="full"
     >
       <el-button @click="toggleFullscreen" size="small" class="pot" :icon="FullScreen"></el-button>
-      <img class="process-status-img" src="src/assets/icon.png">
+      <!-- <img class="process-status-img" src="src/assets/icon.png"> -->
       <el-tabs type="border-card">
         <el-tab-pane label="流转记录">
           <el-card class="box-card" shadow="hover">

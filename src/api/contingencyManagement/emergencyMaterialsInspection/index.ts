@@ -1,45 +1,45 @@
 import request from '/@/utils/request';
 
-export function emergencyMaterialsInspectionApi(){
-    return{
+export function emergencyMaterialsInspectionApi() {
+    return {
         //应急物资检查一览
         getEmergencyMaterialsInspectionList: (params: object) => {
             return request({
-                url: '/emergencySuppliesInspect/page/list',
+                url: import.meta.env.VITE_API_URL_OUT + '/emergencySuppliesInspect/page/list',
                 method: 'post',
-                data:params
-            })
+                data: params
+            });
         },
         // 应急物资检查新增
-        addEmergencyMaterialsInspection: (params:object) => {
+        addEmergencyMaterialsInspection: (params: object) => {
             return request({
-                url: `/emergencySuppliesInspect/add`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencySuppliesInspect/add`,
                 method: 'post',
                 data: params
             });
         },
         // 应急物资检查详情
-        seeEmergencyMaterialsInspection: (params:number) => {
+        seeEmergencyMaterialsInspection: (params: number) => {
             return request({
-                url: `/emergencySuppliesInspect/info/${params}`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencySuppliesInspect/info/${params}`,
                 method: 'get'
             });
         },
         // 应急物资检查编辑
         editEmergencyMaterialsInspection: (params: object) => {
             return request({
-                url: `/emergencySuppliesInspect/update`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencySuppliesInspect/update`,
                 method: 'post',
                 data: params
             });
         },
         // 应急物资检查删除
-        deleteEmergencyMaterialsInspection: (params:object) => {
+        deleteEmergencyMaterialsInspection: (params: object) => {
             return request({
-                url: `/emergencySuppliesInspect/batchDelete`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencySuppliesInspect/batchDelete`,
                 method: 'post',
                 data: params
             });
-        },
-    }
+        }
+    };
 }

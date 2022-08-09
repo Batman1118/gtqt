@@ -168,7 +168,6 @@ export default defineComponent({
                     btnPower: ''
                 };
             } else {
-                debugger;
                 state.buttonName = '修改';
                 state.title = '修改菜单';
                 state.ruleForm = JSON.parse(JSON.stringify(value));

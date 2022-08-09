@@ -5,7 +5,7 @@ export function inspectTargetApi() {
         // v1
         getInspectTargetList: (data: object) => {
             return request({
-                url: `/safeCheckQuota/select/listQuotaByPage`,
+                url: import.meta.env.VITE_API_URL + `/safeCheckQuota/select/listQuotaByPage`,
                 method: 'post',
                 data: data
             });
@@ -13,14 +13,14 @@ export function inspectTargetApi() {
         // v1
         getInspectTargetById: (id: number) => {
             return request({
-                url: `/safeCheckQuota/select/getQuotaById?id=${id}`,
+                url: import.meta.env.VITE_API_URL + `/safeCheckQuota/select/getQuotaById?id=${id}`,
                 method: 'get'
             });
         },
         // v1
         addInspectTarget: (data: object) => {
             return request({
-                url: `/safeCheckQuota/insert/saveQuota`,
+                url: import.meta.env.VITE_API_URL + `/safeCheckQuota/insert/saveQuota`,
                 method: 'post',
                 data: data
             });
@@ -28,7 +28,7 @@ export function inspectTargetApi() {
         // v1
         modInspectTarget: (data: object) => {
             return request({
-                url: `/safeCheckQuota/update/updateQuotaById`,
+                url: import.meta.env.VITE_API_URL + `/safeCheckQuota/update/updateQuotaById`,
                 method: 'post',
                 data: data
             });
@@ -36,7 +36,7 @@ export function inspectTargetApi() {
         // v1
         deleteInspectTarget: (data: object) => {
             return request({
-                url: `/safeCheckQuota/delete/deleteQuotaById`,
+                url: import.meta.env.VITE_API_URL + `/safeCheckQuota/delete/deleteQuotaById`,
                 method: 'post',
                 data: data
             });
@@ -44,14 +44,14 @@ export function inspectTargetApi() {
         // v1
         getAllInspectTargetList: () => {
             return request({
-                url: `/prevent/device/select/listDevices`,
+                url: import.meta.env.VITE_API_URL + `/prevent/device/select/listDevices`,
                 method: 'post'
             });
         },
         // v1
         getQuotaTypeList: () => {
             return request({
-                url: `/safeCheckQuotaType/select/listQuotaType`,
+                url: import.meta.env.VITE_API_URL + `/safeCheckQuotaType/select/listQuotaType`,
                 method: 'get'
             });
         }

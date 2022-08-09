@@ -5,7 +5,7 @@ export function RFIDApi() {
         // v1
         getRFIDList: (data: object) => {
             return request({
-                url: `/SafeCheckRfid/select/listRfidByPage`,
+                url: import.meta.env.VITE_API_URL + `/SafeCheckRfid/select/listRfidByPage`,
                 method: 'post',
                 data: data
             });
@@ -13,7 +13,7 @@ export function RFIDApi() {
         // v1
         addRFID: (data: object) => {
             return request({
-                url: `/SafeCheckRfid/insert/saveRfid`,
+                url: import.meta.env.VITE_API_URL + `/SafeCheckRfid/insert/saveRfid`,
                 method: 'post',
                 data: data
             });
@@ -21,7 +21,7 @@ export function RFIDApi() {
         // v1
         modRFID: (data: object) => {
             return request({
-                url: `/SafeCheckRfid/update/updateRfidById`,
+                url: import.meta.env.VITE_API_URL + `/SafeCheckRfid/update/updateRfidById`,
                 method: 'post',
                 data: data
             });
@@ -29,7 +29,7 @@ export function RFIDApi() {
         // v1
         deleteRFID: (data: object) => {
             return request({
-                url: `/SafeCheckRfid/delete/deleteRfidById`,
+                url: import.meta.env.VITE_API_URL + `/SafeCheckRfid/delete/deleteRfidById`,
                 method: 'post',
                 data: data
             });
@@ -37,7 +37,7 @@ export function RFIDApi() {
         // v1
         getAllRFIDList: () => {
             return request({
-                url: `/SafeCheckRfid/select/listRfidName`,
+                url: import.meta.env.VITE_API_URL + `/SafeCheckRfid/select/listRfidName`,
                 method: 'get'
             });
         }

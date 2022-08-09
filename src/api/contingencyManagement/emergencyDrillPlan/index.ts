@@ -1,45 +1,45 @@
 import request from '/@/utils/request';
 
-export function releaseDrillPlanApi(){
-    return{
+export function releaseDrillPlanApi() {
+    return {
         //演练计划发布一览
         getReleaseDrillPlanList: (params: object) => {
             return request({
-                url: '/emergencyDrillPlan/page/list',
+                url: import.meta.env.VITE_API_URL_OUT + '/emergencyDrillPlan/page/list',
                 method: 'post',
-                data:params
-            })
+                data: params
+            });
         },
         // 演练计划发布新增
-        addReleaseDrillPlan: (params:object) => {
+        addReleaseDrillPlan: (params: object) => {
             return request({
-                url: `/emergencyDrillPlan/add`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyDrillPlan/add`,
                 method: 'post',
                 data: params
             });
         },
         // 演练计划发布详情
-        seeReleaseDrillPlan: (params:number) => {
+        seeReleaseDrillPlan: (params: number) => {
             return request({
-                url: `/emergencyDrillPlan/info/${params}`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyDrillPlan/info/${params}`,
                 method: 'get'
             });
         },
         // 演练计划发布编辑
         editReleaseDrillPlan: (params: object) => {
             return request({
-                url: `/emergencyDrillPlan/update`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyDrillPlan/update`,
                 method: 'post',
                 data: params
             });
         },
         // 演练计划发布删除
-        deleteReleaseDrillPlan: (params:object) => {
+        deleteReleaseDrillPlan: (params: object) => {
             return request({
-                url: `/emergencyDrillPlan/batchDelete`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyDrillPlan/batchDelete`,
                 method: 'post',
                 data: params
             });
-        },
-    }
+        }
+    };
 }

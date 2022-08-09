@@ -5,7 +5,7 @@ export function safetyRiskAnalyseUnitApi() {
         // v1
         getSafetyRiskAnalyseUnitList: (data: object) => {
             return request({
-                url: `/prevent/riskAnaUnit/select/getRiskUnitPage`,
+                url: import.meta.env.VITE_API_URL + `/prevent/riskAnaUnit/select/getRiskUnitPage`,
                 method: 'post',
                 data: data
             });
@@ -13,7 +13,7 @@ export function safetyRiskAnalyseUnitApi() {
         // v1
         addSafetyRiskAnalyseUnit: (data: object) => {
             return request({
-                url: `/prevent/riskAnaUnit/insert/saveRiskAnaUnit`,
+                url: import.meta.env.VITE_API_URL + `/prevent/riskAnaUnit/insert/saveRiskAnaUnit`,
                 method: 'post',
                 data: data
             });
@@ -21,7 +21,7 @@ export function safetyRiskAnalyseUnitApi() {
         // v1
         modSafetyRiskAnalyseUnit: (data: object) => {
             return request({
-                url: `/prevent/riskAnaUnit/update/updateRiskAnaUnit`,
+                url: import.meta.env.VITE_API_URL + `/prevent/riskAnaUnit/update/updateRiskAnaUnit`,
                 method: 'post',
                 data: data
             });
@@ -29,7 +29,7 @@ export function safetyRiskAnalyseUnitApi() {
         // v1
         deleteSafetyRiskAnalyseUnit: (data: object) => {
             return request({
-                url: `/prevent/riskAnaUnit/delete/deleteRiskAnaUnit`,
+                url: import.meta.env.VITE_API_URL + `/prevent/riskAnaUnit/delete/deleteRiskAnaUnit`,
                 method: 'post',
                 data: data
             });
@@ -37,7 +37,7 @@ export function safetyRiskAnalyseUnitApi() {
         // v1
         getAllSafetyRiskAnalyseUnitList: () => {
             return request({
-                url: `/prevent/riskEvent/select/listRiskUnits`,
+                url: import.meta.env.VITE_API_URL + `/prevent/riskEvent/select/listRiskUnits`,
                 method: 'post'
             });
         }

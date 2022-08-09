@@ -5,7 +5,7 @@ export function inspectPointApi() {
         // v1
         getInspectPointList: (data: object) => {
             return request({
-                url: `/safeCheckPoint/select/listPointByPage`,
+                url: import.meta.env.VITE_API_URL + `/safeCheckPoint/select/listPointByPage`,
                 method: 'post',
                 data: data
             });
@@ -13,7 +13,7 @@ export function inspectPointApi() {
         // v1
         getInspectPointById: (data: object) => {
             return request({
-                url: `/safeCheckPoint/select/getPointById`,
+                url: import.meta.env.VITE_API_URL + `/safeCheckPoint/select/getPointById`,
                 method: 'post',
                 data: data
             });
@@ -21,7 +21,7 @@ export function inspectPointApi() {
         // v1
         addInspectPoint: (data: object) => {
             return request({
-                url: `/safeCheckPoint/insert/savePoint`,
+                url: import.meta.env.VITE_API_URL + `/safeCheckPoint/insert/savePoint`,
                 method: 'post',
                 data: data
             });
@@ -29,7 +29,7 @@ export function inspectPointApi() {
         // v1
         modInspectPoint: (data: object) => {
             return request({
-                url: `/safeCheckPoint/update/updatePointById`,
+                url: import.meta.env.VITE_API_URL + `/safeCheckPoint/update/updatePointById`,
                 method: 'post',
                 data: data
             });
@@ -37,7 +37,7 @@ export function inspectPointApi() {
         // v1
         deleteInspectPoint: (data: object) => {
             return request({
-                url: `/safeCheckPoint/delete/deletePointById`,
+                url: import.meta.env.VITE_API_URL + `/safeCheckPoint/delete/deletePointById`,
                 method: 'post',
                 data: data
             });
@@ -45,7 +45,7 @@ export function inspectPointApi() {
         // v1
         getAllInspectPointList: () => {
             return request({
-                url: `/safeCheckRegion/select/listRegionName`,
+                url: import.meta.env.VITE_API_URL + `/safeCheckRegion/select/listRegionName`,
                 method: 'get'
             });
         }

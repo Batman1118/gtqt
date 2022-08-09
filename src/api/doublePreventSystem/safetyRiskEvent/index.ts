@@ -5,7 +5,7 @@ export function safetyRiskEventApi() {
         // v1
         getSafetyRiskEventList: (data: object) => {
             return request({
-                url: `/prevent/riskEvent/select/getRiskEventPage`,
+                url: import.meta.env.VITE_API_URL + `/prevent/riskEvent/select/getRiskEventPage`,
                 method: 'post',
                 data: data
             });
@@ -13,7 +13,7 @@ export function safetyRiskEventApi() {
         // v1
         addSafetyRiskEvent: (data: object) => {
             return request({
-                url: `/prevent/riskEvent/insert/saveRiskEvent`,
+                url: import.meta.env.VITE_API_URL + `/prevent/riskEvent/insert/saveRiskEvent`,
                 method: 'post',
                 data: data
             });
@@ -21,7 +21,7 @@ export function safetyRiskEventApi() {
         // v1
         modSafetyRiskEvent: (data: object) => {
             return request({
-                url: `/prevent/riskEvent/update/updateRiskEvent`,
+                url: import.meta.env.VITE_API_URL + `/prevent/riskEvent/update/updateRiskEvent`,
                 method: 'post',
                 data: data
             });
@@ -29,7 +29,7 @@ export function safetyRiskEventApi() {
         // v1
         deleteSafetyRiskEvent: (data: object) => {
             return request({
-                url: `/prevent/riskEvent/delete/deleteRiskEvent`,
+                url: import.meta.env.VITE_API_URL + `/prevent/riskEvent/delete/deleteRiskEvent`,
                 method: 'post',
                 data: data
             });
@@ -37,7 +37,7 @@ export function safetyRiskEventApi() {
         // v1
         getAllSafetyRiskEventList: () => {
             return request({
-                url: `/prevent/riskEvent/select/getListEvents`,
+                url: import.meta.env.VITE_API_URL + `/prevent/riskEvent/select/getListEvents`,
                 method: 'post'
             });
         }

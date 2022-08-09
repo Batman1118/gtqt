@@ -78,7 +78,7 @@ import {
   FullScreen
 } from '@element-plus/icons-vue';
 import { ElMessage } from 'element-plus';
-import {emergencySuppliesApi} from "/@/api/emergencyResources";
+import {emergencySuppliesApi} from "/@/api/contingencyManagement/emergencyResources";
 export default defineComponent({
   setup(props, { emit }) {
     const dialogVisible = ref<boolean>(false);

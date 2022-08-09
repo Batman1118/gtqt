@@ -5,7 +5,7 @@ export function recordApi() {
         // v1
         getRecordList: (data: object) => {
             return request({
-                url: `/prevent/checkTask/select/getTaskPage`,
+                url: import.meta.env.VITE_API_URL + `/prevent/checkTask/select/getTaskPage`,
                 method: 'post',
                 data: data
             });
@@ -14,7 +14,7 @@ export function recordApi() {
         // v1
         submitRecord: (data: object) => {
             return request({
-                url: `/prevent/checkTask/update/updateTask`,
+                url: import.meta.env.VITE_API_URL + `/prevent/checkTask/update/updateTask`,
                 method: 'post',
                 data: data
             });
@@ -22,7 +22,7 @@ export function recordApi() {
 
         getTask: (data: object) => {
             return request({
-                url: `/prevent/checkTask/update/taskToUser`,
+                url: import.meta.env.VITE_API_URL + `/prevent/checkTask/update/taskToUser`,
                 method: 'post',
                 data: data
             });

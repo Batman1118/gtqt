@@ -5,7 +5,7 @@ export function holidayTimeApi() {
         // 分页获取休息日列表
         getAllBreakTimeRuleByPage: (data: object) => {
             return request({
-                url: `/breakTime/getAllBreakTimeRuleByPage`,
+                url: import.meta.env.VITE_API_URL + `/breakTime/getAllBreakTimeRuleByPage`,
                 method: 'post',
                 data: data
             });
@@ -14,7 +14,7 @@ export function holidayTimeApi() {
         // 新增休息日
         addBreakTime: (data: object) => {
             return request({
-                url: `/breakTime/addBreakTimeRule`,
+                url: import.meta.env.VITE_API_URL + `/breakTime/addBreakTimeRule`,
                 method: 'post',
                 data: data
             });
@@ -23,7 +23,7 @@ export function holidayTimeApi() {
         // 修改休息日
         updateBreakTime: (data: object) => {
             return request({
-                url: `/breakTime/updateBreakTimeRule`,
+                url: import.meta.env.VITE_API_URL + `/breakTime/updateBreakTimeRule`,
                 method: 'post',
                 data: data
             });
@@ -32,7 +32,7 @@ export function holidayTimeApi() {
         // 删除休息日
         deleteBreakTime: (data: object) => {
             return request({
-                url: `/breakTime/deleteBreakTimeRule`,
+                url: import.meta.env.VITE_API_URL + `/breakTime/deleteBreakTimeRule`,
                 method: 'post',
                 data: data
             });
@@ -41,10 +41,10 @@ export function holidayTimeApi() {
         // 删除休息日
         deleteBatch: (data: object) => {
             return request({
-                url: `/breakTime/deleteBatchBreakTimeRule`,
+                url: import.meta.env.VITE_API_URL + `/breakTime/deleteBatchBreakTimeRule`,
                 method: 'post',
                 data: data
             });
-        },
+        }
     };
 }

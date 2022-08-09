@@ -5,7 +5,7 @@ export function workApi() {
         // v1
         getWorkList: (data: object) => {
             return request({
-                url: `/prevent/checkWork/select/getCheckWorkPage`,
+                url: import.meta.env.VITE_API_URL + `/prevent/checkWork/select/getCheckWorkPage`,
                 method: 'post',
                 data: data
             });
@@ -13,7 +13,7 @@ export function workApi() {
         // v1
         addWork: (data: object) => {
             return request({
-                url: `/prevent/checkWork/insert/saveCheckWork`,
+                url: import.meta.env.VITE_API_URL + `/prevent/checkWork/insert/saveCheckWork`,
                 method: 'post',
                 data: data
             });
@@ -21,7 +21,7 @@ export function workApi() {
         // v1
         modWork: (data: object) => {
             return request({
-                url: `/prevent/checkWork/update/updateCheckWork`,
+                url: import.meta.env.VITE_API_URL + `/prevent/checkWork/update/updateCheckWork`,
                 method: 'post',
                 data: data
             });
@@ -29,7 +29,7 @@ export function workApi() {
         // v1
         deleteWork: (data: object) => {
             return request({
-                url: `/prevent/checkWork/delete/deleteCheckWork`,
+                url: import.meta.env.VITE_API_URL + `/prevent/checkWork/delete/deleteCheckWork`,
                 method: 'post',
                 data: data
             });

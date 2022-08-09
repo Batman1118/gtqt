@@ -1,45 +1,45 @@
 import request from '/@/utils/request';
 
-export function emergencySuppliesApi(){
-    return{
+export function emergencySuppliesApi() {
+    return {
         // 应急物资一览
-        getEmergencySuppliesList:(params:object)=>{
+        getEmergencySuppliesList: (params: object) => {
             return request({
-                url:"/emergencySupplies/page/list",
-                method:'post',
-                data:params,
+                url: import.meta.env.VITE_API_URL_OUT + '/emergencySupplies/page/list',
+                method: 'post',
+                data: params
             });
         },
         // 应急物资新增
-        addEmergencySupplies:(params:object)=>{
+        addEmergencySupplies: (params: object) => {
             return request({
-                url:"/emergencySupplies/add",
-                method:"post",
-                data:params
-            })
+                url: import.meta.env.VITE_API_URL_OUT + '/emergencySupplies/add',
+                method: 'post',
+                data: params
+            });
         },
         // 应急物资详情
-        seeEmergencySupplies: (params:number) => {
+        seeEmergencySupplies: (params: number) => {
             return request({
-                url: `/emergencySupplies/info/${params}`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencySupplies/info/${params}`,
                 method: 'get'
             });
         },
         // 应急物资编辑
         editEmergencySupplies: (params: object) => {
             return request({
-                url: `/emergencySupplies/update`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencySupplies/update`,
                 method: 'post',
                 data: params
             });
         },
         // 应急物资删除
-        deleteEmergencySupplies: (params:object) => {
+        deleteEmergencySupplies: (params: object) => {
             return request({
-                url: `/emergencySupplies/batchDelete`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencySupplies/batchDelete`,
                 method: 'post',
                 data: params
             });
-        },
-    }
+        }
+    };
 }

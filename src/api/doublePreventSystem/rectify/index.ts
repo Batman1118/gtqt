@@ -5,7 +5,7 @@ export function hiddenRectifyApi() {
         // v1
         getHiddenRectifyList: (data: object) => {
             return request({
-                url: `/prevent/dangerRectify/select/getDangerRectifyPage`,
+                url: import.meta.env.VITE_API_URL + `/prevent/dangerRectify/select/getDangerRectifyPage`,
                 method: 'post',
                 data: data
             });
@@ -13,7 +13,7 @@ export function hiddenRectifyApi() {
         // v1
         submitHiddenRectify: (data: object) => {
             return request({
-                url: `/prevent/dangerRectify/update/applyReport`,
+                url: import.meta.env.VITE_API_URL + `/prevent/dangerRectify/update/applyReport`,
                 method: 'post',
                 data: data
             });
@@ -21,7 +21,7 @@ export function hiddenRectifyApi() {
         // v1
         delayHiddenRectifyTime: (data: object) => {
             return request({
-                url: `/prevent/dangerRectify/update/timeOutRectify`,
+                url: import.meta.env.VITE_API_URL + `/prevent/dangerRectify/update/timeOutRectify`,
                 method: 'post',
                 data: data
             });
@@ -29,7 +29,7 @@ export function hiddenRectifyApi() {
         // v1
         deleteHiddenRectify: (data: object) => {
             return request({
-                url: `/prevent/dangerRectify/delete/deleteDangerRectify`,
+                url: import.meta.env.VITE_API_URL + `/prevent/dangerRectify/delete/deleteDangerRectify`,
                 method: 'post',
                 data: data
             });
@@ -37,7 +37,7 @@ export function hiddenRectifyApi() {
         // v1
         getAllHiddenRectifyList: () => {
             return request({
-                url: `/prevent/device/select/listDevices`,
+                url: import.meta.env.VITE_API_URL + `/prevent/device/select/listDevices`,
                 method: 'post'
             });
         }

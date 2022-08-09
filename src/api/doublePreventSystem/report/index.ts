@@ -5,7 +5,7 @@ export function hiddenReportApi() {
         // v1
         getHiddenReportList: (data: object) => {
             return request({
-                url: `/prevent/dangerManage/select/getDangerManagePage`,
+                url: import.meta.env.VITE_API_URL + `/prevent/dangerManage/select/getDangerManagePage`,
                 method: 'post',
                 data: data
             });
@@ -13,7 +13,7 @@ export function hiddenReportApi() {
         // v1
         addHiddenReport: (data: object) => {
             return request({
-                url: `/prevent/dangerManage/insert/saveDangerManage`,
+                url: import.meta.env.VITE_API_URL + `/prevent/dangerManage/insert/saveDangerManage`,
                 method: 'post',
                 data: data
             });
@@ -21,7 +21,7 @@ export function hiddenReportApi() {
         // v1
         modHiddenReport: (data: object) => {
             return request({
-                url: `/prevent/dangerManage/update/updateDangerManage`,
+                url: import.meta.env.VITE_API_URL + `/prevent/dangerManage/update/updateDangerManage`,
                 method: 'post',
                 data: data
             });
@@ -29,7 +29,7 @@ export function hiddenReportApi() {
         // v1
         deleteHiddenReport: (data: object) => {
             return request({
-                url: `/prevent/dangerManage/delete/deleteDangerManage`,
+                url: import.meta.env.VITE_API_URL + `/prevent/dangerManage/delete/deleteDangerManage`,
                 method: 'post',
                 data: data
             });

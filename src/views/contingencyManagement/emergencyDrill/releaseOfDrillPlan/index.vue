@@ -44,8 +44,20 @@
         />
         <el-table-column prop="drillName" label="演练名称" show-overflow-tooltip sortable></el-table-column>
         <el-table-column prop="drillAddress" label="演练地点" show-overflow-tooltip sortable></el-table-column>
-        <el-table-column prop="drillWay" label="演练方式" show-overflow-tooltip sortable></el-table-column>
-        <el-table-column prop="drillLevel" label="演练级别" show-overflow-tooltip sortable></el-table-column>
+        <el-table-column prop="drillWay" label="演练方式" show-overflow-tooltip sortable>
+          <template #default="scope">
+            <span v-if="scope.row.drillWay == 1">综合</span>
+            <span v-if="scope.row.drillWay == 2">桌面</span>
+            <span v-if="scope.row.drillWay == 3">专项</span>
+          </template>
+        </el-table-column>
+        <el-table-column prop="drillLevel" label="演练级别" show-overflow-tooltip sortable>
+          <template #default="scope">
+            <span v-if="scope.row.drillLevel == 1">公司级</span>
+            <span v-if="scope.row.drillLevel == 2">分厂级</span>
+            <span v-if="scope.row.drillLevel == 3">车间级</span>
+          </template>
+        </el-table-column>
         <el-table-column prop="drillPlanDate" label="计划演练日期" show-overflow-tooltip sortable></el-table-column>
         <el-table-column prop="gmtModitify" label="修改时间" show-overflow-tooltip sortable></el-table-column>
         <el-table-column label="操作" width="260" align="center">

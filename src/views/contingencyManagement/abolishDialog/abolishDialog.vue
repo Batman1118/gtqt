@@ -20,7 +20,7 @@
     </div>
     <div v-if="activeIndex == 2" class="navType" style="padding:20px 20px 0 20px">
       <div class="title2">流程图
-        <img src="src">
+        <!-- <img src=""> -->
       </div>
       <div style="width:100%;height:400px"></div>
     </div>
@@ -40,7 +40,7 @@ import lowerPlate from './component/lowerPlate.vue'
 export default defineComponent({
   components:{lowerPlate,formInformationTop,formInformationTops},
   setup() {
-    const activeIndex = ref('1');
+    const activeIndex = ref<any>('1');
     const handleSelect = (key: string, keyPath: string[]) => {
       // console.log(key, keyPath);
       activeIndex.value = key;

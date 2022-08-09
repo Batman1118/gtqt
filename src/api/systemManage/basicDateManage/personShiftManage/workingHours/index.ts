@@ -5,7 +5,7 @@ export function workingHoursApi() {
         // 获取工作时间段列表
         getWorkTimePeriod: () => {
             return request({
-                url: `/workTime/getWorkTimePeriod`,
+                url: import.meta.env.VITE_API_URL + `/workTime/getWorkTimePeriod`,
                 method: 'get'
             });
         },
@@ -13,7 +13,7 @@ export function workingHoursApi() {
         //工作时间段分页列表
         postPeriodPage: (data: object) => {
             return request({
-                url: `/workTime/getWorkTimePeriodByPage?pageSiz`,
+                url: import.meta.env.VITE_API_URL + `/workTime/getWorkTimePeriodByPage?pageSiz`,
                 method: 'post',
                 data: data
             });
@@ -22,7 +22,7 @@ export function workingHoursApi() {
         // 新增工作时间段
         postWorkTimePeriod: (data: object) => {
             return request({
-                url: `/workTime/addWorkTimePeriod`,
+                url: import.meta.env.VITE_API_URL + `/workTime/addWorkTimePeriod`,
                 method: 'post',
                 data: data
             });
@@ -31,7 +31,7 @@ export function workingHoursApi() {
         // 修改工作时间段
         updateWorkTimePeriod: (data: object) => {
             return request({
-                url: `/workTime/updateWorkTimePeriod`,
+                url: import.meta.env.VITE_API_URL + `/workTime/updateWorkTimePeriod`,
                 method: 'post',
                 data: data
             });
@@ -40,7 +40,7 @@ export function workingHoursApi() {
         // 删除工作时间段
         deletWorkTimePeriod: (data: object) => {
             return request({
-                url: `/workTime/deletWorkTimePeriod`,
+                url: import.meta.env.VITE_API_URL + `/workTime/deletWorkTimePeriod`,
                 method: 'post',
                 data: data
             });
@@ -49,7 +49,7 @@ export function workingHoursApi() {
         // 批量删除
         deleteBatchWorkTimePeriod: (data: any) => {
             return request({
-                url: `/workTime/deleteBatchWorkTimePeriod`,
+                url: import.meta.env.VITE_API_URL + `/workTime/deleteBatchWorkTimePeriod`,
                 method: 'post',
                 data: data
             });

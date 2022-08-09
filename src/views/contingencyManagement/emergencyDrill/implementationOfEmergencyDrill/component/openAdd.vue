@@ -55,7 +55,6 @@
           <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
             <el-form-item label="演练方式" prop="drillWay">
               <el-select :disabled="true" v-model="drillRuleForm.drillWay" class="w100" placeholder="请选择">
-
                 <el-option label="综合" value="0"></el-option>
                 <el-option label="桌面" value="1"></el-option>
                 <el-option label="专项" value="2"></el-option>

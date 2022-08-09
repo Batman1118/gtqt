@@ -5,7 +5,7 @@ export function hiddenCheckApi() {
         // v1
         getHiddenCheckList: (data: object) => {
             return request({
-                url: `/prevent/dangerRectify/select/getRectifyOverPage`,
+                url: import.meta.env.VITE_API_URL + `/prevent/dangerRectify/select/getRectifyOverPage`,
                 method: 'post',
                 data: data
             });
@@ -13,7 +13,7 @@ export function hiddenCheckApi() {
         // v1
         submitHiddenCheck: (data: object) => {
             return request({
-                url: `/prevent/dangerRectify/update/reportRectify`,
+                url: import.meta.env.VITE_API_URL + `/prevent/dangerRectify/update/reportRectify`,
                 method: 'post',
                 data: data
             });
@@ -21,7 +21,7 @@ export function hiddenCheckApi() {
         // v1
         getAllHiddenCheckList: () => {
             return request({
-                url: `/prevent/device/select/listDevices`,
+                url: import.meta.env.VITE_API_URL + `/prevent/device/select/listDevices`,
                 method: 'post'
             });
         }

@@ -1,83 +1,83 @@
 import request from '/@/utils/request';
 
-export function contingencyApi(){
-    return{
+export function contingencyApi() {
+    return {
         //应急队伍一览
         getTeamManagementList: (params: object) => {
             return request({
-                url: `/emergencyTeam/page/list`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyTeam/page/list`,
                 method: 'post',
-                data:params
-            })
+                data: params
+            });
         },
         // 应急队伍新增
-        addEmergencyTeam: (params:object) => {
+        addEmergencyTeam: (params: object) => {
             return request({
-                url: `/emergencyTeam/add`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyTeam/add`,
                 method: 'post',
                 data: params
             });
         },
         // 应急队伍详情
-        seeEmergencyTeam: (params:number) => {
+        seeEmergencyTeam: (params: number) => {
             return request({
-                url: `/emergencyTeam/info/${params}`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyTeam/info/${params}`,
                 method: 'get'
             });
         },
         // 应急队伍编辑
         editEmergencyTeam: (params: object) => {
             return request({
-                url: `/emergencyTeam/update`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyTeam/update`,
                 method: 'post',
                 data: params
             });
         },
         // 应急队伍删除
-        deleteEmergencyTeam: (params:object) => {
+        deleteEmergencyTeam: (params: object) => {
             return request({
-                url: `/emergencyTeam/batchDelete`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyTeam/batchDelete`,
                 method: 'post',
-                data:params
+                data: params
             });
         },
         // 应急队伍人员一览
         getEmergencyTeamPersonnelList: (params: number) => {
             return request({
-                url: `/emergencyTeam/memberList/${params}`,
-                method: 'get',
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyTeam/memberList/${params}`,
+                method: 'get'
                 // data:params
-            })
+            });
         },
         // 应急队伍人员新增
-        addEmergencyTeamPersonnel: (params:object) => {
+        addEmergencyTeamPersonnel: (params: object) => {
             return request({
-                url: `/emergencyTeam/addMember`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyTeam/addMember`,
                 method: 'post',
                 data: params
             });
         },
         // 应急队伍人员详情
-        seeEmergencyTeamPersonnel: (params:number) => {
+        seeEmergencyTeamPersonnel: (params: number) => {
             return request({
-                url: `/emergencyTeam/infoMember/${params}`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyTeam/infoMember/${params}`,
                 method: 'get'
             });
         },
         // 应急队伍人员编辑
         editEmergencyTeamPersonnel: (params: object) => {
             return request({
-                url: `/emergencyTeam/updateMember`,
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyTeam/updateMember`,
                 method: 'post',
                 data: params
             });
         },
         // 应急队伍人员删除
-        deleteEmergencyTeamPersonnel: (params:object) => {
+        deleteEmergencyTeamPersonnel: (params: object) => {
             return request({
-                url: `/emergencyTeam/deleteMember/${params}`,
-                method: 'get',
+                url: import.meta.env.VITE_API_URL_OUT + `/emergencyTeam/deleteMember/${params}`,
+                method: 'get'
             });
-        },
-    }
+        }
+    };
 }

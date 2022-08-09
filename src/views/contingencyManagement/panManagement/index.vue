@@ -60,8 +60,21 @@
 			<el-table :data="tableData" style="width: 100%" ref="multipleTableRef" @selection-change="handleSelectionChange">
 				<el-table-column type="selection" width="55" />
 				<el-table-column prop="name" label="预案名称" show-overflow-tooltip sortable></el-table-column>
-				<el-table-column prop="type" label="预案类型" show-overflow-tooltip sortable></el-table-column>
-				<el-table-column prop="level" label="预案级别" show-overflow-tooltip sortable></el-table-column>
+				<el-table-column prop="type" label="预案类型" show-overflow-tooltip sortable>
+          <template #default="scope">
+            <span v-if="scope.row.type == 1">综合应急预案</span>
+            <span v-if="scope.row.type == 2">现场处置方案</span>
+            <span v-if="scope.row.type == 3">专项应急预案</span>
+            <span v-if="scope.row.type == 4">其他预案</span>
+          </template>
+        </el-table-column>
+				<el-table-column prop="level" label="预案级别" show-overflow-tooltip sortable>
+          <template #default="scope">
+            <span v-if="scope.row.level == 1">综合应急预案</span>
+            <span v-if="scope.row.level == 2">现场处置方案</span>
+            <span v-if="scope.row.level == 3">专项应急预案</span>
+          </template>
+        </el-table-column>
 				<el-table-column prop="releaseDate" label="发布实施日期" show-overflow-tooltip sortable></el-table-column>
 				<el-table-column label="操作" width="260" align="center" fixed="right">
 					<template #default="scope">

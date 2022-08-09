@@ -13,9 +13,9 @@
                     <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
                         <el-form-item label="队伍级别" prop="teamLevel">
                             <el-select v-model="ruleForm.teamLevel" class="w100" placeholder="请选择">
-                                <el-option label="公司" value="公司"></el-option>
-                                <el-option label="分厂-车间" value="分厂-车间"></el-option>
-                                <el-option label="工序-班组等" value="工序-班组等"></el-option>
+                                <el-option label="公司" value="1"></el-option>
+                                <el-option label="分厂-车间" value="2"></el-option>
+                                <el-option label="工序-班组等" value="3"></el-option>
                             </el-select>
                         </el-form-item>
                     </el-col>
