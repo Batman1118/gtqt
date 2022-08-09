@@ -1,6 +1,6 @@
 <template>
 	<div class="home-container">
-		<el-scrollbar height="100%">
+		<div height="100%">
 		<el-row class="homeCard">
 			<el-col :span="8">
 				<div class="grid-content topInfo">
@@ -15,7 +15,6 @@
 				<el-row class="cardTop">
 					<el-col :span="12" class="mainCardBtn">
 						<el-button type="primary" :icon="Plus" size="default">新建</el-button>
-						<el-button type="warning" :icon="Edit" size="default" plain>修改</el-button>
 						<el-button type="danger" :icon="Delete" size="default" plain>删除</el-button>
 					</el-col>
 					<el-button type="primary" :icon="Refresh" size="default"/>
@@ -84,7 +83,7 @@
 				</el-form-item>
 			</el-form>
 		</el-dialog>
-		</el-scrollbar>
+		</div>
 	</div>
 </template>
 

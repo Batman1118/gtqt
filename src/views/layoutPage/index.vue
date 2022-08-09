@@ -75,7 +75,7 @@ export default defineComponent({
 		const userInfo = useUserInfo()
 		const { userInfos } = storeToRefs(userInfo);
 		const state  = reactive<stateType>({
-			homeOne:[{id:1,name:'基础数据权限管理系统'},{id:2,name:'双重预防系统'},{id:3,name:'系统2'},{id:4,name:'系统3'},{id:5,name:'系统4'}],
+			homeOne:[{id:1,name:'安全基础信息系统'},{id:2,name:'双重预防系统'},{id:3,name:'系统2'},{id:4,name:'系统3'},{id:5,name:'系统4'}],
 		});
 		// 折线图
 		const renderMenu = async (value: string) => {

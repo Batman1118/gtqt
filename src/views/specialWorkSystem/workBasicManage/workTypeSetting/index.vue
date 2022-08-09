@@ -1,21 +1,17 @@
 <template>
 	<div class="home-container">
-		<el-scrollbar height="100%">
+		<div style="height: 100%">
 		<el-row class="homeCard">
 			<el-col :span="16">
 				<div class="grid-content topInfo">
 					<el-select v-model="searchType" placeholder="请选择作业类型" style="width: 100%">
-						<el-option label="临时用电" value="临时用电"/>
-						<el-option label="设备检修" value="设备检修"/>
+						<el-option label="临时用电" value="临时用电" />
+						<el-option label="设备检修" value="设备检修" />
 					</el-select>
-					<el-select v-model="checkType" placeholder="请选择检查类型" style="width: 100%">
-						<el-option label="临时用电" value="临时用电"/>
-						<el-option label="设备检修" value="设备检修"/>
-					</el-select>
-					<el-input v-model="searchWord" placeholder="输入检查内容"></el-input>
+					<el-input v-model="workTypeId" placeholder="工种编号"></el-input>
+					<el-input v-model="workType" placeholder="工种"></el-input>
 					<el-button type="primary">查询</el-button>
 					<el-button plain>重置</el-button>
-					<el-button plain :icon="Upload"></el-button>
 				</div>
 			</el-col>
 		</el-row>
@@ -33,19 +29,14 @@
 						ref="multipleTableRef"
 						:data="tableData"
 						style="width: 100%"
+						height="calc(100% - 100px)"
 						:header-cell-style="{background: '#fafafa'}"
 						@selection-change="handleSelectionChange"
 				>
 					<el-table-column type="selection" width="55" />
-					<el-table-column property="jobType" label="作业类型" width="200" sortable/>
-					<el-table-column property="type" label="类型" width="180" />
-					<el-table-column property="checkType" label="检查类型"/>
-					<el-table-column property="checkContent" label="检查内容" sortable/>
-					<el-table-column property="judgement" label="参考判断"/>
-					<el-table-column property="sort" label="排序" sortable/>
-					<el-table-column property="remark" label="备注"/>
-					<el-table-column property="updater" label="更新人"/>
-					<el-table-column property="updateTime" label="更新时间" sortable/>
+					<el-table-column property="jobType" label="作业类型" sortable/>
+					<el-table-column property="workId" label="工种编号" />
+					<el-table-column property="workType" label="工种"/>
 					<el-table-column fixed="right" label="操作" align="center" width="250">
 						<template #default="scope">
 							<el-button link type="primary" size="small" :icon="View" @click="viewRecord(scope.row)">查看</el-button>
@@ -54,107 +45,74 @@
 						</template>
 					</el-table-column>
 				</el-table>
-			</div>
-			<div class="pageBtn">
-				<el-pagination
-						v-model:currentPage="currentPage"
-						v-model:page-size="pageSize"
-						:page-sizes="[10, 15]"
-						small=false
-						background
-						layout="total, sizes, prev, pager, next, jumper"
-						:total="100"
-						@size-change="handleSizeChange"
-						@current-change="handleCurrentChange"
-				/>
+				<div class="pageBtn">
+					<el-pagination
+							v-model:currentPage="currentPage"
+							v-model:page-size="pageSize"
+							:page-sizes="[10, 15]"
+							small=false
+							background
+							layout="total, sizes, prev, pager, next, jumper"
+							:total="100"
+							@size-change="handleSizeChange"
+							@current-change="handleCurrentChange"
+					/>
+				</div>
 			</div>
 		</div>
-		</el-scrollbar>
-		<el-dialog v-model="dialogDetails" title="安全措施">
+		</div>
+		<el-dialog v-model="dialogDetails" title="作业工种">
 			<el-form :model="details" label-width="120px">
 				<el-form-item label="作业类型">
 					<el-input
 							v-model="details.jobType"
+							class="input-with-select"
 							readonly
 					/>
 				</el-form-item>
-				<el-form-item label="类型">
+				<el-form-item label="工种编号">
 					<el-input
-							v-model="details.type"
+							v-model="details.workId"
+							class="input-with-select"
 							readonly
 					/>
 				</el-form-item>
-				<el-form-item label="检查类型">
+				<el-form-item label="工种">
 					<el-input
-							v-model="details.checkType"
+							v-model="details.workType"
+							class="input-with-select"
 							readonly
 					/>
-				</el-form-item>
-				<el-form-item label="检查内容">
-					<el-input
-							v-model="details.checkContent"
-							type="textarea"
-							readonly
-					/>
-				</el-form-item>
-				<el-form-item label="参考判断">
-					<el-input v-model="details.judgement" readonly/>
-				</el-form-item>
-				<el-form-item label="排序">
-					<el-input v-model="details.sort" readonly/>
-				</el-form-item>
-				<el-form-item label="备注">
-					<el-input v-model="details.remark" type="textarea" readonly/>
-				</el-form-item>
-				<el-form-item label="更新人">
-					<el-input v-model="details.updater" readonly/>
-				</el-form-item>
-				<el-form-item label="更新时间">
-					<el-input v-model="details.updateTime" readonly/>
 				</el-form-item>
 				<el-form-item>
 					<el-button type="primary" @click="dialogDetails = false" size="default">确认</el-button>
 				</el-form-item>
 			</el-form>
 		</el-dialog>
-		<el-dialog v-model="dialogAddRecord" title="安全措施编辑" @close="closeAdd">
+		<el-dialog v-model="dialogAddRecord" title="作业工种编辑" @close="closeAdd">
 			<el-form :model="addRecord" label-width="120px" ref="addRef" :rules="addRules">
 				<el-form-item label="作业类型" prop="jobType">
-					<el-select v-model="addRecord.jobType">
-						<el-option label="动火作业" value="动火作业" />
-						<el-option label="动土作业" value="动土作业" />
+					<el-select v-model="addRecord.jobType" placeholder="请选择">
+						<el-option label="临时用电" value="临时用电" />
+						<el-option label="设备检修" value="设备检修" />
 					</el-select>
 				</el-form-item>
-				<el-form-item label="类型" prop="type">
-					<el-select v-model="addRecord.type">
-						<el-option label="施工单位负责检查项" value="施工单位负责检查项" />
-						<el-option label="施工单位不负责检查项" value="施工单位不负责检查项" />
-					</el-select>
-				</el-form-item>
-				<el-form-item label="检查类型" prop="checkType">
-					<el-select v-model="addRecord.checkType">
-						<el-option label="判断" value="判断" />
-						<el-option label="填空" value="填空" />
-					</el-select>
-				</el-form-item>
-				<el-form-item label="检查内容" prop="checkContent">
+				<el-form-item label="工种编号" prop="workId">
 					<el-input
-							v-model="addRecord.checkContent"
-							type="textarea"
+							v-model="addRecord.workId"
+							placeholder="请填写工种编号"
 					>
 					</el-input>
 				</el-form-item>
-				<el-form-item label="参考判断" prop="judgement">
-					<el-radio-group v-model="addRecord.judgement">
-						<el-radio label="Y" size="large">Y</el-radio>
-						<el-radio label="N" size="large">N</el-radio>
-					</el-radio-group>
-				</el-form-item>
-				<el-form-item label="排序值" prop="sort">
-					<el-input-number v-model="addRecord.sort" :min="1" :max="100" @change="handleChange" />
-				</el-form-item>
-				<el-form-item label="备注">
-					<el-input v-model="addRecord.remark" type="textarea"/>
+				<el-form-item label="工种" prop="workType">
+					<el-input
+							v-model="addRecord.workType"
+							placeholder="请选择工种"
+					>
+						<template #append>
+							<el-button :icon="Search"/>
+						</template>
+					</el-input>
 				</el-form-item>
 				<el-form-item>
 					<el-button type="warning" @click="dialogAddRecord = false" size="default" plain>取消</el-button>
@@ -180,7 +138,7 @@
 	import { initBackEndControlRoutes } from '/@/router/backEnd';
 	import {useUserInfo} from "/@/stores/userInfo";
 	import { Session } from '/@/utils/storage';
-	import { Edit, View, Plus, Delete, Refresh, Search, Upload } from '@element-plus/icons-vue'
+	import { Edit, View, Plus, Delete, Refresh, Search, Download } from '@element-plus/icons-vue'
 	import { ElTable } from 'element-plus'
 	import { FormInstance, FormRules } from 'element-plus'
 	let global: any = {
@@ -214,46 +172,32 @@
 			const tableData = reactive(
 					[
 					{
-						jobType: '动火作业',
-						type: '施工单位负责检查项',
-						checkType: '判断',
-						checkContent: '断开与动火设备相连接的所有管线',
-						judgement: 'Y',
-						sort: '2',
-						remark: '666',
-						updater: 'admin',
-						updateTime: '2021-04-22 15:21:31'
+						jobType: '临时用电',
+						workId: 'LD',
+						workType: '临时用电作业'
+					},
+					{
+						jobType: '设备检修',
+						workId: 'WX',
+						workType: '检维修作业'
+					},
+					{
+						jobType: '受限空间',
+						workId: 'SX',
+						workType: '受限空间作业'
 					},
 					{
 						jobType: '动火作业',
-						type: '施工单位负责检查项',
-						checkType: '填空',
-						checkContent: '动火点周围易燃物已清除',
-						judgement: 'N',
-						sort: '4',
-						remark: '666',
-						updater: 'admin',
-						updateTime: '2021-04-22 15:21:31'
+						workId: 'DH',
+						workType: '焊接与热切割作业'
 					}
 				]
 			)
 			const addRef = ref<FormInstance>()
-			const timeForm = {
-				hour12: false,
-				year: 'numeric',
-				month: '2-digit',
-				day: '2-digit',
-				hour: '2-digit',
-				minute: '2-digit',
-				second: '2-digit'
-			}
 			const addRules = reactive<FormRules>({
 				jobType:[{required: true, message: '该内容不能为空',trigger:'blur'}],
-				type:[{required: true, message: '该内容不能为空',trigger:'blur'}],
-				checkType:[{required: true, message: '该内容不能为空',trigger:'blur'}],
-				checkContent:[{required: true, message: '该内容不能为空',trigger:'blur'}],
-				judgement:[{required: true, message: '该内容不能为空',trigger:'blur'}],
-				sort:[{required: true, message: '该内容不能为空',trigger:'blur'}]
+				workId:[{required: true, message: '该内容不能为空',trigger:'blur'}],
+				workType:[{required: true, message: '该内容不能为空',trigger:'blur'}]
 			})
 			const dialogDetails = ref(false)
 			const dialogAddRecord = ref(false)
@@ -277,10 +221,8 @@
 				await formEl.validate((valid, fields) => {
 					if (valid) {
 						if(chosenIndex.value == -1){
-							addRecord.value.updateTime = new Date().toLocaleString('zh', timeForm).replace(/\//g,'-')
 							tableData.unshift(addRecord.value)
 						}else{
-							addRecord.value.updateTime = new Date().toLocaleString('zh', timeForm).replace(/\//g,'-')
 							tableData[chosenIndex.value] = addRecord.value
 						}
 						dialogAddRecord.value =false
@@ -338,14 +280,45 @@
 <style scoped lang="scss">
 	$homeNavLengh: 8;
 	.home-container {
-		height: 100%;
+		height: calc(100vh - 114px);
+		box-sizing: border-box;
 		overflow: hidden;
-		padding: 20px;
 		.homeCard{
 			width: 100%;
 			padding: 20px;
+			box-sizing: border-box;
 			background: #fff;
 			border-radius: 4px;
+
+			.main-card{
+				width: 100%;
+				height: 100%;
+				.cardTop{
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					margin-bottom: 20px;
+					.mainCardBtn{
+						margin: 0;
+					}
+				}
+				.pageBtn{
+					height: 60px;
+					display: flex;
+					align-items: center;
+					justify-content: right;
+
+					.demo-pagination-block + .demo-pagination-block {
+						margin-top: 10px;
+					}
+					.demo-pagination-block .demonstration {
+						margin-bottom: 16px;
+					}
+				}
+			}
+			&:last-of-type{
+				height: calc(100% - 100px);
+			}
 		}
 		.el-row{
 			display: flex;
@@ -369,31 +342,6 @@
 					white-space: nowrap;
 					margin-right: 20px;
 				}
-			}
-		}
-		.main-card{
-			width: 100%;
-			.cardTop{
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				margin-bottom: 20px;
-				.mainCardBtn{
-					margin: 0;
-				}
-			}
-		}
-		.pageBtn{
-			display: flex;
-			align-items: center;
-			justify-content: right;
-			margin-top: 20px;
-
-			.demo-pagination-block + .demo-pagination-block {
-				margin-top: 10px;
-			}
-			.demo-pagination-block .demonstration {
-				margin-bottom: 16px;
 			}
 		}
 	}

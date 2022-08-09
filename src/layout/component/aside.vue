@@ -1,10 +1,11 @@
 <template>
 	<div class="h100" v-show="!isTagsViewCurrenFull">
 		<el-aside class="layout-aside" :class="setCollapseStyle">
-			<Logo v-if="setShowLogo" />
+<!--			<Logo v-if="setShowLogo" />-->
 			<el-scrollbar class="flex-auto" ref="layoutAsideScrollbarRef" @mouseenter="onAsideEnterLeave(true)" @mouseleave="onAsideEnterLeave(false)">
 				<Vertical :menuList="menuList" />
 			</el-scrollbar>
+			<div style="font-size: 9px;color: rgba(255,255,255,.4);padding: 10px 20px">技术支持：<br/>苏州国科鸿宇智能科技有限公司</div>
 		</el-aside>
 	</div>
 </template>

@@ -37,7 +37,7 @@
                             <img class="iconImg" src="../../assets/menu/icon8.png" /><img class="bgImg" src="../../assets/menu/card8.png" /></div
                     ></el-col>
                     <el-col :span="6">
-                        <div class="grid-content" v-throttle @click="render('5')">
+                        <div class="grid-content" v-throttle @click="toRiskPlatform">
                             <div class="itemTit">安全风险综合 <br />预警预报平台</div>
                             <img class="iconImg" src="../../assets/menu/icon1.png" />
                             <img class="bgImg" src="../../assets/menu/card1.png" />
@@ -79,7 +79,7 @@
                     ></el-col>
                     <el-col :span="9"
                         ><div class="grid-content grid-content-3" @click="render('1')">
-                            <div class="itemTit">基础数据权限管理系统</div>
+                            <div class="itemTit">安全基础信息系统</div>
                             <img class="iconImg" src="../../assets/menu/icon11.png" /><img class="bgImg" src="../../assets/menu/card11.png" /></div
                     ></el-col>
                 </el-row>
@@ -106,6 +106,7 @@ import { ElMessage } from 'element-plus';
 import { ElMessageBox } from 'element-plus/es';
 import { useLoginApi } from '/@/api/login';
 import { useI18n } from 'vue-i18n';
+import router from '../../router'
 
 // 定义接口来定义对象的类型
 interface LoginState {
@@ -186,6 +187,12 @@ export default defineComponent({
             renderMenu();
         };
 
+        // 去风险大屏
+        const toRiskPlatform = ()=>{
+            router.push({
+                name: "bigDataScreen"
+            });
+        }
         const throttle = (renderMenu: any, delay: number) => {
             let flag = true;
             let count = 0;
@@ -247,6 +254,7 @@ export default defineComponent({
             render,
             logoMini,
             onLoginOut,
+            toRiskPlatform,
             loginIconTwo,
             getThemeConfig,
             ...toRefs(state)
@@ -260,7 +268,7 @@ export default defineComponent({
     width: 100%;
     height: 100%;
     position: relative;
-    background: url('../../assets/menu/bg_home1.jpg') no-repeat center;
+    background: url('../../assets/menu/bg_home.jpg') no-repeat center;
     .topPanel {
         position: absolute;
         width: 100%;
@@ -366,10 +374,10 @@ export default defineComponent({
 
             .grid-content {
                 border-radius: 10px;
-                height: 234px;
+                height: calc((100vh - 240px) / 3);
                 padding: 32px;
                 position: relative;
-                background-image: linear-gradient(135deg, #00c0f5, #44b1ff);
+                background: #007BE5;
                 overflow: hidden;
                 cursor: pointer;
                 transition: 0.3s;
@@ -384,7 +392,8 @@ export default defineComponent({
                     line-height: 36px;
                     height: 40%;
                     font-family: 'PingFang SC';
-                    font-weight: lighter;
+                    font-weight: bolder;
+                    letter-spacing: 1px;
                     color: #fff;
                     margin-bottom: 25px;
                 }

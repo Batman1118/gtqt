@@ -4,7 +4,7 @@
 		:default-active="defaultActive"
 		background-color="transparent"
 		:collapse="isCollapse"
-		:unique-opened="getThemeConfig.isUniqueOpened"
+		:unique-opened="true"
 		:collapse-transition="false"
 	>
 		<template v-for="val in menuLists">

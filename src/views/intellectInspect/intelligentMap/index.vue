@@ -167,12 +167,12 @@
           </div>
         </div>
         <div class="pic-tit water">
-          <img src="../../../assets/loginPage/equipment.JPG">
+          <img src="../../../assets/loginPage/equipment.jpg">
           <p>实验室装置区</p>
         </div>
         <div></div>
         <div class="pic-tit">
-          <img src="../../../assets/loginPage/wind.JPG">
+          <img src="../../../assets/loginPage/wind.jpg">
           <p>实验室风机系统</p>
         </div>
         <div class="item item-l warning">
@@ -204,7 +204,7 @@
         <div></div>
         <div></div>
         <div class="pic-tit water">
-          <img src="../../../assets/loginPage/watersys.JPG">
+          <img src="../../../assets/loginPage/watersys.jpg">
           <p>实验室循环水系统</p>
         </div>
         <div class="item item-t">

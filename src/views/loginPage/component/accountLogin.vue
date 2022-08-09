@@ -189,7 +189,6 @@ export default defineComponent({
     .login-content-password {
         width: 100%;
         display: inline-block;
-        width: 20px;
         cursor: pointer;
         &:hover {
             color: #909399;
