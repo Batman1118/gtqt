@@ -8,6 +8,9 @@
                     <div>安全风险预警监测系统</div>
                 </div>
                 <div class="userInfo">
+                    <div @click="onScreenfullClick" style="margin-right: 15px">
+                        <i class="iconfont" :title="isScreenfull ? $t('message.user.title6') : $t('message.user.title5')" :class="!isScreenfull ? 'icon-fullscreen' : 'icon-tuichuquanping'"></i>
+                    </div>
                     <div class="avator">
                         <img src="../../assets/menu/admin.png" />
                         <div>admin</div>
@@ -106,6 +109,7 @@ import { ElMessage } from 'element-plus';
 import { ElMessageBox } from 'element-plus/es';
 import { useLoginApi } from '/@/api/login';
 import { useI18n } from 'vue-i18n';
+import screenfull from 'screenfull';
 import router from '../../router'
 
 // 定义接口来定义对象的类型
@@ -134,7 +138,8 @@ export default defineComponent({
             isScan: false,
             count: 0,
             projectId: '1',
-            once: 0
+            once: 0,
+            isScreenfull: false
         });
         // 获取布局配置信息
         const getThemeConfig = computed(() => {
@@ -186,7 +191,18 @@ export default defineComponent({
             state.projectId = value;
             renderMenu();
         };
-
+        // 全屏点击时
+        const onScreenfullClick = () => {
+            if (!screenfull.isEnabled) {
+                ElMessage.warning('暂不不支持全屏');
+                return false;
+            }
+            screenfull.toggle();
+            screenfull.on('change', () => {
+                if (screenfull.isFullscreen) state.isScreenfull = true;
+                else state.isScreenfull = false;
+            });
+        };
         // 去风险大屏
         const toRiskPlatform = ()=>{
             router.push({
@@ -255,6 +271,7 @@ export default defineComponent({
             logoMini,
             onLoginOut,
             toRiskPlatform,
+            onScreenfullClick,
             loginIconTwo,
             getThemeConfig,
             ...toRefs(state)

@@ -2,7 +2,7 @@
     <div class="layout-navbars-breadcrumb-user pr15" :style="{ flex: layoutUserFlexNum }">
         <div class="logo">
             <img src="src/assets/menu/companyLogo.jpg">
-            <span> | </span>
+            <span style="font-size: 16px;color: #333;font-weight: bolder"> | {{systemName}}</span>
         </div>
         <div style="display: flex;padding-right: 5px">
         <el-dropdown :show-timeout="70" :hide-timeout="50" trigger="click" @command="onComponentSizeChange">
@@ -92,6 +92,20 @@ import { Session, Local } from '/@/utils/storage';
 import UserNews from '/@/layout/navBars/breadcrumb/userNews.vue';
 import Search from '/@/layout/navBars/breadcrumb/search.vue';
 import { useLoginApi } from '/@/api/login';
+import { Session } from '/@/utils/storage';
+import { useMenuApi } from '/@/api/systemManage/menu/index';
+import { ElMessage } from 'element-plus';
+
+const menuApi = useMenuApi();
+import {
+    backEndComponent,
+    getBackEndControlRoutes,
+    initBackEndControlRoutes,
+    setAddRoute, setFilterMenuAndCacheTagsViewRoutes
+} from '../../../router/backEnd';
+import {NextLoading} from "/@/utils/loading";
+import {useRequestOldRoutes} from "/@/stores/requestOldRoutes";
+import {dynamicRoutes} from "/@/router/route";
 
 export default defineComponent({
     name: 'layoutBreadcrumbUser',
@@ -108,7 +122,8 @@ export default defineComponent({
         const state = reactive({
             isScreenfull: false,
             disabledI18n: 'zh-cn',
-            disabledSize: 'large'
+            disabledSize: 'large',
+            systemName: ''
         });
         // 设置分割样式
         const layoutUserFlexNum = computed(() => {
@@ -238,12 +253,25 @@ export default defineComponent({
                     break;
             }
         };
+
+        const getSysName = async()=>{
+            if (window.nextLoading === undefined) NextLoading.start();
+            if (!Session.get('token')) return false;
+            const res = await menuApi.getMenuAdmin(Session.get('projectId') === null ? '' : Session.get('projectId'));
+            if(res.data.code === '200'){
+                state.systemName = res.data.data[1].project.projectName;
+                console.log(state.systemName)
+            }else{
+                console.log('有问题')
+            }
+        }
         // 页面加载时
         onMounted(() => {
             if (Local.get('themeConfig')) {
                 initI18n();
                 initComponentSize();
             }
+            getSysName()
         });
         return {
             userInfos,
