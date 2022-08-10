@@ -77,7 +77,7 @@ export default defineComponent({
         const { userInfos } = storeToRefs(userInfo);
         const state = reactive<stateType>({
             homeOne: [
-                { id: 1, name: '基础数据权限管理系统' },
+                { id: 1, name: '安全基础信息系统' },
                 { id: 2, name: '双重预防系统' },
                 { id: 3, name: '系统2' },
                 { id: 4, name: '系统3' },

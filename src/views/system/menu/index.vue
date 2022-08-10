@@ -91,7 +91,7 @@ export default defineComponent({
             roleList: [],
             menuTableData: [],
             projectList: [
-                { id: '1', name: '基础数据权限管理系统', key: 0 },
+                { id: '1', name: '安全基础信息系统', key: 0 },
                 { id: '2', name: '双重预防系统', key: 1 },
                 { id: '3', name: '特殊作业系统', key: 2 },
                 { id: '4', name: '智能巡检系统', key: 3 },
