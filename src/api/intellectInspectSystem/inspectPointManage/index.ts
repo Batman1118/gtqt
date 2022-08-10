@@ -48,6 +48,12 @@ export function inspectPointApi() {
                 url: import.meta.env.VITE_API_URL + `/safeCheckRegion/select/listRegionName`,
                 method: 'get'
             });
+        },
+        getInspectPointAll: () => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/safeCheckPoint/select/getPointRegionRfidId`,
+                method: 'post'
+            });
         }
     };
 }

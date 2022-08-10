@@ -1,514 +1,466 @@
 <template>
-	<div class="home-container">
-		<el-scrollbar height="100%">
-		<el-row class="homeCard">
-			<el-col :span="12">
-				<div class="grid-content topInfo">
-					<el-select v-model="searchType" @change="changeSearch" placeholder="任务名称">
-						<el-option label="巡检任务类型" value="巡检任务类型" />
-						<el-option label="创建人" value="创建人" />
-						<el-option label="巡检人" value="巡检人" />
-						<el-option label="检查频次" value="检查频次" />
-						<el-option label="开始时间" value="开始时间" />
-					</el-select>
-					<el-input v-model="searchContent" v-if="searchType == '任务名称'" placeholder="请输入任务名称"></el-input>
-					<el-input
-							v-else-if="searchType == '检查频次'"
-							v-model="searchContent"
-							placeholder="请输入检查频次"
-					>
-						<template #append>
-							<el-select v-model="searchUnit" placeholder="选择单位">
-								<el-option label="分钟" value="分钟" />
-								<el-option label="小时" value="小时" />
-								<el-option label="天" value="天" />
-							</el-select>
-						</template>
-					</el-input>
-					<el-select v-model="searchContent" v-else-if="searchType == '巡检任务类型'" placeholder="请选择任务类型">
-						<el-option v-for="(item,index) in typeOptions" :label="item.name" :value="item.value" :key="index"/>
-					</el-select>
-					<el-select v-model="searchContent" v-else-if="searchType == '创建人'" placeholder="请选择创建人">
-						<el-option v-for="(item,index) in createrOptions" :label="item.name" :value="item.value" :key="index"/>
-					</el-select>
-					<el-select v-model="searchContent" v-else-if="searchType == '巡检人'" placeholder="请选择巡检人">
-						<el-option v-for="(item,index) in inspectorOptions" :label="item.name" :value="item.value" :key="index"/>
-					</el-select>
-					<el-date-picker
-							v-model="searchContent"
-							type="date"
-							v-else
-							:placeholder="'请选择' + searchType"
-							size="large"
-							style="margin-right: 20px"
-					/>
-					<el-button type="primary">查询</el-button>
-					<el-button plain>重置</el-button>
-				</div>
-			</el-col>
-		</el-row>
-		<div class="homeCard">
-			<div class="main-card">
-				<el-row class="cardTop">
-					<el-col :span="12" class="mainCardBtn">
-						<el-button type="primary" :icon="Plus" size="default" @click="dialogAddRecord=true">新建</el-button>
-						<el-button type="danger" :icon="Delete" size="default" plain>删除</el-button>
-					</el-col>
-					<el-button type="primary" :icon="Refresh" size="default"/>
-				</el-row>
-				<el-table
-						ref="multipleTableRef"
-						:data="tableData"
-						style="width: 100%"
-						:header-cell-style="{background: '#fafafa'}"
-						@selection-change="handleSelectionChange"
-				>
-					<el-table-column type="selection" width="55" />
-					<el-table-column property="name" label="任务名称" width="200"/>
-					<el-table-column property="type" label="任务类型"/>
-					<el-table-column property="creater" label="创建人"/>
-					<el-table-column property="inspector" label="巡检人"/>
-					<el-table-column property="frequency" label="检查频次"/>
-					<el-table-column property="unit" label="频次单位"/>
-					<el-table-column property="startTime" label="任务开始时间" width="180"/>
-					<el-table-column property="validTime" label="任务有效时间" width="180"/>
-					<el-table-column property="createTime" label="创建时间" width="180"/>
-					<el-table-column property="chainLength" label="巡检链长度" width="160"/>
-					<el-table-column property="status" label="状态" width="60"/>
-					<el-table-column fixed="right" label="操作" align="center" width="300">
-						<template #default="scope">
-							<el-button link type="primary" size="small" :icon="View" @click="viewRecord(scope.row)">查看</el-button>
-						</template>
-					</el-table-column>
-				</el-table>
-			</div>
-			<div class="pageBtn">
-				<el-pagination
-						v-model:currentPage="currentPage"
-						v-model:page-size="pageSize"
-						:page-sizes="[10, 15]"
-						small=false
-						background
-						layout="total, sizes, prev, pager, next, jumper"
-						:total="100"
-						@size-change="handleSizeChange"
-						@current-change="handleCurrentChange"
-				/>
-			</div>
-		</div>
-		</el-scrollbar>
-		<el-dialog v-model="dialogDetails" title="巡检任务">
-			<el-form :model="details" label-width="120px">
-				<el-form-item label="任务名称">
-					<el-input
-							v-model="details.name"
-							readonly
-					/>
-				</el-form-item>
-				<el-form-item label="任务类型">
-					<el-input
-							v-model="details.type"
-							readonly
-					/>
-				</el-form-item>
-				<el-form-item label="执行巡检人员">
-					<el-input
-							v-model="details.inspector"
-							readonly
-					/>
-				</el-form-item>
-				<el-form-item label="检查频次">
-					<el-input
-							v-model="details.inspector"
-							readonly
-					/>
-				</el-form-item>
-				<el-form-item label="检查频次" prop="frequency">
-					<el-input
-							v-model="details.frequency"
-							readonly
-					>
-						<template #append>
-							<el-input
-									v-model="details.unit"
-									readonly
-							/>
-						</template>
-					</el-input>
-				</el-form-item>
-				<el-form-item label="周期开始时间">
-					<el-input
-							v-model="details.startTime"
-							readonly
-					/>
-				</el-form-item>
-				<el-form-item label="周期有效时间">
-					<el-input
-							v-model="details.validTime"
-							readonly
-					/>
-				</el-form-item>
-				<el-form-item label="巡检链">
-					<div style="width: 100%;margin-left: -30px">
-						<div v-for="(item,index) in details.shiftSteps" class="stepItem">
-							<div class="stepNum">{{index+1}}</div>
-							<div class="stepCard">
-								<el-card class="box-card" shadow="hover">
-									<template #header>
-										<div class="card-header">
-											<div>{{item.name}}</div>
-										</div>
-									</template>
-									<div>
-										<el-table :data="item.inspectorData" style="width: 100%" :default-sort="{ prop: 'sort', order: 'ascending'}" :header-cell-style="{background: '#fafafa',padding: '5px'}">
-											<el-table-column property="sort" sortable label="排序"/>
-											<el-table-column property="name" label="巡检点名称"/>
-											<el-table-column property="section" label="所属设备区域"/>
-											<el-table-column property="rfid" label="关联RFID"/>
-											<el-table-column property="norm" label="巡检指标"/>
-											<el-table-column property="reference" label="数据参考值"/>
-										</el-table>
-									</div>
-								</el-card>
-							</div>
-						</div>
-					</div>
-				</el-form-item>
-				<el-form-item>
-					<el-button type="primary" @click="dialogDetails = false" size="default">确认</el-button>
-				</el-form-item>
-			</el-form>
-		</el-dialog>
-	</div>
+    <div class="home-container">
+        <div style="height: 100%">
+            <el-row class="homeCard">
+                <div class="basic-line">
+                    <span>任务类型：</span>
+                    <el-select v-model="tableData.params.workType" clearable filterable class="input-box" placeholder="任务类型">
+                        <el-option v-for="item in workTypeList" :key="item.id" :label="item.name" :value="item.id"></el-option>
+                    </el-select>
+                </div>
+                <div class="basic-line">
+                    <span>执行班组：</span>
+                    <el-select v-model="tableData.params.execClassgroupId" clearable filterable class="input-box" placeholder="执行班组">
+                        <el-option v-for="item in classGroupList" :key="item.id" :label="item.groupName" :value="item.id"></el-option>
+                    </el-select>
+                </div>
+                <div style="padding-bottom: 10px">
+                    <el-button type="primary" @click="getInspectRecord">查询</el-button>
+                    <el-button plain @click="reset">重置</el-button>
+                </div>
+            </el-row>
+            <div class="homeCard">
+                <div class="main-card">
+                    <el-row class="cardTop">
+                        <el-button type="primary" :icon="Refresh" size="default" />
+                    </el-row>
+                    <el-table ref="multipleTableRef" :data="tableData.inspectRecordData" style="width: 100%" height="calc(100% - 100px)" :header-cell-style="{ background: '#fafafa' }">
+                        <el-table-column property="taskName" label="任务名称" />
+                        <el-table-column property="taskType" label="任务类型">
+                            <template #default="scope">
+                                <span>
+                                    {{ parseNumber(scope.row.taskType, '任务类型') }}
+                                </span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column property="execClassgroupId" label="巡检班组">
+                            <template #default="scope">
+                                <span>
+                                    {{ parseNumber(scope.row.execClassgroupId, '巡检班组') }}
+                                </span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column property="frequency" label="检查频次">
+                            <template #default="scope">
+                                <span>
+                                    {{ scope.row.checkCycle }}
+                                </span>
+                                <span>
+                                    {{ parseNumber(scope.row.checkCycleUnit, '检查频次') }}
+                                </span>
+                            </template>
+                        </el-table-column>
+                        <!--                        <el-table-column prop="validTime" label="有效时间" show-overflow-tooltip>-->
+                        <!--                            <template #default="scope">-->
+                        <!--                                <span>-->
+                        <!--                                    {{ scope.row.validTime }}-->
+                        <!--                                </span>-->
+                        <!--                                <span>-->
+                        <!--                                    {{ parseNumber(scope.row.validTimeUnit, '检查频次') }}-->
+                        <!--                                </span>-->
+                        <!--                            </template>-->
+                        <!--                        </el-table-column>-->
+                        <!--                        <el-table-column prop="validTime" label="提醒时间" show-overflow-tooltip>-->
+                        <!--                            <template #default="scope">-->
+                        <!--                                <span>-->
+                        <!--                                    {{ scope.row.noticeTime }}-->
+                        <!--                                </span>-->
+                        <!--                                <span>-->
+                        <!--                                    {{ parseNumber(scope.row.noticeTimeUnit, '检查频次') }}-->
+                        <!--                                </span>-->
+                        <!--                            </template>-->
+                        <!--                        </el-table-column>-->
+                        <el-table-column property="startTime" label="任务开始时间" />
+                        <el-table-column prop="execUserName" label="执行人" show-overflow-tooltip></el-table-column>
+                        <el-table-column property="resultStatus" label="状态">
+                            <template #default="scope">
+                                <span>
+                                    {{ parseNumber(scope.row.resultStatus, '巡检状态') }}
+                                </span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column fixed="right" label="操作" align="center" width="300">
+                            <template #default="scope">
+                                <el-button link type="primary" size="small" :icon="View" @click="openInspectRecordDialog('查看', scope.row)">查看</el-button>
+                            </template>
+                        </el-table-column>
+                    </el-table>
+                    <div class="pageBtn">
+                        <el-pagination @size-change="onHandleSizeChange" @current-change="onHandleCurrentChange" :pager-count="5" :page-sizes="[10, 20, 30]" v-model:current-page="tableData.params.pageIndex" background v-model:page-size="tableData.params.pageSize" layout="total, sizes, prev, pager, next, jumper" :total="tableData.total" class="page-position"> </el-pagination>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <inspect-record-dialog ref="inspectRecordDialogRef" @refreshInspectRecord="getInspectRecord"></inspect-record-dialog>
+    </div>
 </template>
 
-<script lang="ts" setup>
-	import { toRefs, reactive, ref } from 'vue';
-	import { storeToRefs } from 'pinia';
-	import { initBackEndControlRoutes } from '/@/router/backEnd';
-	import {useUserInfo} from "/@/stores/userInfo";
-	import { Session } from '/@/utils/storage';
-	import { Edit, View, Plus, Delete, Refresh, Search, Download } from '@element-plus/icons-vue'
-	import { ElTable, ElMessage } from 'element-plus'
-	import { FormInstance, FormRules } from 'element-plus'
-	let global: any = {
-		homeChartOne: null,
-		homeChartTwo: null,
-		homeCharThree: null,
-		dispose: [null, '', undefined],
-	};
+<script lang="ts">
+import { toRefs, reactive, ref, onMounted, nextTick } from 'vue';
+import { Edit, View, Plus, Delete, Refresh, Search, Download } from '@element-plus/icons-vue';
+import { ElTable, ElMessage } from 'element-plus';
+import { inspectRecordApi } from '/@/api/intellectInspectSystem/inspectRecord';
+import inspectRecordDialog from './components/inspectRecordDialog.vue';
+import { departmentApi } from '/@/api/systemManage/department';
+import { teamManageApi } from '/@/api/systemManage/personShiftManage/teamManage';
+import { inspectPointApi } from '/@/api/intellectInspectSystem/inspectPointManage';
+import { inspectTaskApi } from '/@/api/intellectInspectSystem/inspectTask';
+let global: any = {
+    homeChartOne: null,
+    homeChartTwo: null,
+    homeCharThree: null,
+    dispose: [null, '', undefined]
+};
 
-	interface stateType {
-		homeOne: Array <type>
-	}
-	interface type {
+interface stateType {
+    tableData: {
+        inspectRecordData: [];
+        total: number;
+        loading: boolean;
+        params: {
+            pageIndex: number | null;
+            pageSize: number | null;
+            taskName: string | null;
+            taskType: number | null;
+            taskStatus: number | null;
+            execUserId: number | null;
+            execClassgroupId: number | null;
+            execDepId: number | null;
+            startTime: string | null;
+            validTime: string | null;
+            createUserId: number | null;
+            reportTime: string | null;
+        };
+    };
+    workTypeList: Array<type>;
+    quotaList: [];
+    departmentList: [];
+    classGroupList: Array<classGroup>;
+    inspectPointAllList: [];
+    timeType: Array<type>;
+    resultStatusList: Array<type>;
+}
+interface type {
+    id: number;
+    name: string;
+}
+interface classGroup {
+    id: number;
+    groupName: string;
+}
+export default {
+    name: 'index',
+    components: { inspectRecordDialog },
+    setup() {
+        const inspectRecordDialogRef = ref();
+        const state = reactive<stateType>({
+            tableData: {
+                inspectRecordData: [],
+                total: 0,
+                loading: false,
+                params: {
+                    pageIndex: 1,
+                    pageSize: 10,
+                    taskName: null,
+                    taskType: null,
+                    taskStatus: null,
+                    execUserId: null,
+                    execClassgroupId: null,
+                    execDepId: null,
+                    startTime: null,
+                    validTime: null,
+                    createUserId: null,
+                    reportTime: null
+                }
+            },
+            workTypeList: [
+                { id: 1, name: '日常任务' },
+                { id: 2, name: '周期任务' }
+            ],
+            resultStatusList: [
+                { id: 0, name: '正常' },
+                { id: 1, name: '异常' }
+            ],
+            quotaList: [],
+            departmentList: [],
+            classGroupList: [],
+            inspectPointAllList: [],
+            timeType: [
+                { id: 1, name: '分' },
+                { id: 2, name: '小时' },
+                { id: 3, name: '日' },
+                { id: 4, name: '月' },
+                { id: 5, name: '年' }
+            ]
+        });
 
-	}
-			const userInfo = useUserInfo()
-			const { userInfos } = storeToRefs(userInfo);
+        //获取巡检记录数据
+        const getInspectRecord = async () => {
+            let res = await inspectRecordApi().getInspectRecordList(state.tableData.params);
+            if (res.data.code === '200') {
+                state.tableData.inspectRecordData = res.data.data.records;
+                state.tableData.total = res.data.data.total;
+            } else {
+                ElMessage({
+                    type: 'warning',
+                    message: res.data.msg
+                });
+            }
+        };
 
-			// 顶部筛选搜索
-			const searchType = ref('任务名称')
-			const typeOptions = ref([
-				{
-					name: '日常检查',
-					value: '日常检查'
-				},
-				{
-					name: '周期检查',
-					value: '周期检查'
-				}
-			])
-			const createrOptions = ref([
-				{
-					name: '张三',
-					value: '张三'
-				},
-				{
-					name: '李四',
-					value: '李四'
-				}
-			])
-			const inspectorOptions = ref([
-				{
-					name: '李四',
-					value: '李四'
-				},
-				{
-					name: '张三',
-					value: '张三'
-				}
-			])
-			const searchUnit = ref('小时')
-			const changeSearch =()=>{
-				searchContent.value=''
-			}
-			const searchContent = ref()
+        //获取部门
+        const getDepartmentData = async () => {
+            let res = await departmentApi().getDepartmentList();
+            if (res.data.code === '200') {
+                state.departmentList = res.data.data;
+            } else {
+                ElMessage({
+                    type: 'warning',
+                    message: res.data.msg
+                });
+            }
+        };
 
+        //获取部门
+        const getQuotaList = async () => {
+            let res = await inspectTaskApi().getQuotaList();
+            if (res.data.code === '200') {
+                state.quotaList = res.data.data;
+            } else {
+                ElMessage({
+                    type: 'warning',
+                    message: res.data.msg
+                });
+            }
+        };
 
-			const currentPage = ref(1)
-			const pageSize = ref(10)
-			const chosenIndex = ref(-1)
-			const chosenShiftIndex = ref(-1)
-			const chosenInspectionIndex = ref(-1)
-			const handleSizeChange = (val: number) => {
-				console.log(`${val} items per page`)
-			}
-			const handleCurrentChange = (val: number) => {
-				console.log(`current page: ${val}`)
-			}
+        //获取巡检点
+        const getInspectTaskPoint = async () => {
+            let res = await inspectPointApi().getInspectPointAll();
+            if (res.data.code === '200') {
+                state.inspectPointAllList = res.data.data;
+            } else {
+                ElMessage({
+                    type: 'warning',
+                    message: res.data.msg
+                });
+            }
+        };
 
-			// 时间格式化
-			const timeForm = {
-				hour12: false,
-				year: 'numeric',
-				month: '2-digit',
-				day: '2-digit',
-				hour: '2-digit',
-				minute: '2-digit',
-				second: '2-digit'
-			}
-			const tableData = reactive(
-					[
-					{
-						name: '甲醛装置（）列现场岗位巡检',
-						type: '周期检查',
-						creater: '管理员A',
-						inspector: '张三',
-						frequency: 2,
-						unit: '小时',
-						startTime: '2022-07-02 13:01:37',
-						validTime: '30分钟',
-						createTime: '2022-07-02 12:03:47',
-						chainLength: '20',
-						status: '开启',
-						shiftSteps:[
-							{
-								name: '风机系统',
-								inspectorData:[
-									{
-										sort: 1,
-										name: '73011',
-										section: '风机系统',
-										rfid: '风机系统1标签',
-										norm: '风机声音',
-										reference: '10<正常<50'
-									},
-									{
-										sort: 2,
-										name: '73012',
-										section: '风机系统',
-										rfid: '风机系统2标签',
-										norm: '设备温度',
-										reference: '20<正常<50'
-									},
-									{
-										sort: 3,
-										name: '73013',
-										section: '风机系统',
-										rfid: '风机系统3标签',
-										norm: '风机震动',
-										reference: '30<正常<50'
-									}
-								]
+        //获取班组
+        const getClassGroupData = async () => {
+            let res = await teamManageApi().getRecord({ depIp: null, groupName: null, containGroupMemberEnable: null });
+            if (res.data.code === '200') {
+                state.classGroupList = res.data.data;
+            } else {
+                ElMessage({
+                    type: 'warning',
+                    message: res.data.msg
+                });
+            }
+        };
 
-							},
-							{
-								name: 'A场所',
-								inspectorData:[
-									{
-										sort: 1,
-										name: '73021',
-										section: '风机系统',
-										rfid: '风机系统1标签',
-										norm: '风机声音',
-										reference: '10<正常<50'
-									},
-									{
-										sort: 2,
-										name: '73022',
-										section: '风机系统',
-										rfid: '风机系统2标签',
-										norm: '设备温度',
-										reference: '20<正常<50'
-									},
-									{
-										sort: 3,
-										name: '73023',
-										section: '风机系统',
-										rfid: '风机系统3标签',
-										norm: '风机震动',
-										reference: '30<正常<50'
-									}
-								]
-							}
-						]
-					},
-					{
-						name: 'A车间日常巡检',
-						type: '日常检查',
-						creater: '管理员B',
-						inspector: '李四',
-						frequency: 4,
-						unit: '小时',
-						startTime: '2022-07-02 12:45:37',
-						validTime: '30分钟',
-						createTime: '2022-07-02 08:15:41',
-						chainLength: '15',
-						status: '开启'
-					}
-				]
-			)
+        const openInspectRecordDialog = (type: string, value: {}) => {
+            inspectRecordDialogRef.value.showInspectRecordDialog(type, value, state.workTypeList, state.departmentList, state.timeType, state.classGroupList, state.quotaList, state.inspectPointAllList);
+        };
 
-			const dialogDetails = ref(false)
+        const parseNumber = (value: number, type: string) => {
+            if (type === '任务类型') {
+                return state.workTypeList.find((item) => item.id === value)?.name;
+            } else if (type === '检查频次') {
+                return state.timeType.find((item) => item.id == value)?.name;
+            } else if (type === '巡检状态') {
+                return state.resultStatusList.find((item) => item.id == value)?.name;
+            } else {
+                return state.classGroupList.find((item) => item.id == value)?.groupName;
+            }
+        };
 
-			const details = ref({})
-			const viewRecord = (row) =>{
-				details.value = JSON.parse(JSON.stringify(row))
-				dialogDetails.value = true
-			}
+        // 分页改变
+        const onHandleSizeChange = (val: number) => {
+            state.tableData.params.pageSize = val;
+            getInspectRecord();
+        };
+        // 分页改变
+        const onHandleCurrentChange = (val: number) => {
+            state.tableData.params.pageIndex = val;
+            getInspectRecord();
+        };
 
-			// 折线图
-			const renderMenu = async (value: string) => {
-				Session.set('projectId',value)
-				userInfos.value.projectId = value
-				await initBackEndControlRoutes();
-			};
+        const reset = () => {
+            state.tableData.params = {
+                pageIndex: 1,
+                pageSize: 10,
+                unitName: null,
+                workType: null,
+                createUserId: null,
+                execClassgroupId: null,
+                checkCycle: null,
+                checkCycleUnit: null
+            };
+        };
+
+        // 页面加载时
+        onMounted(() => {
+            getInspectRecord();
+            getQuotaList();
+            getDepartmentData();
+            getClassGroupData();
+            getInspectTaskPoint();
+        });
+
+        return {
+            View,
+            Edit,
+            Delete,
+            Refresh,
+            Plus,
+            reset,
+            parseNumber,
+            getInspectRecord,
+            onHandleSizeChange,
+            onHandleCurrentChange,
+            inspectRecordDialogRef,
+            openInspectRecordDialog,
+            ...toRefs(state)
+        };
+    }
+};
 </script>
 
 <style scoped lang="scss">
-	$homeNavLengh: 8;
-	.home-container {
-		height: 100%;
-		overflow: hidden;
-		padding: 20px;
-		.homeCard{
-			width: 100%;
-			padding: 20px;
-			background: #fff;
-			border-radius: 4px;
-		}
-		.el-row{
-			display: flex;
-			align-items: center;
-			margin-bottom: 20px;
-			&:last-child {
-				margin-bottom: 0;
-			}
-			.grid-content{
-				align-items: center;
-				min-height: 36px;
-			}
+$homeNavLengh: 8;
+.home-container {
+    height: calc(100vh - 114px);
+    box-sizing: border-box;
+    overflow: hidden;
+    .homeCard {
+        width: 100%;
+        padding: 20px;
+        box-sizing: border-box;
+        background: #fff;
+        border-radius: 4px;
 
-			.topInfo {
-				display: flex;
-				align-items: center;
-				font-size: 16px;
-				font-weight: bold;
+        .main-card {
+            width: 100%;
+            height: 100%;
+            .cardTop {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin-bottom: 20px;
+                .mainCardBtn {
+                    margin: 0;
+                }
+            }
+            .pageBtn {
+                height: 60px;
+                display: flex;
+                align-items: center;
+                justify-content: right;
 
-				&>div{
-					white-space: nowrap;
-					margin-right: 20px;
-				}
-			}
-		}
-		.mainPages{
-			height: 100%;
-			display: flex;
-			flex-direction: column;
-			justify-content: space-between;
-		}
-		.main-card{
-			width: 100%;
-			.cardTop{
-				display: flex;
-				align-items: center;
-				justify-content: space-between;
-				margin-bottom: 20px;
-				.mainCardBtn{
-					margin: 0;
-				}
-			}
-		}
-		.pageBtn{
-			display: flex;
-			align-items: center;
-			justify-content: right;
-			margin-top: 20px;
+                .demo-pagination-block + .demo-pagination-block {
+                    margin-top: 10px;
+                }
+                .demo-pagination-block .demonstration {
+                    margin-bottom: 16px;
+                }
+            }
+        }
+        &:last-of-type {
+            height: calc(100% - 100px);
+        }
+    }
+    .el-row {
+        display: flex;
+        align-items: center;
+        margin-bottom: 20px;
+        &:last-child {
+            margin-bottom: 0;
+        }
+        .grid-content {
+            align-items: center;
+            min-height: 36px;
+        }
 
-			.demo-pagination-block + .demo-pagination-block {
-				margin-top: 10px;
-			}
-			.demo-pagination-block .demonstration {
-				margin-bottom: 16px;
-			}
-		}
-	}
-	.stepItem{
-		width: 100%;
-		display: flex;
-		align-items: flex-start;
-		margin-bottom: 30px;
-		margin-left: 30px;
-		padding-bottom: 30px;
-		border-left: 2px solid #ccc;
-		&:first-of-type{
-			margin-top: 30px;
-		}
-		&:last-of-type{
-			margin-bottom: 0;
-			border-left: none;
-		}
-		.stepNum {
-			width: 30px;
-			height: 30px;
-			border-radius: 15px;
-			box-sizing: border-box;
-			color: #333;
-			border: 1px solid #999;
-			line-height: 28px;
-			text-align: center;
-			margin-right: 10px;
-			margin-left: -16px;
-			margin-top: -30px;
-		}
-		.stepCard {
-			width: 100%;
-			margin-top: -30px;
+        .topInfo {
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+            font-weight: bold;
 
-			.box-card {
-				width: 100%;
-				&:deep(.el-card__header){
-					padding: 10px 15px
-				}
-				.card-header {
-					width: 100%;
-					display: flex;
-					justify-content: space-between;
-					align-items: center;
-					&>div:first-of-type{
-						margin-right: 80px;
-						font-size: 18px;
-						font-weight: bold;
-					}
-				}
-			}
-		}
-		&:hover .card-header{
-			color: #0098F5;
-		}
-		&:hover .stepNum{
-			border: 2px solid #0098F5;
-			color: #0098F5;
-		}
-	}
-	.el-input{
-		width: 100% !important;
-	}
-	:deep(.el-date-editor){
-		width: 100%;
-	}
-	.el-select{
-		width: 100%;
-	}
+            & > div {
+                white-space: nowrap;
+                margin-right: 20px;
+            }
+        }
+    }
+}
+.stepItem {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 30px;
+    margin-left: 30px;
+    padding-bottom: 30px;
+    border-left: 2px solid #ccc;
+    &:first-of-type {
+        margin-top: 30px;
+    }
+    &:last-of-type {
+        margin-bottom: 0;
+        border-left: none;
+    }
+    .stepNum {
+        width: 30px;
+        height: 30px;
+        border-radius: 15px;
+        box-sizing: border-box;
+        color: #333;
+        border: 1px solid #999;
+        line-height: 28px;
+        text-align: center;
+        margin-right: 10px;
+        margin-left: -16px;
+        margin-top: -30px;
+    }
+    .stepCard {
+        width: 100%;
+        margin-top: -30px;
+
+        .box-card {
+            width: 100%;
+            &:deep(.el-card__header) {
+                padding: 10px 15px;
+            }
+            .card-header {
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                & > div:first-of-type {
+                    margin-right: 80px;
+                    font-size: 18px;
+                    font-weight: bold;
+                }
+            }
+        }
+    }
+    &:hover .card-header {
+        color: #0098f5;
+    }
+    &:hover .stepNum {
+        border: 2px solid #0098f5;
+        color: #0098f5;
+    }
+}
+.el-input {
+    width: 100% !important;
+}
+:deep(.el-date-editor) {
+    width: 100%;
+}
+.el-select {
+    width: 100%;
+}
 </style>

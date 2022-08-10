@@ -11,6 +11,14 @@ export function inspectTaskApi() {
             });
         },
         // v1
+        getInspectTaskById: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/SafeCheckTaskUnit/select/getTaskUnitById`,
+                method: 'post',
+                data: data
+            });
+        },
+        // v1
         addInspectTask: (data: object) => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/SafeCheckTaskUnit/insert/saveTaskUnit`,
@@ -56,6 +64,12 @@ export function inspectTaskApi() {
                 url: import.meta.env.VITE_API_URL + `/SafeCheckTaskUnit/delete/deleteTaskUnitPoint`,
                 method: 'post',
                 data: data
+            });
+        },
+        getQuotaList: () => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/safeCheckQuotaType/select/listQuotaType`,
+                method: 'get'
             });
         }
     };
