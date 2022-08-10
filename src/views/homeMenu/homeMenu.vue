@@ -8,7 +8,7 @@
                     <div>安全风险预警监测系统</div>
                 </div>
                 <div class="userInfo">
-                    <div @click="onScreenfullClick" style="margin-right: 15px">
+                    <div @click="onScreenfullClick" style="margin-right: 15px;cursor: pointer">
                         <i class="iconfont" :title="isScreenfull ? $t('message.user.title6') : $t('message.user.title5')" :class="!isScreenfull ? 'icon-fullscreen' : 'icon-tuichuquanping'"></i>
                     </div>
                     <div class="avator">
