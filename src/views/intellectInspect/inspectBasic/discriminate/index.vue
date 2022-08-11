@@ -20,7 +20,7 @@
                     <el-icon>
                         <ele-FolderAdd />
                     </el-icon>
-                    新增巡检指标
+                    新增RFID
                 </el-button>
             </div>
             <el-table :data="RFIDData.data" style="width: 100%">
@@ -39,19 +39,7 @@
                 </el-table-column>
             </el-table>
             <br />
-            <el-pagination
-                @size-change="onHandleSizeChange"
-                @current-change="onHandleCurrentChange"
-                :pager-count="5"
-                :page-sizes="[10, 20, 30]"
-                v-model:current-page="RFIDData.params.pageIndex"
-                background
-                v-model:page-size="RFIDData.params.pageSize"
-                layout="total, sizes, prev, pager, next, jumper"
-                :total="RFIDData.total"
-                class="page-position"
-            >
-            </el-pagination>
+            <el-pagination @size-change="onHandleSizeChange" @current-change="onHandleCurrentChange" :pager-count="5" :page-sizes="[10, 20, 30]" v-model:current-page="RFIDData.params.pageIndex" background v-model:page-size="RFIDData.params.pageSize" layout="total, sizes, prev, pager, next, jumper" :total="RFIDData.total" class="page-position"> </el-pagination>
             <br />
             <br />
         </el-card>
@@ -187,4 +175,15 @@ export default defineComponent({
 });
 </script>
 
-<style scoped></style>
+<style scoped>
+:deep(.el-textarea.is-disabled .el-textarea__inner) {
+    background-color: var(--el-card-bg-color);
+    color: var(--el-input-text-color, var(--el-text-color-regular));
+}
+:deep(.el-input.is-disabled .el-input__inner) {
+    color: var(--el-input-text-color, var(--el-text-color-regular));
+}
+:deep(.el-input.is-disabled .el-input__wrapper) {
+    background-color: var(--el-card-bg-color);
+}
+</style>

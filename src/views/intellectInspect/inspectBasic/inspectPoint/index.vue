@@ -22,7 +22,7 @@
                     <el-icon>
                         <ele-FolderAdd />
                     </el-icon>
-                    新增巡检指标
+                    新增巡检点
                 </el-button>
             </div>
             <el-table :data="inspectPointData.data" style="width: 100%">
@@ -42,19 +42,7 @@
                 </el-table-column>
             </el-table>
             <br />
-            <el-pagination
-                @size-change="onHandleSizeChange"
-                @current-change="onHandleCurrentChange"
-                :pager-count="5"
-                :page-sizes="[10, 20, 30]"
-                v-model:current-page="inspectPointData.params.pageIndex"
-                background
-                v-model:page-size="inspectPointData.params.pageSize"
-                layout="total, sizes, prev, pager, next, jumper"
-                :total="inspectPointData.total"
-                class="page-position"
-            >
-            </el-pagination>
+            <el-pagination @size-change="onHandleSizeChange" @current-change="onHandleCurrentChange" :pager-count="5" :page-sizes="[10, 20, 30]" v-model:current-page="inspectPointData.params.pageIndex" background v-model:page-size="inspectPointData.params.pageSize" layout="total, sizes, prev, pager, next, jumper" :total="inspectPointData.total" class="page-position"> </el-pagination>
             <br />
             <br />
         </el-card>

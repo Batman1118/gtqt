@@ -8,10 +8,10 @@
 					</el-form-item>
 					<el-form-item>
 						<el-select size="default" v-model="listQuery.searchParams.type" placeholder="请选择预案类型" class="ml10" style="max-width: 215px">
-							<el-option label="综合应急预案" value="admin"></el-option>
-							<el-option label="现场处置方案" value="common"></el-option>
-							<el-option label="专项应急预案" value="common"></el-option>
-							<el-option label="其他预案" value="common"></el-option>
+							<el-option label="综合应急预案" value="1"></el-option>
+							<el-option label="现场处置方案" value="2"></el-option>
+							<el-option label="专项应急预案" value="3"></el-option>
+							<el-option label="其他预案" value="4"></el-option>
 						</el-select>
 					</el-form-item>
 					<el-form-item>
@@ -107,7 +107,7 @@
 							text
 							type="primary"
 							v-if="scope.row.approveStatus === 2 && scope.row.checkApprove === true"
-							@click="onApproval('修改',scope.row.approveId)"
+							@click="onApproval('修改',scope.row.approveId,scope.row.id)"
 						>
 							审批
 						</el-button>
@@ -116,7 +116,7 @@
 							text
 							type="primary"
 							v-if="scope.row.approveStatus === 2 && scope.row.checkApprove === false"
-							@click="onApproval('详情',scope.row.id)"
+							@click="onApproval('详情',scope.row.approveId,scope.row.id)"
 						>
               查看审批
 						</el-button>
@@ -439,10 +439,12 @@ export default defineComponent({
 		// 分页改变
 		const onHandleSizeChange = (val: number) => {
 			listQuery.pageSize = val;
+			onSubmit();
 		};
 		// 分页未改变
 		const onHandleCurrentChange = (val: number) => {
 			listQuery.pageIndex = val;
+			onSubmit();
 		};
 
 		// const router=useRouter()
@@ -471,17 +473,17 @@ export default defineComponent({
 		};
 		// 审批
 		const approvalRef = ref();
-		const onApproval = (val: string,row: object) => {
+		const onApproval = (val: string,row: object,id) => {
       if(val=='详情'){
         approvalRef.value.openDialog('查看审批', row, true);
       } else {
-        approvalRef.value.openDialog('修改审批', row, false);
+        approvalRef.value.openDialog('审批', row, false,id);
       }
 		};
     // 审批流程
     const processRef = ref();
-    const onApprovalProcess = () => {
-      processRef.value.openDialog();
+    const onApprovalProcess = (row:object,id) => {
+      processRef.value.openDialog(row,id);
     };
 
 		//全屏

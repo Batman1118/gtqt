@@ -1,5 +1,5 @@
 <template>
-  <el-dialog v-model="dialogVisible" title="选择应急预案" width="900px" draggable :fullscreen="full">
+  <el-dialog v-model="dialogVisible" title="选择应急预案" width="900px" draggable :fullscreen="full" @close="closeDialog">
     <el-button @click="toggleFullscreen" size="small" class="pot" :icon="FullScreen"></el-button>
     <el-row>
       <el-col :span="18">
@@ -132,6 +132,9 @@ export default defineComponent({
       dynamicTags.value.splice(dynamicTags.value.indexOf(tag), 1);
       radio1.value = '';
     };
+    const closeDialog = () =>{
+      handleClose('')
+    }
     const radio1 = ref('');
     const radio = (event: any) => {
       dynamicTags.value[0] = event;
@@ -175,6 +178,7 @@ export default defineComponent({
       listQuery,
       onSubmit,
       submitForm,
+      closeDialog
     };
   },
 });

@@ -7,7 +7,7 @@
             <el-input size="default" v-model="listQuery.searchParams.teamName" placeholder="队伍名称"> </el-input>
           </el-form-item>
           <el-form-item>
-            <el-select size="default" v-model="listQuery.searchParams.teamType" placeholder="请选择队伍级别">
+            <el-select size="default" v-model="listQuery.searchParams.teamLevel" placeholder="请选择队伍级别">
               <el-option label="公司" value="1"></el-option>
               <el-option label="分厂-车间" value="2"></el-option>
               <el-option label="工序-班组等" value="3"></el-option>
@@ -30,11 +30,11 @@
               <Plus />
             </el-icon>新建
           </el-button>
-          <el-button size="default" type="warning" plain :disabled="warning">
-            <el-icon>
-              <Edit />
-            </el-icon>修改
-          </el-button>
+<!--          <el-button size="default" type="warning" plain :disabled="warning">-->
+<!--            <el-icon>-->
+<!--              <Edit />-->
+<!--            </el-icon>修改-->
+<!--          </el-button>-->
           <el-button size="default" type="danger" plain :disabled="danger" @click="onDeleteAll">
             <el-icon>
               <Delete />
@@ -134,8 +134,8 @@ import {
   ElMessageBox,
   ElMessage,
 } from 'element-plus';
-import { Plus,
-  Edit,
+import {
+  Plus,
   Delete,
   // Upload,
   // Download,
@@ -155,7 +155,6 @@ export default defineComponent({
     View,
     EditPen,
     Plus,
-    Edit,
     Delete,
     // Upload,
     // Download,
@@ -170,7 +169,7 @@ export default defineComponent({
       pageSize: 10,
       searchParams: {
         teamName: "",
-        teamType: "",
+        teamLevel: "",
       }
     })
     // 定义表格数据
@@ -194,10 +193,10 @@ export default defineComponent({
     // 重置
     const submitReset = () => {
       listQuery.searchParams.teamName = '';
-      listQuery.searchParams.teamType = '';
+      listQuery.searchParams.teamLevel = '';
       onSubmit();
     };
-    const warning = ref(true);
+    // const warning = ref(true);
     const danger = ref(true);
     const deleteAll = ref();
     const handleSelectionChange = (val: any) => {
@@ -208,13 +207,13 @@ export default defineComponent({
       }
       deleteAll.value = arr;
       if (val.length == 1) {
-        warning.value = false;
+        // warning.value = false;
         danger.value = false;
       } else if (val.length == 0) {
-        warning.value = true;
+        // warning.value = true;
         danger.value = true;
       } else {
-        warning.value = true;
+        // warning.value = true;
         danger.value = false;
       }
     };
@@ -340,7 +339,7 @@ export default defineComponent({
       onHandleSizeChange,
       onHandleCurrentChange,
       deleteAll,
-      warning,
+      // warning,
       danger,
     };
   },

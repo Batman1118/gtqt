@@ -42,36 +42,36 @@
             </div>
             <el-table :data="reportData.data" style="width: 100%">
                 <el-table-column type="index" label="序号" width="60" />
-                <el-table-column prop="dangerDesc" label="隐患情况描述" show-overflow-tooltip min-width="150px"></el-table-column>
-                <el-table-column prop="produceDeviceName" label="生产装置名称" show-overflow-tooltip min-width="150px"></el-table-column>
-                <el-table-column prop="riskUnitName" label="风险分析单元名称" show-overflow-tooltip min-width="150px"></el-table-column>
-                <el-table-column prop="dangerSource" label="隐患来源" show-overflow-tooltip min-width="150px">
+                <el-table-column prop="dangerDesc" label="隐患情况描述" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="produceDeviceName" label="生产装置名称" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="riskUnitName" label="风险分析单元名称" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="dangerSource" label="隐患来源" show-overflow-tooltip>
                     <template #default="scope">
                         {{ parseNumber(scope.row.dangerSource, '隐患来源') }}
                     </template>
                 </el-table-column>
-                <el-table-column prop="dangerLevel" label="隐患等级" show-overflow-tooltip min-width="150px" align="center">
+                <el-table-column prop="dangerLevel" label="隐患等级" show-overflow-tooltip align="center">
                     <template #default="scope">
                         <el-tag :type="scope.row.dangerLevel === 1 ? 'warning' : 'danger'">
                             {{ parseNumber(scope.row.dangerLevel, '隐患等级') }}
                         </el-tag>
                     </template>
                 </el-table-column>
-                <el-table-column prop="dangerType" label="隐患类型" show-overflow-tooltip min-width="150px">
+                <el-table-column prop="dangerType" label="隐患类型" show-overflow-tooltip>
                     <template #default="scope">
                         {{ parseNumber(scope.row.dangerType, '隐患类型') }}
                     </template>
                 </el-table-column>
-                <el-table-column prop="dangerReason" label="隐患产生原因分析" show-overflow-tooltip min-width="150px"></el-table-column>
-                <el-table-column prop="dangerResult" label="隐患可能导致后果" show-overflow-tooltip min-width="150px" align="center">
+                <el-table-column prop="dangerReason" label="隐患产生原因分析" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="dangerResult" label="隐患可能导致后果" show-overflow-tooltip align="center">
                     <template #default="scope">
                         <el-tag :type="scope.row.dangerResult === 1 ? 'success' : scope.row.dangerResult === 2 ? 'info' : scope.row.dangerResult === 3 ? 'warning' : 'danger'"> {{ parseNumber(scope.row.dangerResult, '隐患可能导致后果') }}</el-tag>
                     </template>
                 </el-table-column>
-                <el-table-column prop="createByUserName" label="创建人" show-overflow-tooltip min-width="150px"></el-table-column>
-                <el-table-column prop="gmtCreate" label="创建时间" show-overflow-tooltip min-width="200px"></el-table-column>
-                <el-table-column prop="lastEditUserName" label="最后修改人" show-overflow-tooltip min-width="150px"></el-table-column>
-                <el-table-column prop="gmtModitify" label="最后修改时间" show-overflow-tooltip min-width="200px"></el-table-column>
+                <el-table-column prop="createByUserName" label="创建人" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="gmtCreate" label="创建时间" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="lastEditUserName" label="最后修改人" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="gmtModitify" label="最后修改时间" show-overflow-tooltip></el-table-column>
                 <el-table-column label="操作" width="250" fixed="right" align="center">
                     <template #default="scope">
                         <el-button size="small" text type="primary" :icon="View" @click="onOpenDialogRef('查看', scope.row)">查看</el-button>
@@ -336,4 +336,15 @@ export default defineComponent({
 });
 </script>
 
-<style scoped></style>
+<style scoped>
+:deep(.el-textarea.is-disabled .el-textarea__inner) {
+    background-color: var(--el-card-bg-color);
+    color: var(--el-input-text-color, var(--el-text-color-regular));
+}
+:deep(.el-input.is-disabled .el-input__inner) {
+    color: var(--el-input-text-color, var(--el-text-color-regular));
+}
+:deep(.el-input.is-disabled .el-input__wrapper) {
+    background-color: var(--el-card-bg-color);
+}
+</style>

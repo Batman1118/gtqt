@@ -115,7 +115,11 @@
 		<el-table :data="tableData" style="width: 100%">
 			<el-table-column align="center" prop="date" label="考核项目" />
 			<el-table-column align="center" prop="name" label="考核内容" />
-			<el-table-column align="center" prop="address" label="考核分数" />
+			<el-table-column align="center" label="考核分数">
+				<template #default="scope">
+				<el-input v-model="scope.row.address" type="textarea"> </el-input>
+				</template>
+			</el-table-column>
 			<!-- <el-table-column align="center" prop="address" label="制定日期" />
 			<el-table-column align="center" prop="address" label="上报人" />
 			<el-table-column align="center" label="操作">
@@ -279,7 +283,7 @@ export default defineComponent({
 			if (type == 1) {
 				form.value.examinePersonId = val.uid;
 				form.value.examinePersonName = val.realName;
-			} else if (type == 2) {
+			} else if (type == 0) {
 				let uid=[]
 				let realName=[]
 				for(let i=0;i<val.length;i++){

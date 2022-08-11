@@ -205,7 +205,7 @@
             <el-form-item label="演练过程描述" prop="processDesc">
               <el-input
                   v-model="ruleForm.processDesc"
-                  placeholder="请填写演练目的"
+                  placeholder="请填写演练过程描述"
                   class="textarea"
                   type="textarea"
               />
@@ -412,6 +412,8 @@ export default defineComponent({
     const drillRecordDate = ref('')
     // 表单提交验证必填项
     const submitForm = async (title: string, formEl: FormInstance | undefined) => {
+      delete ruleForm.value.drillName
+      delete ruleForm.value.autualUserListString
       if (title == '新建应急演练实施') {
         if (!formEl) return;
         await formEl.validate((valid, fields) => {

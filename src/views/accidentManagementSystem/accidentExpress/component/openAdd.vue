@@ -53,7 +53,8 @@
 								<el-radio :label="true">是</el-radio>
 								<el-radio :label="false">否</el-radio>
 							</el-radio-group>
-							<el-button v-if="ruleForm.casualties" type="primary" style="margin-left: 20px" :icon="Edit" @click="openDai" round plain />
+							<el-button v-if="ruleForm.casualties" type="primary" style="margin-left: 20px"
+									   :icon="Edit" @click="openDai" round plain />
 						</el-form-item>
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
@@ -101,7 +102,8 @@
 			<template #footer>
 				<span class="dialog-footer">
 					<el-button @click="resetForm(ruleFormRef)" size="default">关闭</el-button>
-					<el-button size="default" v-if="disabled == true ? false : true" type="primary" @click="submitForm(titles, ruleFormRef)">确定</el-button>
+					<el-button size="default" v-if="disabled == true ? false : true" type="primary"
+                               @click="submitForm(titles, ruleFormRef)">确定</el-button>
 				</span>
 			</template>
 		</el-dialog>
@@ -387,7 +389,16 @@ export default defineComponent({
 		};
 		const ShowUser = ref();
 		const openDai = () => {
-			ShowUser.value.openDialog(ruleForm.value.id, disabled.value);
+            if(ruleForm.value.id==null||ruleForm.value.id==''){
+                ElMessage({
+                    showClose: true,
+                    message: '请先添加事故快报',
+                    type: 'info',
+                });
+            }else {
+                ShowUser.value.openDialog(ruleForm.value.id, disabled.value);
+            }
+
 		};
 		// 应急队伍弹窗
 		const Shows = ref();

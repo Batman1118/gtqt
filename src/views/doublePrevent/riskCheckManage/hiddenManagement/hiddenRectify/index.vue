@@ -22,32 +22,32 @@
             </div>
             <el-table :data="rectifyData.data" style="width: 100%" fit highlight-current-row>
                 <el-table-column type="index" label="序号" width="60" />
-                <el-table-column prop="rectifyDesc" label="整改内容说明" show-overflow-tooltip min-width="150px"></el-table-column>
-                <el-table-column prop="rectifyTime" label="整改期限" show-overflow-tooltip min-width="200px">
+                <el-table-column prop="rectifyDesc" label="整改内容说明" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="rectifyTime" label="整改期限" min-width="130px" show-overflow-tooltip>
                     <template #default="scope">
                         <span>{{ scope.row.rectifyTime }}</span>
                         <span v-if="scope.row.dangerStatus === 2" class="overdue-img">逾期</span>
                         <span v-if="scope.row.dangerStatus === 9" class="overdue-img">逾期</span>
                     </template>
                 </el-table-column>
-                <el-table-column prop="rectifyType" label=" 整改类型" show-overflow-tooltip min-width="150px">
+                <el-table-column prop="rectifyType" label=" 整改类型" show-overflow-tooltip>
                     <template #default="scope">
                         {{ parseNumber(scope.row.rectifyType, '整改类型') }}
                     </template>
                 </el-table-column>
-                <el-table-column prop="liablePerson" label="整改责任人" show-overflow-tooltip min-width="150px"></el-table-column>
-                <el-table-column prop="cost" label="整改资金" show-overflow-tooltip min-width="150px"></el-table-column>
-                <el-table-column prop="dangerStatus" label="隐患整改状态" show-overflow-tooltip min-width="150px" align="center">
+                <el-table-column prop="liablePerson" label="整改责任人" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="cost" label="整改资金" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="dangerStatus" label="隐患整改状态" show-overflow-tooltip align="center">
                     <template #default="scope">
                         <el-tag :type="scope.row.dangerStatus === 0 ? 'info' : scope.row.dangerStatus === 1 ? 'primary' : scope.row.dangerStatus === 2 ? 'warning' : scope.row.dangerStatus === 4 ? 'danger' : 'success'">
                             {{ parseNumber(scope.row.dangerStatus, '隐患整改状态') }}
                         </el-tag>
                     </template>
                 </el-table-column>
-                <el-table-column prop="createByUserName" label="创建人" show-overflow-tooltip min-width="150px"></el-table-column>
-                <el-table-column prop="gmtCreate" label="创建时间" show-overflow-tooltip min-width="200px"></el-table-column>
-                <el-table-column prop="lastEditUserName" label="最后修改人" show-overflow-tooltip min-width="150px"></el-table-column>
-                <el-table-column prop="gmtModitify" label="最后修改时间" show-overflow-tooltip min-width="200px"></el-table-column>
+                <el-table-column prop="createByUserName" label="创建人" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="gmtCreate" label="创建时间" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="lastEditUserName" label="最后修改人" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="gmtModitify" label="最后修改时间" show-overflow-tooltip></el-table-column>
                 <el-table-column label="操作" width="250" fixed="right" align="center">
                     <template #default="scope">
                         <el-button size="small" text type="primary" :icon="View" @click="onOpenDialogRef('查看', scope.row)">查看</el-button>
@@ -258,5 +258,15 @@ export default defineComponent({
     border: 1px solid #fff;
     transform: scale(0.8);
     padding: 1px 3px 0 3px;
+}
+:deep(.el-textarea.is-disabled .el-textarea__inner) {
+    background-color: var(--el-card-bg-color);
+    color: var(--el-input-text-color, var(--el-text-color-regular));
+}
+:deep(.el-input.is-disabled .el-input__inner) {
+    color: var(--el-input-text-color, var(--el-text-color-regular));
+}
+:deep(.el-input.is-disabled .el-input__wrapper) {
+    background-color: var(--el-card-bg-color);
 }
 </style>

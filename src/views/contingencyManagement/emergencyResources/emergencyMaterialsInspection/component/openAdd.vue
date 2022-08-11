@@ -138,6 +138,8 @@ export default defineComponent({
 				await formEl.validate((valid, fields) => {
 					if (valid) {
 						isShowDialog.value = false;
+						delete ruleForm.value.suppliesName
+						delete ruleForm.value.userName
 						emergencyMaterialsInspectionApi()
 							.addEmergencyMaterialsInspection(ruleForm.value)
 							.then((res) => {
@@ -167,6 +169,8 @@ export default defineComponent({
 				await formEl.validate((valid, fields) => {
 					if (valid) {
 						isShowDialog.value = false;
+						delete ruleForm.value.suppliesName
+						delete ruleForm.value.userName
 						emergencyMaterialsInspectionApi()
 							.editEmergencyMaterialsInspection(ruleForm.value)
 							.then((res) => {

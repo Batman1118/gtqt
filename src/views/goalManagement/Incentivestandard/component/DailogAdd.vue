@@ -6,8 +6,8 @@
 				<el-col :span="11">
 					<el-form-item label="奖惩类型" size="default">
 						<el-select v-model="form.standardType" style="width: 100%" placeholder="请选择">
-							<el-option label="奖励" value="1" />
-							<el-option label="惩罚" value="2" />
+							<el-option label="奖励" :value="1" />
+							<el-option label="惩罚" :value="2" />
 						</el-select>
 					</el-form-item>
 				</el-col>
@@ -40,7 +40,7 @@
 		<template #footer>
 			<span class="dialog-footer">
 				<el-button @click="resetForm" size="default">关闭</el-button>
-				<el-button type="primary" @click="submitForm" size="default">确定</el-button>
+				<el-button type="primary" @click="submitForm" size="default" :disabled="disabled">确定</el-button>
 			</span>
 		</template>
 	</el-dialog>

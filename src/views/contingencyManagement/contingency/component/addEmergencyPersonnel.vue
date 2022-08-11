@@ -20,7 +20,7 @@
           <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
             <el-form-item label="选择人员" prop="name">
               <el-input
-                  v-model="ruleForm.userName"
+                  v-model="ruleForm.name"
                   placeholder="请选择"
                   class="input-with-select"
               >
@@ -62,7 +62,7 @@
       </el-form>
       <template #footer>
 				<span class="dialog-footer">
-          <el-button size="default" type="primary" @click="addForm(ruleFormRef)">继续添加</el-button>
+<!--          <el-button size="default" type="primary" @click="addForm(ruleFormRef)">继续添加</el-button>-->
 					<el-button size="default" @click="resetForm(ruleFormRef)">关闭</el-button>
           <el-button size="default" type="primary" v-if="disabled == true ? false : true" @click="submitForm(titles, ruleFormRef)" >确定</el-button>
 				</span>
@@ -103,7 +103,6 @@ export default defineComponent({
     const ruleForm = ref ({
       teamId: '',
       userUid: '',
-      userName:'',
       gender: '',
       jobNumber: '', // 人员工号
       name: '', // 人员名称
@@ -149,11 +148,6 @@ export default defineComponent({
     })
     const titles = ref();
     const disabled = ref();
-    //继续添加
-    const addForm = (formEl: FormInstance | undefined) => {
-      emit('myAdd', ruleForm.value);
-      formEl.resetFields();
-    }
     const submitForm = async (title: string, formEl: FormInstance | undefined) => {
       if (title == '新建应急队伍人员') {
         if (!formEl) return;
@@ -220,7 +214,6 @@ export default defineComponent({
         ruleForm.value = {
           teamId: '',
           userUid: '',
-          userName:'',
           gender: '',
           jobNumber: '', // 人员工号
           name: '', // 人员名称
@@ -259,9 +252,8 @@ export default defineComponent({
     };
     const onUser = (e:any) => {
       ruleForm.value.userUid=e[0].uid
-      ruleForm.value.userName=e[0].realName
       ruleForm.value.gender=e[0].sex
-      ruleForm.value.name=e[0].username
+      ruleForm.value.name=e[0].realName
       ruleForm.value.jobNumber=e[0].jobNumber
       ruleForm.value.phone=e[0].phone
       ruleForm.value.position=e[0].position
@@ -295,7 +287,6 @@ export default defineComponent({
       openUser,
       userRef,
       onUser,
-      addForm,
       submitForm,
     };
   },

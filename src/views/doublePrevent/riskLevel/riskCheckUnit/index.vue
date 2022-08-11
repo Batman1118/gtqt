@@ -22,7 +22,7 @@
                     <el-icon>
                         <ele-FolderAdd />
                     </el-icon>
-                    新增排查任务
+                    新增排查单元
                 </el-button>
             </div>
             <el-table :data="checkUnitData.data" style="width: 100%">
@@ -112,7 +112,7 @@ export default defineComponent({
 
         // 打开生产装置弹窗
         const onOpenDialogRef = (type: string, value: any) => {
-            checkUnitDialogRef.value.openCheckUnitDialog(type, value, state.departmentList);
+            checkUnitDialogRef.value.openCheckUnitDialog(type, value);
         };
         // 删除角色
         const onDelCheckUnit = (row: any) => {
@@ -176,4 +176,15 @@ export default defineComponent({
 });
 </script>
 
-<style scoped></style>
+<style scoped>
+:deep(.el-textarea.is-disabled .el-textarea__inner) {
+    background-color: var(--el-card-bg-color);
+    color: var(--el-input-text-color, var(--el-text-color-regular));
+}
+:deep(.el-input.is-disabled .el-input__inner) {
+    color: var(--el-input-text-color, var(--el-text-color-regular));
+}
+:deep(.el-input.is-disabled .el-input__wrapper) {
+    background-color: var(--el-card-bg-color);
+}
+</style>

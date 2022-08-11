@@ -22,7 +22,7 @@
                     <el-icon>
                         <ele-FolderAdd />
                     </el-icon>
-                    新增巡检指标
+                    新增设备区域
                 </el-button>
             </div>
             <el-table :data="facilityAreaData.data" style="width: 100%">
@@ -41,19 +41,7 @@
                 </el-table-column>
             </el-table>
             <br />
-            <el-pagination
-                @size-change="onHandleSizeChange"
-                @current-change="onHandleCurrentChange"
-                :pager-count="5"
-                :page-sizes="[10, 20, 30]"
-                v-model:current-page="facilityAreaData.params.pageIndex"
-                background
-                v-model:page-size="facilityAreaData.params.pageSize"
-                layout="total, sizes, prev, pager, next, jumper"
-                :total="facilityAreaData.total"
-                class="page-position"
-            >
-            </el-pagination>
+            <el-pagination @size-change="onHandleSizeChange" @current-change="onHandleCurrentChange" :pager-count="5" :page-sizes="[10, 20, 30]" v-model:current-page="facilityAreaData.params.pageIndex" background v-model:page-size="facilityAreaData.params.pageSize" layout="total, sizes, prev, pager, next, jumper" :total="facilityAreaData.total" class="page-position"> </el-pagination>
             <br />
             <br />
         </el-card>

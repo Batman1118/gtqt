@@ -265,7 +265,7 @@ export function goalManagementApi() {
         // 人员
         getManName: (params: any) => {
             return request({
-                url: `/account/dep/list?depId=${params}`,
+                url: import.meta.env.VITE_API_URL_OUT + `/account/dep/list?depId=${params}`,
                 method: 'get'
             });
         }

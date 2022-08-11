@@ -1,11 +1,11 @@
 <template>
-	<el-dialog v-model="dialogVisible" :fullscreen="full" :title="titles" width="50%" draggable>
+	<el-dialog v-model="dialogVisible" :fullscreen="full" :title="titles" width="50%" draggable @close="resetForm(ruleFormRef)">
 		<el-button @click="toggleFullscreen" size="small" class="pot" :icon="FullScreen"></el-button>
 		<el-form :model="form" :disabled="disabled" label-width="120px" ref="ruleFormRef" :rules="rules">
 			<el-row>
 				<el-col :span="11">
 					<el-form-item label="责任部门" prop="dutyDepartmentId" size="default">
-						<el-tree-select v-model="form.dutyDepartmentId" check-strictly="true" :data="data" class="w100" :props="propse" placeholder="请选择" />
+						<el-tree-select v-model="form.dutyDepartmentId" check-strictly="true" @current-change="dutyName" :data="data" class="w100" :props="propse" placeholder="请选择" />
 					</el-form-item>
 				</el-col>
 				<el-col :span="11" :offset="2">
@@ -17,12 +17,12 @@
 			<el-row>
 				<el-col :span="11">
 					<el-form-item label="制定人部门" prop="makerDepartmentId" size="default">
-						<el-tree-select v-model="form.makerDepartmentId" :data="data" check-strictly="true" class="w100" :props="propse" placeholder="请选择" />
+						<el-tree-select v-model="form.makerDepartmentId" :data="data" @current-change="makerName" check-strictly="true" class="w100" :props="propse" placeholder="请选择" />
 					</el-form-item>
 				</el-col>
 				<el-col :span="11" :offset="2">
 					<el-form-item label="制定日期" prop="makeDate" size="default">
-						<el-date-picker v-model="form.makeDate" format="YYYY-MM-DD HH:mm:ss" type="datetime" placeholder="请选择" style="width: 100%" />
+						<el-date-picker v-model="form.makeDate" format="YYYY-MM-DD HH:mm:ss" value-format="YYYY-MM-DD HH:mm:ss" type="datetime" placeholder="请选择" style="width: 100%" />
 					</el-form-item>
 				</el-col>
 			</el-row>
@@ -41,7 +41,7 @@
 			<span class="dialog-footer">
 				
 				<el-button @click="resetForm(ruleFormRef)" size="default">关闭</el-button>
-				<el-button type="primary" @click="submitForm(ruleFormRef)" size="default">确定</el-button>
+				<el-button type="primary" @click="submitForm(ruleFormRef)" :disabled="disabled" size="default">确定</el-button>
 			</span>
 		</template>
 	</el-dialog>
@@ -113,14 +113,14 @@ export default defineComponent({
 				{
 					required: true,
 					message: '责任部门不能为空',
-					trigger: 'change',
+					trigger: 'blur',
 				},
 			],
 			makerDepartmentId: [
 				{
 					required: true,
 					message: '制定人部门不能为空',
-					trigger: 'change',
+					trigger: 'blur',
 				},
 			],
 			commitPersonId: [
@@ -167,8 +167,9 @@ export default defineComponent({
 		const resetForm = (formEl: FormInstance | undefined) => {
 			// console.log(formEl);
 			if (!formEl) return
-			formEl.resetFields();
-			// dialogVisible.value = false;
+			formEl.clearValidate();
+			dialogVisible.value = false;
+			form.value={}
 		};
 		// const handleClose = (formEl: any) => {
 		// 	formEl.resetFields();
@@ -188,8 +189,16 @@ export default defineComponent({
 			form.value.commitPersonId = e.uid;
 			form.value.commitPersonName = e.realName;
 		};
+		const makerName=(data:any)=>{
+			form.value.makerDepartmentName=data.depName
+		}
+		const dutyName=(data:any)=>{
+			form.value.dutyDepartmentName=data.depName
+		}
 		return {
 			disabled,
+			makerName,
+			dutyName,
 			titles,
 			// handleClose,
 			form,

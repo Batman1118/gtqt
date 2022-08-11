@@ -157,12 +157,15 @@ export default defineComponent({
 
     // 请求列表数据
     const onSubmit = async () => {
+      var planName = listQuery.searchParams.planName
+      delete listQuery.searchParams.planName
       let res = await emergencyPlanLogApi().getEmergencyPlanLogList(listQuery);
       if (res.data.code == 200) {
         tableData.value = res.data.data;
         pageIndex.value = res.data.pageIndex;
         pageSize.value = res.data.pageSize;
         total.value = res.data.total;
+        listQuery.searchParams.planName = planName
       } else {
         ElMessage.error(res.data.msg);
       }

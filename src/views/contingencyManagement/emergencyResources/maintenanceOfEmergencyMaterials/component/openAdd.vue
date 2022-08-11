@@ -113,6 +113,8 @@ export default defineComponent({
 				if (valid) {
 					if (titles.value == '新建应急物资保养') {
 						isShowDialog.value = false;
+						delete ruleForm.value.suppliesName
+						delete ruleForm.value.userName
 						maintenanceEmergencyMaterialsApi()
 							.addMaintenanceEmergencyMaterials(ruleForm.value)
 							.then((res) => {
@@ -134,6 +136,8 @@ export default defineComponent({
 							});
 					} else if (titles.value == '修改应急物资保养') {
 						isShowDialog.value = false;
+						delete ruleForm.value.suppliesName
+						delete ruleForm.value.userName
 						maintenanceEmergencyMaterialsApi()
 							.editMaintenanceEmergencyMaterials(ruleForm.value)
 							.then((res) => {

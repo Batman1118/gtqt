@@ -40,7 +40,7 @@
 		</el-form>
 		<template #footer>
 			<span class="dialog-footer">
-				<el-button type="primary" @click="dialogVisible = false" size="default">继续添加</el-button>
+<!--				<el-button type="primary" @click="dialogVisible = false" size="default">继续添加</el-button>-->
 				<el-button @click="resetForm" size="default">关闭</el-button>
 				<el-button type="primary" @click="submitForm" size="default">确定</el-button>
 			</span>

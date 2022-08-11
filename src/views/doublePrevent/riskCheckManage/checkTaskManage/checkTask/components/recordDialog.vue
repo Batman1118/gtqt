@@ -6,7 +6,7 @@
                     <el-row :gutter="35">
                         <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                             <el-form-item label="检查内容" prop="checkContent">
-                                <el-input class="input-length" type="textarea" :rows="3" v-model.trim="recordForm.checkContent" placeholder="检查内容"> </el-input>
+                                <el-input class="input-length" :disabled="true" type="textarea" :rows="3" v-model.trim="recordForm.checkContent" placeholder="检查内容"> </el-input>
                             </el-form-item>
                         </el-col>
                     </el-row>

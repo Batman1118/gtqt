@@ -120,6 +120,7 @@ export default defineComponent({
 			await formEl.validate((valid, fields) => {
 				if (valid) {
 					isShowDialog.value = false;
+					delete ruleForm.value.userName
 					maintenanceEmergencyMaterialsApi()
 						.addMaintenanceEmergencyMaterials(ruleForm.value)
 						.then((res) => {

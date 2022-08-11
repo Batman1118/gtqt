@@ -351,6 +351,10 @@ export default defineComponent({
 				await formEl.validate((valid, fields) => {
 					if (valid) {
 						isShowDialog.value = false;
+						ruleForm.value.fileList=[]
+						delete ruleForm.value.accidentName
+						delete ruleForm.value.occurrenceTime
+						delete ruleForm.value.id
 						accidentManagementSystemApi()
 							.workAdd(ruleForm.value)
 							.then((res) => {
@@ -380,6 +384,9 @@ export default defineComponent({
 				await formEl.validate((valid, fields) => {
 					if (valid) {
 						isShowDialog.value = false;
+						ruleForm.value.fileList=[]
+						delete ruleForm.value.accidentName
+						delete ruleForm.value.occurrenceTime
 						accidentManagementSystemApi()
 							.workView(ruleForm.value)
 							.then((res) => {

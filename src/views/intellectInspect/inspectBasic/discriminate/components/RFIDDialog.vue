@@ -5,12 +5,12 @@
                 <el-row :gutter="35">
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                         <el-form-item label="RFID名称" prop="rfidName">
-                            <el-input class="input-length" v-model.trim="RFIDForm.rfidName" placeholder="请输入RFID名称" clearable></el-input>
+                            <el-input class="input-add" v-model.trim="RFIDForm.rfidName" placeholder="请输入RFID名称" clearable></el-input>
                         </el-form-item>
                     </el-col>
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                         <el-form-item label="RFID编码" prop="rfid">
-                            <el-input class="input-length" v-model.trim="RFIDForm.rfid" placeholder="请输入RFID编码" clearable></el-input>
+                            <el-input class="input-add" v-model.trim="RFIDForm.rfid" placeholder="请输入RFID编码" clearable></el-input>
                         </el-form-item>
                     </el-col>
                 </el-row>
@@ -65,13 +65,13 @@ export default {
                 RFIDFormRef.value.clearValidate();
             });
             if (type === '新增') {
-                state.title = '新增巡检指标';
+                state.title = '新增RFID';
                 state.RFIDForm = {
                     rfid: '',
                     rfidName: ''
                 };
             } else {
-                state.title = '修改巡检指标';
+                state.title = '修改RFID';
                 state.RFIDForm = JSON.parse(JSON.stringify(value));
             }
         };
@@ -132,8 +132,4 @@ export default {
 };
 </script>
 
-<style scoped>
-.input-length {
-    width: 85%;
-}
-</style>
+<style scoped></style>
