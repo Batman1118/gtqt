@@ -1,8 +1,8 @@
 <template>
     <div class="layout-navbars-breadcrumb-user pr15" :style="{ flex: layoutUserFlexNum }">
         <div class="logo">
-            <img src="../../../assets/menu/companyLogo.jpg" />
-            <span style="font-size: 16px; color: #333; font-weight: bolder"> | {{ systemName }}</span>
+            <img src="src/assets/menu/companyLogo.png">
+            <span style="font-size: 22px;color: #409eff;font-weight: bolder;border-left: 2px solid #409eff;padding-left: 10px">{{systemName}}</span>
         </div>
         <div style="display: flex;align-items:center;padding-right: 5px">
         <div @click="backToMenu()" class="backBtn">返回首页</div>
