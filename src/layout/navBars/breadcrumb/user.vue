@@ -1,10 +1,11 @@
 <template>
     <div class="layout-navbars-breadcrumb-user pr15" :style="{ flex: layoutUserFlexNum }">
         <div class="logo">
-            <img src="src/assets/menu/companyLogo.jpg">
-            <span style="font-size: 16px;color: #333;font-weight: bolder"> | {{systemName}}</span>
+            <img src="src/assets/menu/companyLogo.png">
+            <span style="font-size: 22px;color: #409eff;font-weight: bolder;border-left: 2px solid #409eff;padding-left: 10px">{{systemName}}</span>
         </div>
-        <div style="display: flex;padding-right: 5px">
+        <div style="display: flex;align-items:center;padding-right: 5px">
+        <div @click="backToMenu()" class="backBtn">返回首页</div>
         <el-dropdown :show-timeout="70" :hide-timeout="50" trigger="click" @command="onComponentSizeChange">
             <div class="layout-navbars-breadcrumb-user-icon">
                 <i class="iconfont icon-ziti" :title="$t('message.user.title0')"></i>
@@ -265,6 +266,9 @@ export default defineComponent({
                 console.log('有问题')
             }
         }
+        const backToMenu=()=>{
+            router.push({ path: 'homeMenu' })
+        }
         // 页面加载时
         onMounted(() => {
             if (Local.get('themeConfig')) {
@@ -275,6 +279,7 @@ export default defineComponent({
         });
         return {
             userInfos,
+            backToMenu,
             onLayoutSetingClick,
             onHandleCommandClick,
             onScreenfullClick,
@@ -344,6 +349,16 @@ export default defineComponent({
     }
     ::v-deep(.el-badge__content.is-fixed) {
         top: 12px;
+    }
+    .backBtn{
+        font-size: 16px;
+        cursor: pointer;
+        margin-right: 20px;
+
+        &:hover{
+            color: #409eff;
+            font-weight: bolder;
+        }
     }
 }
 </style>
