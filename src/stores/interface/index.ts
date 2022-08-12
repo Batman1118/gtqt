@@ -12,6 +12,7 @@ export interface UserInfosState {
     userName: string;
     uid: string;
     projectId: string;
+    dataList: [];
 }
 export interface UserInfosStates {
     userInfos: UserInfosState;
