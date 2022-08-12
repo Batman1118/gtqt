@@ -108,6 +108,8 @@ export default defineComponent({
     .rights {
         font-size: 16px;
         color: #fff;
+        position: absolute;
+        bottom: 30px;
     }
     .loginContent {
         width: 100%;

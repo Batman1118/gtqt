@@ -77,22 +77,44 @@
                                     <div class="stepCard">
                                         <el-card class="box-card">
                                             <template #header>
-                                                <div class="card-header">
-                                                    <div>{{ item.pointId }}</div>
+                                                <div class="card-header" v-for="i in inspectPointAllList">
+                                                    <div v-if="i.id == item.pointId">
+                                                        <span>{{ i.code }}</span>
+                                                    </div>
                                                 </div>
                                             </template>
-                                            <div class="text item">
-                                                所属设备区域：<span>{{ item.regionId }}</span>
+                                            <div class="text item" v-for="i in regionNameList">
+                                                <div v-if="i.id == item.regionId">
+                                                    所属设备区域：<span>{{ i.region }}</span>
+                                                </div>
                                             </div>
-                                            <div class="text item">
-                                                关联RFID：<span>{{ item.rfidId }}</span>
+                                            <!--                                            <div class="text item">-->
+                                            <!--                                                所属设备区域：<span>{{ item.regionId }}</span>-->
+                                            <!--                                            </div>-->
+                                            <div class="text item" v-for="i in RFIDList">
+                                                <div v-if="i.id == item.rfidId">
+                                                    所属设备区域：<span>{{ i.rfidName }}</span>
+                                                </div>
                                             </div>
-                                            <div class="text item">
-                                                巡检指标：<span>{{ item.quotaId }}</span>
+                                            <!--                                            <div class="text item">-->
+                                            <!--                                                关联RFID：<span>{{ item.rfidId }}</span>-->
+                                            <!--                                            </div>-->
+                                            <div class="text item" v-for="i in quotaList">
+                                                <div v-if="i.id == item.quotaId">
+                                                    所属设备区域：<span>{{ i.type }}</span>
+                                                </div>
                                             </div>
-                                            <div class="text item">
-                                                数据填报类型：<span>{{ item.dataReportType }}</span>
+                                            <!--                                            <div class="text item">-->
+                                            <!--                                                巡检指标：<span>{{ item.quotaId }}</span>-->
+                                            <!--                                            </div>-->
+                                            <div class="text item" v-for="i in dataReportTypeList">
+                                                <div v-if="i.id == item.dataReportType">
+                                                    所属设备区域：<span>{{ i.name }}</span>
+                                                </div>
                                             </div>
+                                            <!--                                            <div class="text item">-->
+                                            <!--                                                数据填报类型：<span>{{ item.dataReportType }}</span>-->
+                                            <!--                                            </div>-->
                                             <div class="text item">
                                                 数据参考值：<span>{{ item.firstReferenceValue ? item.firstReferenceValue : item.secondReferenceValue ? item.secondReferenceValue : item.thirdReferenceValue }}</span>
                                             </div>
@@ -215,12 +237,16 @@ interface dataState {
     classGroup: Array<classGroup>;
     quotaList: Array<quota>;
     inspectPointAllList: Array<inspectPointAllState>;
+    regionNameList: Array<inspectPointAllState>;
+    RFIDList: Array<inspectPointAllState>;
 }
 interface inspectPointAllState {
     id: number;
     code: string;
     regionId: number;
     rfidId: number;
+    rfidName: string;
+    region: string;
 }
 interface classGroup {
     depId: number;
@@ -317,6 +343,8 @@ export default {
             classGroup: [],
             quotaList: [],
             inspectPointAllList: [],
+            regionNameList: [],
+            RFIDList: [],
             dataReportTypeList: [
                 { id: 1, name: '选择' },
                 { id: 2, name: '填空' },
@@ -365,7 +393,10 @@ export default {
             }
         };
 
-        const showInspectTaskDialog = (type: string, value: { id: number; uuid: string }, workTypeList: [], department: [], timeType: [], classGroupList: [], quotaList: [], inspectPointAllList: []) => {
+        const showInspectTaskDialog = (type: string, value: { id: number; uuid: string }, workTypeList: [], department: [], timeType: [], classGroupList: [], quotaList: [], inspectPointAllList: [], regionNameList: [], RFIDList: []) => {
+            debugger;
+            data.regionNameList = regionNameList;
+            data.RFIDList = RFIDList;
             data.quotaList = JSON.parse(JSON.stringify(quotaList));
             data.timeList = JSON.parse(JSON.stringify(timeType));
             data.inspectPointAllList = JSON.parse(JSON.stringify(inspectPointAllList));

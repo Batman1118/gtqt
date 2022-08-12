@@ -71,6 +71,13 @@ export function inspectTaskApi() {
                 url: import.meta.env.VITE_API_URL + `/safeCheckQuotaType/select/listQuotaType`,
                 method: 'get'
             });
+        },
+        openOrCloseInspectTask: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/SafeCheckTaskUnit/update/updateTaskUnitStatusById`,
+                method: 'post',
+                data: data
+            });
         }
     };
 }
