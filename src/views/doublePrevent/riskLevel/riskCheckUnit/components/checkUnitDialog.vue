@@ -7,12 +7,32 @@
                     <el-row :gutter="35">
                         <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="12" class="mb20">
                             <el-form-item label="任务单元名称" prop="taskUnitName">
-                                <el-input class="input-length" :disabled="!disabled" v-model.trim="checkUnitForm.taskUnitName" placeholder="请输入任务单元名称" clearable></el-input>
+                                <el-input class="input-add" :disabled="!disabled" v-model.trim="checkUnitForm.taskUnitName" placeholder="请输入任务单元名称" clearable></el-input>
                             </el-form-item>
                         </el-col>
                         <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="12" class="mb20">
                             <el-form-item label="任务单元说明" prop="note">
-                                <el-input class="input-length" :disabled="!disabled" v-model.trim="checkUnitForm.note" placeholder="请输入任务单元说明" clearable></el-input>
+                                <el-input class="input-add" :disabled="!disabled" v-model.trim="checkUnitForm.note" placeholder="请输入任务单元说明" clearable></el-input>
+                            </el-form-item>
+                        </el-col>
+                        <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="12" class="mb20" v-show="personTime">
+                            <el-form-item label="创建人" prop="location">
+                                <el-input class="input-add" :disabled="!disabled" v-model.trim="checkUnitForm.createByUserName" placeholder="请输入区域位置"></el-input>
+                            </el-form-item>
+                        </el-col>
+                        <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="12" class="mb20" v-show="personTime">
+                            <el-form-item label="创建时间" prop="location">
+                                <el-input class="input-add" :disabled="!disabled" v-model.trim="checkUnitForm.gmtCreate" placeholder="请输入区域位置"></el-input>
+                            </el-form-item>
+                        </el-col>
+                        <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="12" class="mb20" v-show="personTime">
+                            <el-form-item label="最后修改人" prop="location">
+                                <el-input class="input-add" :disabled="!disabled" v-model.trim="checkUnitForm.lastEditUserName" placeholder="请输入区域位置"></el-input>
+                            </el-form-item>
+                        </el-col>
+                        <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="12" class="mb20" v-show="personTime">
+                            <el-form-item label="最后修改时间" prop="location">
+                                <el-input class="input-add" :disabled="!disabled" v-model.trim="checkUnitForm.gmtModitify" placeholder="请输入区域位置"></el-input>
                             </el-form-item>
                         </el-col>
                     </el-row>
@@ -65,6 +85,7 @@ import { ElMessage } from 'element-plus';
 interface stateType {
     isShowCheckUnitDialog: Boolean;
     disabled: Boolean;
+    personTime: Boolean;
     isShowSelectMeasureControlDialog: Boolean;
     checkUnitForm: {
         taskUnitName: string | null;
@@ -87,6 +108,7 @@ export default {
         const state = reactive<stateType>({
             title: '',
             disabled: false,
+            personTime: false,
             activeName: 'checkUnit',
             measureData: [],
             checkUnitData: [],
@@ -111,6 +133,7 @@ export default {
             });
             if (type === '新增') {
                 state.disabled = true;
+                state.personTime = false;
                 state.title = '新增隐患排查单元';
                 state.measureData = [];
                 state.checkUnitForm = {
@@ -120,11 +143,13 @@ export default {
                 };
             } else if (type === '查看') {
                 state.disabled = false;
+                state.personTime = true;
                 state.title = '查看隐患排查单元';
                 state.checkUnitForm = JSON.parse(JSON.stringify(value));
                 state.measureData = state.checkUnitForm.measureList;
             } else {
                 state.disabled = true;
+                state.personTime = false;
                 state.title = '修改隐患排查单元';
                 state.checkUnitForm = JSON.parse(JSON.stringify(value));
                 state.measureData = state.checkUnitForm.measureList;

@@ -93,10 +93,10 @@ service.interceptors.response.use(
             }, 1000);
         } else if (error.message == 'Network Error') {
             ElMessage.error('网络连接错误');
-            setTimeout(() => {
-                Session.clear();
-                window.location.href = '/';
-            }, 1000);
+            // setTimeout(() => {
+            //     Session.clear();
+            //     window.location.href = '/';
+            // }, 1000);
         } else {
             if (error.response.data) ElMessage.error(error.response.data.error);
             else ElMessage.error('接口路径找不到');

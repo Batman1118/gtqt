@@ -12,6 +12,10 @@
                 <!--                    <span>部门：</span>-->
                 <!--                    <el-cascader :options="departmentList" :props="{ emitPath: false, checkStrictly: true, value: 'depId', label: 'depName' }" placeholder="请选择部门" clearable filterable class="input-box" v-model="checkUnitData.params.depId"> </el-cascader>-->
                 <!--                </div>-->
+                <div class="basic-line">
+                    <span>任务单元名称：</span>
+                    <el-input class="input-box" v-model="checkUnitData.params.taskUnitName" placeholder="任务单元名称" clearable> </el-input>
+                </div>
                 <el-button size="default" type="primary" class="ml10" v-throttle @click="handleSearch">
                     <el-icon>
                         <ele-Search />
@@ -74,7 +78,7 @@ interface TableDataState {
         params: {
             pageIndex: number;
             pageSize: number;
-            taskUnitId: number | null;
+            taskUnitName: number | null;
         };
     };
 }

@@ -22,6 +22,7 @@
             </div>
             <el-table :data="checkData.data" style="width: 100%" fit highlight-current-row>
                 <el-table-column type="index" label="序号" width="60" />
+                <el-table-column prop="dangerCode" label="隐患名称" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="rectifyDesc" label="整改内容说明" show-overflow-tooltip min-width="150px"></el-table-column>
                 <el-table-column prop="applyTime" label="整改时间" show-overflow-tooltip min-width="150px"></el-table-column>
                 <el-table-column prop="rectifyType" label=" 整改类型" show-overflow-tooltip min-width="150px">

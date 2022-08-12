@@ -80,12 +80,12 @@ export default {
         const submitRFID = async () => {
             RFIDFormRef.value.validate(async (valid: Boolean) => {
                 if (valid) {
-                    if (state.title === '新增巡检指标') {
+                    if (state.title === '新增RFID') {
                         let res = await RFIDApi().addRFID(state.RFIDForm);
                         if (res.data.code === '200') {
                             ElMessage({
                                 type: 'success',
-                                message: '巡检指标新增成功',
+                                message: 'RFID新增成功',
                                 duration: 2000
                             });
                             state.isShowRFIDDialog = false;
@@ -101,7 +101,7 @@ export default {
                         if (res.data.code === '200') {
                             ElMessage({
                                 type: 'success',
-                                message: '巡检指标修改成功',
+                                message: 'RFID修改成功',
                                 duration: 2000
                             });
                             state.isShowRFIDDialog = false;

@@ -1,6 +1,6 @@
 <template>
     <div class="system-add-menu-container">
-        <el-dialog :title="title" v-model="isShowCheckDialog" width="600px">
+        <el-dialog :title="title" v-model="isShowCheckDialog" width="600px" :close-on-click-modal="false">
             <el-form :model="checkForm" :rules="checkFormRules" ref="checkFormRef" size="default" label-width="120px">
                 <el-row :gutter="35">
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
@@ -17,7 +17,7 @@
                 </span>
             </template>
         </el-dialog>
-        <el-dialog :title="title" v-model="isShowCheckInfoDialog" width="600px">
+        <el-dialog :title="title" v-model="isShowCheckInfoDialog" width="600px" :close-on-click-modal="false">
             <el-form :model="checkInfoForm" ref="checkFormRef" size="default" label-width="120px">
                 <el-row :gutter="35">
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
@@ -48,6 +48,11 @@
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                         <el-form-item label="整改资金" prop="dangerResult">
                             <el-input class="input-add" :disabled="true" type="number" v-model="checkInfoForm.cost" readonly> </el-input>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+                        <el-form-item label="验收人" prop="checkAcceptPerson">
+                            <el-input class="input-add" :disabled="true" v-model="checkInfoForm.checkAcceptPerson" readonly />
                         </el-form-item>
                     </el-col>
                 </el-row>

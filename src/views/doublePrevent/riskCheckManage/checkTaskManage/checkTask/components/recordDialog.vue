@@ -13,7 +13,7 @@
                 </el-form>
             </div>
         </el-dialog>
-        <el-dialog :title="title" v-model="isShowSubmitDialog" width="600px">
+        <el-dialog :title="title" v-model="isShowSubmitDialog" width="600px" :close-on-click-modal="false">
             <el-form :model="submitForm" ref="rectifyFormRef" size="default" label-width="120px">
                 <el-row :gutter="35">
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">

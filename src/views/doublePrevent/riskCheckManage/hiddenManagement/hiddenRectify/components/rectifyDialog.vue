@@ -1,6 +1,6 @@
 <template>
     <div class="system-add-menu-container">
-        <el-dialog :title="title" v-model="isShowRectifyDialog" width="600px">
+        <el-dialog :title="title" v-model="isShowRectifyDialog" width="600px" :close-on-click-modal="false">
             <el-form :model="rectifyForm" :rules="rectifyFormRules" ref="rectifyFormRef" size="default" label-width="120px">
                 <el-row :gutter="35">
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
@@ -22,7 +22,7 @@
                 </span>
             </template>
         </el-dialog>
-        <el-dialog :title="title" v-model="isShowDelayDialog" width="600px">
+        <el-dialog :title="title" v-model="isShowDelayDialog" width="600px" :close-on-click-modal="false">
             <el-form :model="delayForm" :rules="delayFormRules" ref="rectifyFormRef" size="default" label-width="120px">
                 <el-row :gutter="35">
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
@@ -44,7 +44,7 @@
                 </span>
             </template>
         </el-dialog>
-        <el-dialog :title="title" v-model="isShowCheckInfoDialog" width="600px">
+        <el-dialog :title="title" v-model="isShowCheckInfoDialog" width="600px" :close-on-click-modal="false">
             <el-form :model="checkInfoForm" ref="checkFormRef" size="default" label-width="120px">
                 <el-row :gutter="35">
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
@@ -78,6 +78,26 @@
                             <el-input class="input-add" :disabled="!disabled" type="number" v-model="checkInfoForm.cost" readonly> </el-input>
                         </el-form-item>
                     </el-col>
+                    <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20" v-show="personTime">
+                        <el-form-item label="创建人" prop="location">
+                            <el-input class="input-add" :disabled="!disabled" v-model.trim="checkInfoForm.createByUserName" placeholder="请输入区域位置"></el-input>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20" v-show="personTime">
+                        <el-form-item label="创建时间" prop="location">
+                            <el-input class="input-add" :disabled="!disabled" v-model.trim="checkInfoForm.gmtCreate" placeholder="请输入区域位置"></el-input>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20" v-show="personTime">
+                        <el-form-item label="最后修改人" prop="location">
+                            <el-input class="input-add" :disabled="!disabled" v-model.trim="checkInfoForm.lastEditUserName" placeholder="请输入区域位置"></el-input>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20" v-show="personTime">
+                        <el-form-item label="最后修改时间" prop="location">
+                            <el-input class="input-add" :disabled="!disabled" v-model.trim="checkInfoForm.gmtModitify" placeholder="请输入区域位置"></el-input>
+                        </el-form-item>
+                    </el-col>
                 </el-row>
             </el-form>
         </el-dialog>
@@ -89,6 +109,7 @@ import { getUserByDepartment } from '/@/assets/methods';
 
 interface stateType {
     disabled: Boolean;
+    personTime: Boolean;
     isShowRectifyDialog: Boolean;
     isShowDelayDialog: Boolean;
     isShowCheckInfoDialog: Boolean;
@@ -130,6 +151,7 @@ export default {
         const state = reactive<stateType>({
             title: '',
             disabled: false,
+            personTime: false,
             rectifyTypeList: [],
             departmentList: [],
             userList: [],
@@ -168,6 +190,7 @@ export default {
             if (type === '延期') {
                 state.title = '延期';
                 state.disabled = true;
+                state.personTime = false;
                 state.isShowDelayDialog = true;
                 const delayForm = JSON.parse(JSON.stringify(value));
                 state.delayForm.id = delayForm.id;
@@ -176,12 +199,14 @@ export default {
                 state.delayForm.rectifyTime = null;
             } else if (type === '查看') {
                 state.title = '查看';
+                state.personTime = true;
                 state.isShowCheckInfoDialog = true;
                 state.checkInfoForm.rectifyDepId = JSON.parse(JSON.stringify(value)).rectifyDepId;
                 await achieveUserList();
                 state.checkInfoForm = JSON.parse(JSON.stringify(value));
             } else {
                 state.disabled = true;
+                state.personTime = false;
                 state.title = '整改';
                 state.isShowRectifyDialog = true;
                 const rectifyForm = JSON.parse(JSON.stringify(value));

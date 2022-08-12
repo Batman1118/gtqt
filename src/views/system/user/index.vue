@@ -2,8 +2,9 @@
     <div class="system-user-container">
         <el-card shadow="hover">
             <div class="system-user-search mb15">
-                <el-input size="default" placeholder="请输入用户名称" style="max-width: 180px"> </el-input>
-                <el-button size="default" type="primary" class="ml10">
+                <el-input size="default" v-model="userTableData.listQuery.searchParams.username" placeholder="请输入用户名称" style="max-width: 180px"> </el-input>
+                <el-input size="default" v-model="userTableData.listQuery.searchParams.realName" placeholder="请输入真实姓名" style="max-width: 180px; margin-left: 10px"> </el-input>
+                <el-button size="default" type="primary" class="ml10" @click="initUserTableData">
                     <el-icon>
                         <ele-Search />
                     </el-icon>
@@ -79,8 +80,8 @@ interface TableDataState {
         loading: boolean;
         listQuery: {
             searchParams: {
-                username: string;
-                realName: string;
+                username: string | null;
+                realName: string | null;
             };
             pageIndex: number;
             pageSize: number;
@@ -102,8 +103,8 @@ export default defineComponent({
                 loading: false,
                 listQuery: {
                     searchParams: {
-                        username: '',
-                        realName: ''
+                        username: null,
+                        realName: null
                     },
                     pageIndex: 1,
                     pageSize: 10
