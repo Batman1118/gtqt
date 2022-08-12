@@ -17,6 +17,13 @@ export function inspectRecordApi() {
                 method: 'post',
                 data: data
             });
+        },
+        getInspectRecordByIndex: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/SafeCheckTask/select/listTaskByPageAndStatusAndTime`,
+                method: 'post',
+                data: data
+            });
         }
     };
 }
