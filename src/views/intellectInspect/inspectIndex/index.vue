@@ -134,7 +134,6 @@ export default {
 
         const toLine = (item) =>{
             let id = JSON.parse(JSON.stringify(item)).id
-            console.log(id,'id')
             router.push({
                 path: 'intelligentLine',
                 query: {
