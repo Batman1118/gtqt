@@ -41,7 +41,21 @@
                                 <el-table-column type="index" label="序号" width="60" />
                                 <el-table-column prop="region" label="巡检点" show-overflow-tooltip align="center"></el-table-column>
                                 <el-table-column prop="quotaContent" label="指标作业" show-overflow-tooltip align="center"></el-table-column>
+                                <el-table-column prop="secondReferenceResult" label="参数值" show-overflow-tooltip align="center">
+                                    <template #default="scope">
+                                        <div :style="{color: scope.row.reportResult==1?'#ff0000':'#409eff'}">
+                                            {{scope.row.dataReportType==1?'无':scope.row.secondReferenceResult}}
+                                        </div>
+                                    </template>
+                                </el-table-column>
                                 <el-table-column prop="quotaUnit" label="指标单位" show-overflow-tooltip align="center"></el-table-column>
+                                <el-table-column prop="reportResult" label="结果" show-overflow-tooltip align="center">
+                                    <template #default="scope">
+                                        <div :style="{color: scope.row.reportResult==1?'#ff0000':'#409eff'}">
+                                            {{scope.row.reportResult==0?'正常':(scope.row.reportResult==1?'异常':'无')}}
+                                        </div>
+                                    </template>
+                                </el-table-column>
                                 <!--                                <el-table-column label="操作" width="150" align="center">-->
                                 <!--                                    <template #default="scope">-->
                                 <!--                                        <el-button size="small" text type="danger" @click="onDelCheckUnit(scope.$index, scope.row)">删除</el-button>-->
@@ -125,7 +139,9 @@ interface inspectPointForm {
     regionUuid: string | null;
     rfidId: number | null;
     quotaId: number | null;
-    quotaUnit: string | null;
+    quotaUnit: number | null;
+    reportResult: number | null
+    secondReferenceResult: number |null;
     execSequence: number | null;
     dataReportType: number | null;
     firstReferenceValue: number | null;
@@ -157,6 +173,8 @@ export default {
                 quotaId: null,
                 quotaUnit: null,
                 execSequence: null,
+                secondReferenceResult:null,
+                reportResult: null,
                 dataReportType: null,
                 firstReferenceValue: null,
                 secondReferenceSign: null,
@@ -215,7 +233,9 @@ export default {
                     rfidId: null,
                     quotaId: null,
                     quotaUnit: null,
+                    reportResult: null,
                     execSequence: null,
+                    secondReferenceResult:null,
                     dataReportType: null,
                     firstReferenceValue: null,
                     secondReferenceSign: null,
@@ -246,11 +266,18 @@ export default {
                         data.inspectTaskForm.execDepId = res.data.data.execDepId;
                         giveClassGroup();
                         data.inspectTaskForm = JSON.parse(JSON.stringify(res.data.data));
+                        console.log(data.inspectTaskForm,'this data')
                     } else {
                     }
                 })
                 .catch((error) => {});
         };
+
+        // 格式化表格数据
+        // const toRefer =(row, column, cellValue, index)=>{
+        //     return row.secondReferenceResult==0?'正常':(row.reportResult==1?'异常':'无')
+        // }
+
 
         const submitInspectPoint = async () => {
             if (data.title === '新增巡检任务' && data.pointTitle === '新增巡检点') {
@@ -340,7 +367,6 @@ export default {
         const giveQuotaUnit = () => {
             data.inspectPointForm.quotaUnit = data.quotaList.find((item) => item.id === data.inspectPointForm.quotaId)?.unit as string;
         };
-
         const submitInspectTask = () => {
             inspectTaskFormRef.value.validate(async (valid: Boolean) => {
                 if (valid) {
@@ -390,6 +416,7 @@ export default {
             ...toRefs(data),
             inspectTaskFormRef,
             deleteFlow,
+            // toRefer,
             giveQuotaUnit,
             giveClassGroup,
             submitInspectTask,
