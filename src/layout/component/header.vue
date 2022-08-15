@@ -23,7 +23,7 @@ export default defineComponent({
 		const setHeaderHeight = computed(() => {
 			let { isTagsview, layout } = themeConfig.value;
 			if (isTagsview && layout !== 'classic') return '84px';
-			else return '50px';
+			else return '80px';
 		});
 		return {
 			setHeaderHeight,

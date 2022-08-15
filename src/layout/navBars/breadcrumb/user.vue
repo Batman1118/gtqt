@@ -2,7 +2,7 @@
     <div class="layout-navbars-breadcrumb-user pr15" :style="{ flex: layoutUserFlexNum }">
         <div class="logo">
             <img src="../../../assets/menu/companyLogo.png" />
-            <span style="font-size: 22px; color: #409eff; font-weight: bolder; border-left: 2px solid #409eff; padding-left: 10px">{{ systemName }}</span>
+            <span style="font-size: 32px; color: #409eff; font-weight: bolder; border-left: 2px solid #409eff; padding-left: 10px">{{ systemName }}</span>
         </div>
         <div style="display: flex; align-items: center; padding-right: 5px">
             <div @click="backToMenu()" class="backBtn">返回首页</div>
@@ -295,7 +295,7 @@ export default defineComponent({
     justify-content: space-between;
 
     .logo {
-        height: 50px;
+        height: 75%;
         padding: 5px 10px;
         display: flex;
         align-items: center;
@@ -320,8 +320,8 @@ export default defineComponent({
         padding: 0 10px;
         cursor: pointer;
         color: var(--next-bg-topBarColor);
-        height: 50px;
-        line-height: 50px;
+        height: 80px;
+        line-height: 80px;
         display: flex;
         align-items: center;
         &:hover {
