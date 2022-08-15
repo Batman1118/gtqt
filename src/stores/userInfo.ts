@@ -1,7 +1,6 @@
 import { defineStore } from 'pinia';
 import Cookies from 'js-cookie';
 import { UserInfosStates } from './interface';
-import { Session } from '/@/utils/storage';
 
 /**
  * 用户信息

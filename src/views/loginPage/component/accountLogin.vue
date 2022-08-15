@@ -73,9 +73,12 @@ export default defineComponent({
             let res = await useLoginApi().signIn(state.ruleForm);
             if (res.data.code === '200') {
                 await userInfo.setUserInfos(res.data.data);
-                Session.set('token', res.data.data.accessToken);
-                Session.set('projectId', '');
-                Session.set('uid', res.data.data.uid);
+                Cookies.set('token', res.data.data.accessToken);
+                Cookies.set('projectId', '');
+                Cookies.set('uid', res.data.data.uid);
+                // Session.set('token', res.data.data.accessToken);
+                // Session.set('projectId', '');
+                // Session.set('uid', res.data.data.uid);
                 await signInSuccess();
             } else {
                 state.loading.signIn = false;

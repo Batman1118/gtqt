@@ -189,6 +189,7 @@ import { useLoginApi } from '/@/api/login';
 import { useI18n } from 'vue-i18n';
 import screenfull from 'screenfull';
 import router from '../../router'
+import Cookies from 'js-cookie'
 
 // 定义接口来定义对象的类型
 interface LoginState {
@@ -349,7 +350,7 @@ export default defineComponent({
 
         //调后台菜单接口
         const renderFun = async () => {
-            Session.set('projectId', state.projectId);
+            Cookies.set('projectId', state.projectId);
             userInfos.value.projectId = state.projectId;
             await initBackEndControlRoutes().then(() => {
                 let linkToMenu = [...routesList.value];

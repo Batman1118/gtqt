@@ -100,6 +100,7 @@ import { backEndComponent, getBackEndControlRoutes, initBackEndControlRoutes, se
 import { NextLoading } from '/@/utils/loading';
 import { useRequestOldRoutes } from '/@/stores/requestOldRoutes';
 import { dynamicRoutes } from '/@/router/route';
+import Cookies from 'js-cookie';
 
 export default defineComponent({
     name: 'layoutBreadcrumbUser',
@@ -250,8 +251,8 @@ export default defineComponent({
 
         const getSysName = async () => {
             if (window.nextLoading === undefined) NextLoading.start();
-            if (!Session.get('token')) return false;
-            const res = await menuApi.getMenuAdmin(Session.get('projectId') === null ? '' : Session.get('projectId'));
+            if (!Cookies.get('token')) return false;
+            const res = await menuApi.getMenuAdmin(Cookies.get('projectId') === null ? '' : Cookies.get('projectId'));
             if (res.data.code === '200') {
                 state.systemName = res.data.data[1].project.projectName;
                 console.log(state.systemName);
