@@ -10,5 +10,14 @@ export function lineApi() {
                 data: data
             });
         },
+
+        // 获取Url
+        getUrl: () => {
+            // debugger
+            return request({
+                url: import.meta.env.VITE_API_URL_SOCKET + `/ws/namesrv/get/one`,
+                method: 'get'
+            });
+        }
     };
 }
