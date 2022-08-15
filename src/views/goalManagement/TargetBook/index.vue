@@ -4,7 +4,7 @@
 			<el-row>
 				<el-col :span="4">
 					<el-form-item size="default">
-						<el-input v-model="ruleForm.searchParams.jobId" placeholder="请选择岗位">
+						<el-input v-model="jobName" placeholder="请选择岗位">
 							<template #append> <el-button :icon="Search" @click="openSearch" /> </template
 						></el-input>
 					</el-form-item>
@@ -61,7 +61,7 @@
 				/>
 			</div>
 			<DailogAdd ref="openAdd" @navAddorUpdata="onAddorUpdata"></DailogAdd>
-			<DailogSearch ref="openUser"></DailogSearch>
+			<DailogSearch ref="openUser"  @backNum="IdNumber"></DailogSearch>
 		</div>
 	</div>
 </template>
@@ -88,6 +88,7 @@ export default defineComponent({
 		// 重置
 		const resetForm = () => {
 			ruleForm.searchParams.jobId = '';
+			jobName.value=""
 			listApi();
 		};
 		const listApi = () => {
@@ -116,6 +117,11 @@ export default defineComponent({
 		const onAddorUpdata = () => {
 			listApi();
 		};
+		const jobName=ref()
+		const IdNumber=(val:any)=>{
+         ruleForm.jobId=val.id
+		 jobName.value=val.date
+		}
 		// 表格
 		const tableData = ref();
 		const currentPage4 = ref();
@@ -222,6 +228,7 @@ export default defineComponent({
 			openUser.value.openDailog();
 		};
 		return {
+			IdNumber,
 			ruleForm,
 			resetForm,
 			listApi,

@@ -102,6 +102,7 @@ export default defineComponent({
 		const resetForm = () => {
 			ruleForm.searchParams.qName = '';
 			ruleForm.searchParams.indexNum = '';
+			listApi()
 		};
 		const listApi = () => {
 			goalManagementApi()

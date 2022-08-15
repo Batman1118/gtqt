@@ -24,11 +24,11 @@
 					</el-row>
 				</el-form>
 				<el-button size="default" :icon="Delete">清除选择</el-button>
-				<el-table :data="tableData" style="width: 100%; margin-top: 20px"  @cell-click="radio">
-					<el-table-column align="center">
+				<el-table :data="tableData" style="width: 100%; margin-top: 20px"  >
+					<el-table-column align="center" width="70px">
 						<template #default="scope">
 							<el-radio-group v-model="radio1">
-								<el-radio :label="scope.row.id" size="large">{{ null }}</el-radio>
+								<el-radio :label="scope.row.id" @click="radio(scope.row)" size="large">{{ null }}</el-radio>
 							</el-radio-group>
 						</template>
 					</el-table-column>
@@ -59,7 +59,7 @@
 					:disable-transitions="false"
 					@close="handleClose(tag)"
 				>
-					{{ tag.id }}
+					{{ tag.date }}
 				</el-tag>
 				</div>
 			</el-col>
@@ -89,24 +89,24 @@ export default defineComponent({
 		// 表格
 		const tableData = [
 			{   id:1,
-				date: '2016-05-03',
+				date: '岗位1',
 				name: 'Tom',
 				address: 'No. 189, Grove St, Los Angeles',
 			},
 			{
 				id:2,
-				date: '2016-05-02',
+				date: '岗位2',
 				name: 'Tom',
 				address: 'No. 189, Grove St, Los Angeles',
 			},
-			{	
-				id:3,	
-				date: '2016-05-04',
+			{
+				id:3,
+				date: '岗位3',
 				name: 'Tom',
 				address: 'No. 189, Grove St, Los Angeles',
 			},
 			{	id:4,
-				date: '2016-05-01',
+				date: '岗位4',
 				name: 'Tom',
 				address: 'No. 189, Grove St, Los Angeles',
 			},

@@ -4,7 +4,7 @@
 			<el-row>
 				<el-col :span="4">
 					<el-form-item size="default">
-						<el-input v-model="ruleForm.searchParams.personName" placeholder="请选择被奖惩者">
+						<el-input v-model="personName" placeholder="请选择被奖惩者">
 							<template #append>
 								<el-button :icon="Search" @click="openSearch" />
 							</template>
@@ -92,8 +92,10 @@ export default defineComponent({
 			},
 		});
 		// 重置
+		const personName=ref()
 		const resetForm = () => {
 			ruleForm.searchParams.personId = '';
+	        personName.value = '';
 			listApi();
 		};
 		const listApi = () => {
@@ -229,10 +231,11 @@ export default defineComponent({
 		};
 		const userId = (val: any) => {
 			ruleForm.searchParams.personId = val.uid;
-			ruleForm.searchParams.personName = val.realName;
+			personName.value = val.realName;
 		};
 		return {
 			timeDate,
+			personName,
 			ruleForm,
 			userId,
 			resetForm,

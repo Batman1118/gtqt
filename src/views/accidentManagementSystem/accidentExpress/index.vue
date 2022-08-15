@@ -41,7 +41,8 @@
 				<el-table-column align="center" prop="accidentName" label="事故名称" show-overflow-tooltip sortable></el-table-column>
 				<el-table-column align="center" prop="deptName" label="事故部门" show-overflow-tooltip sortable></el-table-column>
 				<el-table-column align="center" prop="occurrencePlace" label="发生地点" show-overflow-tooltip sortable></el-table-column>
-				<el-table-column align="center" prop="occurrenceTime" label="发生时间" show-overflow-tooltip sortable></el-table-column>
+				<el-table-column align="center" prop="occurrenceTime" label="发生时间" show-overflow-tooltip sortable
+								 :formatter="dateFormat"></el-table-column>
 				<el-table-column align="center" prop="accidentCause" label="事故原因" show-overflow-tooltip sortable>
 					<template #default="scope">
 						<div v-if="scope.row.accidentCause=='1'">人的不安全行为</div>
@@ -49,7 +50,8 @@
 					</template>
 				</el-table-column>
 				<el-table-column align="center" prop="createName" label="创建人" show-overflow-tooltip sortable></el-table-column>
-				<el-table-column align="center" prop="gmtModitify" label="更新时间" show-overflow-tooltip sortable></el-table-column>
+				<el-table-column align="center" prop="gmtModitify" label="更新时间" show-overflow-tooltip sortable
+								 :formatter="dateFormat"></el-table-column>
 				<el-table-column label="操作" width="260" align="center" fixed="right">
 					<template #default="scope">
 						<!-- <el-button size="small" text disabled>
@@ -268,7 +270,16 @@ export default defineComponent({
 				addRef.value.openDialog('修改事故快报',row,false);
 			}
 		};
-
+//格式化表格时间
+		const dateFormat = (row,column) => {
+			// 获取单元格数据
+			let data = row[column.property];
+			if(data == null) {
+				return null;
+			}
+			let dt = new Date(data)
+			return dt.getFullYear() + '-' + (dt.getMonth() + 1) + '-' + dt.getDate() + ' ' + dt.getHours() + ':' + dt.getMinutes() + ':' + dt.getSeconds()
+		};
 		return {
 			upButton,
 			upShow,
@@ -291,6 +302,7 @@ export default defineComponent({
 			onDelete,
 			deletAll,
 			onDeleteAll,
+			dateFormat
 		};
 	},
 });

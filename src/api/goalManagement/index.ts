@@ -247,10 +247,50 @@ export function goalManagementApi() {
                 data: params
             });
         },
-        //   目标检查上报 (有疑问) 新增或者修改数据 ---???
-        getworkApproveAddOrUpdate: (params: object) => {
+        //   目标检查上报 分页查询数据
+        getworkApproveList: (params: object) => {
             return request({
-                url: import.meta.env.VITE_API_URL_OUT + '/workApprove/submitApprove',
+                url: import.meta.env.VITE_API_URL_OUT + '/targetMng/checkAndSubimt/list',
+                method: 'post',
+                data: params
+            });
+        },
+        //   目标检查上报 分页查询检查记录
+        getworkApproveListCheckData: (params: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL_OUT + '/targetDutyWorkApprove/page/listCheckData',
+                method: 'post',
+                data: params
+            });
+        },
+        //   目标检查上报 查询单条数据
+        getworkApproveDetail: (params: any) => {
+            return request({
+                url: import.meta.env.VITE_API_URL_OUT + `/targetDutyWorkApprove/selectOne/${params}`,
+                method: 'get'
+            });
+        },
+
+        //   目标检查上报 新增数据
+        getworkApproveAdd: (params: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL_OUT + '/targetDutyWorkApprove/add',
+                method: 'post',
+                data: params
+            });
+        },
+        //   目标检查上报 新增数据
+        getworkApproveUpdata: (params: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL_OUT + '/targetDutyWorkApprove/update',
+                method: 'post',
+                data: params
+            });
+        },
+        //   目标检查上报 删除
+        getworkApproveDelete: (params: any) => {
+            return request({
+                url: import.meta.env.VITE_API_URL_OUT + '/targetDutyWorkApprove/delete',
                 method: 'post',
                 data: params
             });
@@ -266,6 +306,18 @@ export function goalManagementApi() {
         getManName: (params: any) => {
             return request({
                 url: import.meta.env.VITE_API_URL_OUT + `/account/dep/list?depId=${params}`,
+                method: 'get'
+            });
+        },
+        beforeUploadFile(fileName1: string, fileName2: string) {
+            return request({
+                url: import.meta.env.VITE_API_URL_OUT + '/minio/file/presign?prefixName=' + fileName1 + '&suffixName=' + fileName2,
+                method: 'get'
+            });
+        },
+        searchFile(fileName: string) {
+            return request({
+                url: import.meta.env.VITE_API_URL_OUT + '/minio/file/view?obj=' + fileName,
                 method: 'get'
             });
         }

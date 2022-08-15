@@ -62,7 +62,7 @@
 			</el-row>
 		</el-form>
 		<el-tabs v-model="activeName" class="demo-tabs">
-			<el-tab-pane label="目标指标分解" name="1">
+			<el-tab-pane label="考核项目" name="1">
 				<el-button type="primary" size="default" @click="daiAdd('新增','')">新增</el-button>
 			</el-tab-pane>
 		</el-tabs>

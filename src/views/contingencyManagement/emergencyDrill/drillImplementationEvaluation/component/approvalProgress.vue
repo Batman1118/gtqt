@@ -167,20 +167,7 @@
           </el-col>
           <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20" style="margin-bottom: 0!important;">
             <el-form-item label="预案附件">
-              <el-upload
-                  v-model:file-list="fileList"
-                  class="upload-demo"
-                  action="https://run.mocky.io/v3/9d059bf9-4660-45f2-925d-ce80ad6c4d15"
-                  :on-change="handleChange"
-              >
-                <el-button type="primary"
-                >点击上传</el-button>
-                <template #tip>
-                  <div class="el-upload__tip">
-                    添加相关附件
-                  </div>
-                </template>
-              </el-upload>
+              <uploaderFile :fileList="ruleForm.planFileList" :disabled="true"></uploaderFile>
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
@@ -368,20 +355,8 @@
           </el-col>
           <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
             <el-form-item label="附件列表">
-              <el-upload
-                  v-model:file-list="ruleForm.userList"
-                  class="upload-demo"
-                  action="https://run.mocky.io/v3/9d059bf9-4660-45f2-925d-ce80ad6c4d15"
-                  :on-change="handleChange"
-              >
-                <el-button type="primary"
-                >点击上传</el-button>
-                <template #tip>
-                  <div class="el-upload__tip">
-                    添加相关附件
-                  </div>
-                </template>
-              </el-upload>
+              <uploaderFile :fileList="fileList" :systemName="'EMERGENCY'" :disabled="disabled"
+                            @successUploader="successUploader"></uploaderFile>
             </el-form-item>
           </el-col>
         </el-row>
@@ -421,12 +396,14 @@ import RegionsDialog from "/@/views/contingencyManagement/emergencyDrill/release
 import DailogSearchUser from "/@/components/DailogSearchUser/index.vue"
 import {emergencyDrillEvaluationApi} from "/@/api/contingencyManagement/emergencyDrillEvaluation";
 import {goalManagementApi} from "/@/api/goalManagement";
+import uploaderFile from '/@/components/uploaderFile/index.vue';
 export default defineComponent({
   name: 'approvalProgress',
   components: {
     UserSelections,
     RegionsDialog,
-    DailogSearchUser
+    DailogSearchUser,
+    uploaderFile
   },
   setup(props, { emit }) {
     const isShowDialog = ref(false)
@@ -512,6 +489,8 @@ export default defineComponent({
                   ruleForm.value.evaluationUserListString += res.data.data.evaluationUserList[a].userName+';'
                 }
               }
+              fileList.value = (res.data.data.evaluationFileList?res.data.data.evaluationFileList:[])
+              initFileListData()
             });
       }
       if(title=='演练实施评价'){
@@ -548,6 +527,8 @@ export default defineComponent({
                       }
                     }
                   }
+                  fileList.value = (res.data.data.evaluationFileList?res.data.data.evaluationFileList:[])
+                  initFileListData()
                 });
       }
       if(title=='演练实施查看评价'){
@@ -584,15 +565,41 @@ export default defineComponent({
                         ruleForm.value.evaluationUserListString += res.data.data.evaluationUserList[a].userName+';'
                       }
                     }
-
+                    fileList.value = (res.data.data.evaluationFileList?res.data.data.evaluationFileList:[])
+                    initFileListData()
                   }
                 });
       }
+
     };
+    const initFileListData = async () => {
+      for(var a = 0;a<ruleForm.value.planFileList.length;a++){
+        ruleForm.value.planFileList[a].name = ruleForm.value.planFileList[a].fileName
+      }
+      // 事故分析会议纪要
+      for(var a = 0;a<fileList.value.length;a++){
+        fileList.value[a].name = fileList.value[a].fileName
+      }
+    }
+    // 上传成功组装数据
+    const successUploader = (list) =>{
+      fileList.value = list
+      const formFileList = []
+      for(var a = 0;a<fileList.value.length;a++){
+        formFileList.push(
+                {
+                  fileName:fileList.value[a].fileName,
+                  fileUrl:''
+                }
+        )
+      }
+      ruleForm.value.fileList = formFileList
+    }
     const resetForm = (formEl: FormInstance | undefined) => {
       isShowDialog.value = false;
       if (!formEl) return;
       formEl.resetFields();
+      fileList.value = []
     };
     // 关闭弹窗
     const closeDialog = () => {
@@ -605,7 +612,7 @@ export default defineComponent({
     //日期选择器
     const value1 = ref('')
     // 上传附件
-    const fileList = ref<UploadUserFile[]>([])
+    const fileList = ref([])
     // 可选择树
     const treeSelect = ref()
     const tree = [
@@ -663,6 +670,9 @@ export default defineComponent({
     // })
 
     const submitForm = async (title: string, formEl: FormInstance | undefined) => {
+      if(!ruleForm.value.fileList){
+        ruleForm.value.fileList = []
+      }
       //演练负责人(评价)
       ruleForm.value.userList = ruleForm.value.evaluationUserList
 
@@ -861,7 +871,9 @@ export default defineComponent({
       newTreeList,
       selectUser,
       submitForm,
-      realRuleForm
+      realRuleForm,
+      successUploader,
+      initFileListData
     };
   },
 });

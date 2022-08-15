@@ -40,6 +40,12 @@ export function hiddenRectifyApi() {
                 url: import.meta.env.VITE_API_URL + `/prevent/device/select/listDevices`,
                 method: 'post'
             });
+        },
+        getCodeByTime: (date: string) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/prevent/dangerManage/count/byCreateDate?date=${date}`,
+                method: 'get'
+            });
         }
     };
 }

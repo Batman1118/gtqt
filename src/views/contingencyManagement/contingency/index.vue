@@ -79,7 +79,9 @@
         </el-table-column>
         <el-table-column prop="teamDesc" label="队伍描述" show-overflow-tooltip sortable></el-table-column>
         <el-table-column prop="principalPhone" label="负责人手机" show-overflow-tooltip sortable></el-table-column>
-        <el-table-column prop="attachments" label="相关附件" show-overflow-tooltip sortable></el-table-column>
+        <el-table-column prop="fileList" label="相关附件" show-overflow-tooltip sortable>
+
+        </el-table-column>
         <el-table-column label="操作" width="200" align="center" fixed="right">
           <template #default="scope">
             <el-button size="small" text type="primary" @click="onEdit('详情',scope.row.id)">
@@ -179,6 +181,11 @@ export default defineComponent({
       let res = await contingencyApi().getTeamManagementList(listQuery)
       if(res.data.code === '200'){
         tableData.value = res.data.data;
+        for(var a = 0;a<tableData.value.length;a++){
+          if(tableData.value[a].fileList!=null&&tableData.value[a].fileList!=''&&tableData.value[a].fileList.length!=0){
+            tableData.value[a].fileList = tableData.value[a].fileList[0].fileName
+          }
+        }
         pageIndex.value = res.data.pageIndex;
         pageSize.value = res.data.pageSize;
         total.value = res.data.total;

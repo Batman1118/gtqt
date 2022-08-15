@@ -72,9 +72,9 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         }
     },
     {
-        path: '/homeMenu',
-        name: 'homeMenu',
-        component: () => import('/@/views/homeMenu/homeMenu.vue'),
+        path: '/newMenu',
+        name: 'newMenu',
+        component: () => import('/@/views/newHome/index.vue'),
         meta: {
             title: '首页',
             isKeepAlive: false
