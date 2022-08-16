@@ -40,6 +40,14 @@ export function RFIDApi() {
                 url: import.meta.env.VITE_API_URL + `/SafeCheckRfid/select/listRfidName`,
                 method: 'get'
             });
+        },
+
+        // 获取图片上传地址
+        getUploadUrl: () =>{
+            return request({
+                url: import.meta.env.VITE_API_URL + `/SafeCheck/minio/file/presign`,
+                method: 'get'
+            });
         }
     };
 }

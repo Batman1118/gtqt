@@ -53,7 +53,7 @@ import { ElMessageBox, ElMessage } from 'element-plus';
 import RFIDDialog from './components/RFIDDialog.vue';
 import { RFIDApi } from '/@/api/intellectInspectSystem/RFID';
 import { Edit, View, Plus, Delete, Refresh, Search, Download } from '@element-plus/icons-vue';
-
+import type { UploadProps, UploadUserFile } from 'element-plus'
 // 定义接口来定义对象的类型
 interface TableData {
     quota: string;
@@ -96,6 +96,7 @@ export default defineComponent({
                 }
             }
         });
+
         // 初始化表格数据
         const initRFIDTableData = async () => {
             let res = await RFIDApi().getRFIDList(state.RFIDData.params);
