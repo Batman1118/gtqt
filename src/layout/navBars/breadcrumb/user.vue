@@ -57,7 +57,7 @@
             </div>
             <el-dropdown :show-timeout="70" :hide-timeout="50" @command="onHandleCommandClick">
                 <span class="layout-navbars-breadcrumb-user-link">
-                    <img :src="userInfos.photo" class="layout-navbars-breadcrumb-user-link-photo mr5" />
+                    <img src="../../../assets/avator.png" class="layout-navbars-breadcrumb-user-link-photo mr5" style="width: 24px;height: 24px"/>
                     {{ userInfos.userName }}
                     <el-icon class="el-icon--right">
                         <ele-ArrowDown />
