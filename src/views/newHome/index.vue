@@ -57,7 +57,7 @@
                         </div>
                         </div>
                     </div>
-                    <img class="bgImg1" src="../../assets/newMenu/card1.png" />
+                    <img class="bgImg1" src="../../assets/newMenu/card-1.png" />
                 </div>
                 <div class="grid-content cont-bg-1" v-throttle @click="render('2')">
                     <div class="toplayer">
@@ -67,7 +67,7 @@
                             <div class="enTit">Double prevention</div>
                         </div>
                     </div>
-                    <img class="bgImg" src="../../assets/newMenu/card4.png" />
+                    <img class="bgImg" src="../../assets/newMenu/card-4.png" />
                 </div>
                 <div class="grid-content cont-bg-1" v-throttle @click="render('4')">
                     <div class="toplayer">
@@ -77,7 +77,7 @@
                             <div class="enTit">Intelligent inspection system</div>
                         </div>
                     </div>
-                    <img class="bgImg" src="../../assets/newMenu/card8.png" />
+                    <img class="bgImg" src="../../assets/newMenu/card-8.png" />
                 </div>
                 <div class="grid-content cont-bg-1" v-throttle @click="render('3')">
                     <div class="toplayer">
@@ -87,7 +87,7 @@
                             <div class="enTit">special work</div>
                         </div>
                     </div>
-                    <img class="bgImg" src="../../assets/newMenu/card7.png" />
+                    <img class="bgImg" src="../../assets/newMenu/card-7.png" />
                 </div>
                 <div class="grid-content cont-bg-1" v-throttle @click="render('7')">
                     <div class="toplayer">
@@ -97,7 +97,7 @@
                             <div class="enTit">Target Responsibility Management</div>
                         </div>
                     </div>
-                    <img class="bgImg" src="../../assets/newMenu/card2.png" />
+                    <img class="bgImg" src="../../assets/newMenu/card-2.png" />
                 </div>
                 <div class="grid-content cont-bg-2" v-throttle @click="render('10')">
                     <div class="toplayer">
@@ -107,7 +107,7 @@
                             <div class="enTit">Security Knowledge Graph</div>
                         </div>
                     </div>
-                    <img class="bgImg" src="../../assets/newMenu/card3.png" />
+                    <img class="bgImg" src="../../assets/newMenu/card-3.png" />
                 </div>
                 <div class="grid-content cont-bg-2" v-throttle @click="render('9')">
                     <div class="toplayer">
@@ -117,7 +117,7 @@
                             <div class="enTit">Comprehensive equipment control</div>
                         </div>
                     </div>
-                    <img class="bgImg" src="../../assets/newMenu/card9.png" />
+                    <img class="bgImg" src="../../assets/newMenu/card-9.png" />
                 </div>
                 <div class="grid-content cont-bg-2" v-throttle @click="render('6')">
                     <div class="toplayer">
@@ -127,7 +127,7 @@
                             <div class="enTit">Emergency management</div>
                         </div>
                     </div>
-                    <img class="bgImg" src="../../assets/newMenu/card5.png" />
+                    <img class="bgImg" src="../../assets/newMenu/card-5.png" />
                 </div>
                 <div class="grid-content cont-bg-2" v-throttle @click="render('11')">
                     <div class="toplayer">
@@ -137,7 +137,7 @@
                             <div class="enTit">Full life cycle of hazardous chemicals</div>
                         </div>
                     </div>
-                    <img class="bgImg" src="../../assets/newMenu/card10.png" />
+                    <img class="bgImg" src="../../assets/newMenu/card-10.png" />
                 </div>
                 <div class="grid-content cont-bg-2" v-throttle @click="render('8')">
                     <div class="toplayer">
@@ -147,7 +147,7 @@
                             <div class="enTit">Incident Management</div>
                         </div>
                     </div>
-                    <img class="bgImg" src="../../assets/newMenu/card6.png" />
+                    <img class="bgImg" src="../../assets/newMenu/card-6.png" />
                 </div>
                 <div class="grid-content cont-bg-2" @click="render('1')">
                     <div class="toplayer">
@@ -157,7 +157,7 @@
                             <div class="enTit">Basic data permissions</div>
                         </div>
                     </div>
-                    <img class="bgImg" src="../../assets/newMenu/card11.png" />
+                    <img class="bgImg" src="../../assets/newMenu/card-11.png" />
                 </div>
             </div>
         </div>
