@@ -805,7 +805,7 @@ export default defineComponent({
         height: 100%;
         z-index: 99;
         background: url('../../assets/newMenu/leftbg.png') no-repeat center;
-        background-size: 100% auto;
+        background-size: 100% 100%;
     }
     .topCont{
         position: absolute;
