@@ -184,7 +184,6 @@ export default {
         const getLine = async (id:string) => {
             let res = await lineApi().getLine({ id: id });
             if (res.data.code === '200') {
-                console.log(res.data.data, '获取巡检点');
                 userInfos.value.dataList = res.data.data;
             } else {
                 ElMessage({

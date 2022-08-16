@@ -95,5 +95,13 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         meta: {
             title: '巡检路线'
         }
+    },
+    {
+        path: '/dpIndex',
+        name: 'dpIndex',
+        component: () => import('/@/views/doublePrevent/dpIndex/index.vue'),
+        meta: {
+            title: '双重预防首页'
+        }
     }
 ];
