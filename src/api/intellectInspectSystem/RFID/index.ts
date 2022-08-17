@@ -43,10 +43,21 @@ export function RFIDApi() {
         },
 
         // 获取图片上传地址
-        getUploadUrl: () =>{
+        getUploadUrl: (name: string) => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/SafeCheck/minio/file/presign`,
-                method: 'get'
+                method: 'post',
+                data: { prefixName: name.split('.')[0], suffixName: name.split('.')[1] }
+            });
+        },
+        uploadFile: (path: string, file: any) => {
+            return request({
+                headers: {
+                    contentType: 'application/json;charset=UTF-8'
+                },
+                url: path,
+                method: 'put',
+                data: file
             });
         }
     };
