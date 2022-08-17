@@ -105,8 +105,7 @@ interface stateType {
     socket: any;
     socketData: string;
     data: Array<any>;
-    id: string;
-    defaultImg: string
+    id: string
 }
 export default {
     name: 'intelligentLine',
@@ -122,8 +121,7 @@ export default {
             socketData: '',
             socket: null,
             data: [],
-            id: '',
-            defaultImg: new URL('../../../assets/default-img.jpg',import.meta.url).href
+            id: ''
         });
 
         onMounted(() => {
@@ -265,35 +263,23 @@ export default {
 
             .picbox {
                 width: 100%;
-                height: 200px;
+                height: 180px;
                 padding: 10px;
-                margin-bottom: 20px;
+                margin-bottom: 40px;
                 box-sizing: border-box;
-                .imgbox{
-                    width: 100%;
-                    height: 120px;
-                    position: relative;
-                    margin-bottom: 10px;
-                    border-radius: 4px;
-                    overflow: hidden;
-                    img {
-                        display: block;
-                        width: 100%;
-                        height: auto;
-                        position: absolute;
-                        top: 0;
-                        left: 0;
-                        bottom: 0;
-                        right: 0;
-                        margin: auto;
-                    }
-                }
 
+                img {
+                    display: block;
+                    width: 100%;
+                    height: 100px;
+                    margin-bottom: 8px;
+                    border-radius: 4px;
+                }
                 p {
                     font-size: 14px;
                     white-space: nowrap;
                     color: rgba(255, 255, 255, 0.8);
-                    margin-bottom: 4px;
+                    margin-top: 10px;
                     span {
                         color: #fff;
                     }
@@ -303,7 +289,7 @@ export default {
         .item {
             width: calc((100vw - 40px) / 6);
             height: calc((100vh - 130px) / 5);
-            padding: 0 40px 20px 50px;
+            padding: 0 20px 20px 50px;
             position: relative;
             box-sizing: border-box;
             border-left: 1px solid #36fcfc;
@@ -478,24 +464,13 @@ export default {
                 padding: 10px;
                 margin-bottom: 40px;
                 box-sizing: border-box;
-                .imgbox{
+
+                img {
+                    display: block;
                     width: 100%;
                     height: 100px;
-                    position: relative;
                     margin-bottom: 6px;
                     border-radius: 4px;
-                    overflow: hidden;
-                    img {
-                        display: block;
-                        width: 100%;
-                        height: auto;
-                        position: absolute;
-                        top: 0;
-                        left: 0;
-                        bottom: 0;
-                        right: 0;
-                        margin: auto;
-                    }
                 }
                 p {
                     font-size: 14px;
@@ -688,24 +663,13 @@ export default {
                 padding: 10px;
                 margin-bottom: 30px;
                 box-sizing: border-box;
-                .imgbox{
+
+                img {
+                    display: block;
                     width: 100%;
                     height: 80px;
-                    position: relative;
                     margin-bottom: 10px;
                     border-radius: 4px;
-                    overflow: hidden;
-                    img {
-                        display: block;
-                        width: 100%;
-                        height: auto;
-                        position: absolute;
-                        top: 0;
-                        left: 0;
-                        bottom: 0;
-                        right: 0;
-                        margin: auto;
-                    }
                 }
                 p {
                     font-size: 12px;

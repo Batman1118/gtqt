@@ -35,10 +35,11 @@ export function safetyActionApi() {
             });
         },
         // v1
-        getAllSafetyActionList: () => {
+        getAllSafetyActionList: (data: {}) => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/rule/measure/list`,
-                method: 'post'
+                method: 'post',
+                data: data
             });
         }
     };
