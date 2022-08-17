@@ -470,7 +470,8 @@ export default {
                 data.inspectTaskForm.points.push(data.inspectPointForm);
                 data.inspectPointDialog = false;
             } else if (data.title === '新增巡检任务' && data.pointTitle === '修改巡检点') {
-                let result = data.inspectTaskForm.points.findIndex((item) => item.id === data.inspectPointForm.id);
+                debugger;
+                let result = data.inspectTaskForm.points.findIndex((item) => item.execSequence === data.inspectPointForm.execSequence);
                 data.inspectTaskForm.points[result] = data.inspectPointForm;
                 data.inspectPointDialog = false;
             } else if (data.title === '修改巡检任务' && data.pointTitle === '新增巡检点') {
@@ -504,7 +505,7 @@ export default {
                         message: '巡检点修改成功',
                         duration: 2000
                     });
-                    let result = data.inspectTaskForm.points.findIndex((item) => item.id === data.inspectPointForm.id);
+                    let result = data.inspectTaskForm.points.findIndex((item) => item.execSequence === data.inspectPointForm.execSequence);
                     data.inspectTaskForm.points[result] = data.inspectPointForm;
                     data.inspectPointDialog = false;
                 } else {

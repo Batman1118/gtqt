@@ -32,6 +32,12 @@ export function userApi() {
                 url: import.meta.env.VITE_API_URL + `/account/dep/list?depId=${depId == null ? '' : depId}`,
                 method: 'get'
             });
+        },
+        getAllUser: () => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/account/list`,
+                method: 'get'
+            });
         }
     };
 }
