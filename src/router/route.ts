@@ -103,5 +103,13 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         meta: {
             title: '双重预防首页'
         }
+    },
+    {
+        path: '/warningScreen',
+        name: 'warningScreen',
+        component: () => import('/@/views/riskWarningSys/warningBigScreen/index.vue'),
+        meta: {
+            title: '预警预报'
+        }
     }
 ];
