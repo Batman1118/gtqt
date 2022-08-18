@@ -31,7 +31,7 @@
                     <el-col :span="24">
                         <el-form-item label="创建审批链">
                             <div style="width: 100%; margin-bottom: 20px" v-show="disabled">
-                                <el-button type="primary" :icon="Plus" size="default" @click="openApproveLevelDialog('新增', '')">新增巡检点</el-button>
+                                <el-button type="primary" :icon="Plus" size="default" @click="openApproveLevelDialog('新增', '')">新增审批层级</el-button>
                             </div>
                             <div style="width: 100%; margin-left: -30px">
                                 <div v-for="(item, index) in approveRuleForm.stepList" class="stepItem">

@@ -34,7 +34,7 @@
                 </el-col>
                 <div class="checkUnit-point">
                     <el-tabs class="active" v-model="activeName">
-                        <el-tab-pane label="审批流程息" name="ApproveAction">
+                        <el-tab-pane label="审批流程" name="ApproveAction">
                             <div class="filter-container">
                                 <el-button size="default" type="primary" @click="openApproveActionDialog('新增', '', 0)">
                                     <el-icon>
