@@ -66,7 +66,7 @@ export function formatTwoStageRoutes(arr: any) {
 
 // 路由加载前
 router.beforeEach(async (to, from, next) => {
-    if (to.path === '/intelligentMap') {
+    if (to.path === '/intelligentLine') {
         next();
     } else {
         NProgress.configure({ showSpinner: false });

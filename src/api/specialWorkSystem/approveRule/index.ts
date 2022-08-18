@@ -21,7 +21,7 @@ export function approveRuleApi() {
         // v1
         modApproveRule: (data: object) => {
             return request({
-                url: import.meta.env.VITE_API_URL + `/work/ruleItemStand/update`,
+                url: import.meta.env.VITE_API_URL + `/rule/update`,
                 method: 'post',
                 data: data
             });
