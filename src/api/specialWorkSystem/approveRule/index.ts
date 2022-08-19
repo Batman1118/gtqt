@@ -29,7 +29,7 @@ export function approveRuleApi() {
         // v1
         deleteApproveRule: (data: object) => {
             return request({
-                url: import.meta.env.VITE_API_URL + `/work/ruleItemStand/delete`,
+                url: import.meta.env.VITE_API_URL + `/rule/del`,
                 method: 'post',
                 data: data
             });

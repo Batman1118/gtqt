@@ -191,6 +191,7 @@ export default defineComponent({
         onMounted(() => {
             getMenuList();
             getRoleList();
+            console.log(1);
         });
         return {
             parseRole,

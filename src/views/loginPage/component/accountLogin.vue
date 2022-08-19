@@ -109,15 +109,16 @@ export default defineComponent({
             let currentTimeInfo = currentTime.value;
             // 登录成功，跳到转首页
             // 如果是复制粘贴的路径，非首页/登录页，那么登录成功后重定向到对应的路径中
-            if (route.query?.redirect) {
-                router.push('/newMenu');
-                // router.push({
-                // 	path: <string>route.query?.redirect,
-                // 	query: Object.keys(<string>route.query?.params).length > 0 ? JSON.parse(<string>route.query?.params) : '',
-                // });
-            } else {
-                router.push('/loginPage');
-            }
+            // if (route.query?.redirect) {
+            //     debugger;
+            router.push('/newMenu');
+            // router.push({
+            // 	path: <string>route.query?.redirect,
+            // 	query: Object.keys(<string>route.query?.params).length > 0 ? JSON.parse(<string>route.query?.params) : '',
+            // });
+            // } else {
+            //     router.push('/loginPage');
+            // }
             state.loading.signIn = true;
             const signInText = t('message.signInText');
             ElMessage.success(`${currentTimeInfo}，${signInText}`);

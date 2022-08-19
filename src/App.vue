@@ -13,7 +13,6 @@
     <!--    </router-view>-->
     <el-config-provider :size="getGlobalComponentSize" :locale="i18nLocale">
         <router-view v-show="themeConfig.lockScreenTime > 1" />
-        <router-view v-show="themeConfig.lockScreenTime > 1" />
         <LockScreen v-if="themeConfig.isLockScreen" />
         <Setings ref="setingsRef" v-show="themeConfig.lockScreenTime > 1" />
         <CloseFull v-if="!themeConfig.isLockScreen" />
