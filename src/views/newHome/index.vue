@@ -320,9 +320,10 @@ export default defineComponent({
         };
         // 去风险大屏
         const toRiskPlatform = ()=>{
-            router.push({
-                name: "bigDataScreen"
-            });
+            // router.push({
+            //     name: "bigDataScreen"
+            // });
+            window.open('http://39.104.85.193:8585/')
         }
         const throttle = (renderMenu: any, delay: number) => {
             let flag = true;
