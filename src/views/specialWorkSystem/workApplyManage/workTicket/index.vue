@@ -179,7 +179,7 @@ export default defineComponent({
         });
         const ruleFormRef = ref<FormInstance>();
         const applyRules = reactive<FormRules>({
-            operatorUid: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+            operatorUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
             workType: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
             workLevel: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
             workContent: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],

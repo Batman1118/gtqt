@@ -20,6 +20,69 @@ export function workApplyApi() {
             });
         },
 
+        // 受限空间申请
+        postSpaceApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/work/apply/confinedspace`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // 吊装申请
+        postHoistApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/work/apply/hoisting`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // 动土申请
+        postGroundApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/work/apply/groundBreaking`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // 断路申请
+        postBrokenApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/work/apply/brokenCircuit`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // 高处申请
+        postHeightApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/work/apply/height`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // 临时用电申请
+        postPowerApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/work/apply/temporaryPower`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // 盲板申请
+        postPlateApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/work/apply/blindPlatePlugging`,
+                method: 'post',
+                data: data
+            });
+        },
+
         // 取消申请
         cancelApply: (data: object) => {
             return request({
