@@ -1,6 +1,6 @@
 <template>
 	<div style="height: 100%">
-		<el-form :model="details" label-width="120px">
+		<el-form :model="details" label-width="150px">
 			<el-form-item label="作业申请单号">
 				<el-input v-model="details.workPermitNo" readonly />
 			</el-form-item>
@@ -34,7 +34,7 @@
 			<el-form-item label="断路地段说明">
 				<el-input v-model="details.workDetail.bcExplain" readonly type="textarea" />
 			</el-form-item>
-			<el-form-item label="involvedDepIds">
+			<el-form-item label="涉及相关部门">
 				<el-input v-model="details.workDetail.involvedDepIds" readonly type="textarea"/>
 			</el-form-item>
 			<el-form-item label="期望开始时间">

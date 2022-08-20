@@ -1,6 +1,6 @@
 <template>
 	<div style="height: 100%">
-		<el-form :model="details" label-width="120px">
+		<el-form :model="details" label-width="150px">
 			<el-form-item label="作业申请单号">
 				<el-input v-model="details.workPermitNo" readonly />
 			</el-form-item>
