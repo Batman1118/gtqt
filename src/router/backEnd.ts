@@ -67,7 +67,7 @@ export async function getBackEndControlRoutes(value: string) {
 /**
  * 重新请求后端路由菜单接口
  * @description 用于菜单管理界面刷新菜单（未进行测试）
- * @description 路径：/src/views/system/homeMenu/component/menuDialog.vue
+ * @description 路径：/src/views/system/homeMenu/components/menuDialog.vue
  */
 export function setBackEndControlRefreshRoutes() {
     getBackEndControlRoutes(Cookies.get('projectId'));
