@@ -28,7 +28,8 @@
                 <div class="btns">
                     <div>
                         <el-button size="default" type="primary" :icon="Plus" @click="openD('新建')">新建</el-button>
-                        <!--						<el-button size="default" :disabled="warning" type="warning" plain :icon="EditPen">修改</el-button>-->
+                        <el-button size="default" :disabled="warning" type="warning" plain :icon="EditPen"
+                                   @click="openD('修改', deletAll[0])">修改</el-button>
                         <el-button size="default" :disabled="danger" type="danger" :icon="Delete" @click="onDeleteAll"
                                    plain>删除
                         </el-button>
@@ -420,6 +421,7 @@
                 onDeleteAll,
                 handleNodeClick,
                 timeDate,
+                deletAll
             };
         },
     });

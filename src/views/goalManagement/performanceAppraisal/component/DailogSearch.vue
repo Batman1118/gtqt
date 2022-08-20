@@ -15,7 +15,7 @@
 						<el-input v-model="ruleForm.checkPass" placeholder="目标指标编号" />
 					</el-form-item>
 				</el-col> -->
-						<el-col :span="6" :offset="1">
+						<el-col :span="11" :offset="1">
 							<el-form-item>
 								<el-button size="default" type="primary" @click="listApi()">查询</el-button>
 								<el-button size="default" @click="reset">重置</el-button>

@@ -11,8 +11,8 @@
 				<el-col :span="11" :offset="2">
 					<el-form-item label="维修状态" size="default" prop="repairStatus">
 						<el-select v-model="form.repairStatus" placeholder="请选择" style="width: 100%">
-							<el-option label="维修中" value="1" />
-							<el-option label="已修好" value="2" />
+							<el-option label="维修中" :value="1" />
+							<el-option label="已修好" :value="2" />
 						</el-select>
 					</el-form-item>
 				</el-col>

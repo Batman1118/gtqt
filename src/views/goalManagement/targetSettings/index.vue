@@ -35,6 +35,8 @@
 				</div>
 				<el-tab-pane label="目标定制(年)" name="1"> </el-tab-pane>
 				<el-tab-pane label="目标定制(月)" name="2"></el-tab-pane>
+				<el-tab-pane label="目标定制(半年)" name="3"></el-tab-pane>
+				<el-tab-pane label="目标定制(季度)" name="4"></el-tab-pane>
 			</el-tabs>
 			<el-table ref="multipleTableRef" :data="tableData" @selection-change="handleSelectionChange" style="width: 100%">
 				<el-table-column label="序号" align="center" type="index" width="70" />

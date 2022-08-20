@@ -22,7 +22,7 @@
 						</el-icon>
 						新建
 					</el-button>
-					<el-button size="default" type="warning" plain :disabled="warning">
+					<el-button size="default" type="warning" plain :disabled="warning" @click="onEdit('修改', deletAll[0])">
 						<el-icon>
 							<Edit />
 						</el-icon>
@@ -328,6 +328,7 @@ export default defineComponent({
 			total,
 			onMyAdd,
 			onSelectItem,
+			deletAll
 		};
 	},
 });

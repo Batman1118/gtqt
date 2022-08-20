@@ -167,12 +167,14 @@ export default defineComponent({
 			title: '', ////考核标题
 		});
 		const titles = ref();
+		const titleT = ref();
 		const disabled = ref(false);
 		// 打开弹窗
 		const openDailog = (title: string, value: any, id: number) => {
 			department();
 			dialogVisible.value = true;
 			titles.value = `${title}安全考核管理`;
+			titleT.value=title
 			disabled.value = title == '查看' ? true : false;
 			if (title == '查看' || title == '修改')
 				goalManagementApi()
@@ -282,6 +284,9 @@ export default defineComponent({
 			if (!formEl) return;
 			await formEl.validate((valid, fields) => {
 				if (valid) {
+					if(titleT.value=='新建'){
+						delete form.value.id
+					}
 					dialogVisible.value = false;
 					let arr = [];
 					for (let i = 0; i < form.value.numberDetailJson.length; i++) {
@@ -403,6 +408,7 @@ export default defineComponent({
 			console.log(form.value);
 		};
 		return {
+			titleT,
 			rules,
 			timeC,
 			numberC,

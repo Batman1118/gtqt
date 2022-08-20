@@ -42,7 +42,7 @@
 			<el-table-column align="center" property="makerDepartmentName" label="制定人部门" />
 			<el-table-column align="center" property="makeDate" :formatter="timeDate" label="制定日期" />
 			<el-table-column align="center" property="commitPersonName" label="上报人" />
-			<el-table-column align="center" property="操作">
+			<el-table-column align="center" label="操作">
 				<template #default="scope">
 					<el-button link type="primary" @click="daiAdd('查看', scope.row)">查看</el-button>
 					<el-button link :disabled="disabled" type="primary" @click="daiAdd('修改', scope.row)">修改</el-button>

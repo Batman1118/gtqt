@@ -229,6 +229,9 @@
 					style="width: 100%"
 				/>
 			</el-form-item>
+			<el-form-item label="保养周期" size="default" prop="takecareCycle ">
+				<el-input v-model="form.takecareCycle" placeholder="请填写保养周期" />
+			</el-form-item>
 		</el-form>
 		<el-tabs v-model="activeName" class="demo-tabs">
 			<el-tab-pane label="设备保养" name="first">
@@ -467,6 +470,7 @@ export default defineComponent({
 			useDate: '',
 
 			recoverySubmitDate: '',
+			takecareCycle:"",
 
 			lockNum: '',
 
@@ -616,6 +620,7 @@ export default defineComponent({
 			destoryReason: [],
 			destorySubmitDate: [],
 			actualDestoryDate: [],
+			takecareCycle :[]
 		});
 		// 提交
 		const submitForm = async (formEl: FormInstance | undefined) => {
@@ -881,7 +886,7 @@ export default defineComponent({
 </script>
 <style scoped>
 .el-form-item {
-	width: 400px;
+	width: 25vw;
 }
 .formType:after {
 	content: '';

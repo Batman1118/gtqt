@@ -30,11 +30,11 @@
               <Plus />
             </el-icon>新建
           </el-button>
-<!--          <el-button size="default" type="warning" plain :disabled="warning">-->
-<!--            <el-icon>-->
-<!--              <Edit />-->
-<!--            </el-icon>修改-->
-<!--          </el-button>-->
+          <el-button size="default" type="warning" plain :disabled="warning" @click="onEdit('修改', deleteAll[0])">
+            <el-icon>
+              <Edit />
+            </el-icon>修改
+          </el-button>
           <el-button size="default" type="danger" plain :disabled="danger" @click="onDeleteAll">
             <el-icon>
               <Delete />
@@ -142,6 +142,7 @@ import {
   // Upload,
   // Download,
   // Refresh,
+  Edit,
   View,
   EditPen,
 } from '@element-plus/icons-vue'
@@ -155,6 +156,7 @@ export default defineComponent({
   components: {
     OpenAdd,
     View,
+    Edit,
     EditPen,
     Plus,
     Delete,
@@ -203,7 +205,7 @@ export default defineComponent({
       listQuery.searchParams.teamLevel = '';
       onSubmit();
     };
-    // const warning = ref(true);
+    const warning = ref(true);
     const danger = ref(true);
     const deleteAll = ref();
     const handleSelectionChange = (val: any) => {
@@ -214,13 +216,13 @@ export default defineComponent({
       }
       deleteAll.value = arr;
       if (val.length == 1) {
-        // warning.value = false;
+        warning.value = false;
         danger.value = false;
       } else if (val.length == 0) {
-        // warning.value = true;
+        warning.value = true;
         danger.value = true;
       } else {
-        // warning.value = true;
+        warning.value = true;
         danger.value = false;
       }
     };
@@ -346,7 +348,7 @@ export default defineComponent({
       onHandleSizeChange,
       onHandleCurrentChange,
       deleteAll,
-      // warning,
+      warning,
       danger,
     };
   },

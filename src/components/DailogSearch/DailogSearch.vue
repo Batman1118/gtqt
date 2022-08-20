@@ -15,10 +15,10 @@
 								<el-input v-model="ruleForm.searchParams.indexNum" placeholder="目标指标编号" />
 							</el-form-item>
 						</el-col>
-						<el-col :span="6" :offset="1">
+						<el-col :span="10" :offset="1">
 							<el-form-item>
-								<el-button type="primary" @click="listApi">查询</el-button>
-								<el-button @click="resetForm">重置</el-button>
+								<el-button size="default" type="primary" @click="listApi">查询</el-button>
+								<el-button size="default" @click="resetForm">重置</el-button>
 							</el-form-item>
 						</el-col>
 					</el-row>

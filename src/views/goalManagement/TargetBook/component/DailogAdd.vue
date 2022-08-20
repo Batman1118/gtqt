@@ -59,7 +59,7 @@ export default defineComponent({
 			indexNum: '', //目标指标编号
 			memo: '', ////备注信息
 			signDate: '', //责任书签订日期
-			extraFile: '666', //责任书附件
+			extraFile: '', //责任书附件
 			jobId: '', //岗位
 		});
 		const titles = ref();

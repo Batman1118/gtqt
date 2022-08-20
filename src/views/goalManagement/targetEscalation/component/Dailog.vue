@@ -10,7 +10,7 @@
 		<template #footer>
 			<span class="dialog-footer">
 				<el-button @click="dialogVisible = false">关闭</el-button>
-				<el-button type="primary" @click="dialogVisible = false">确定</el-button>
+				<!-- <el-button type="primary" @click="dialogVisible = false">确定</el-button> -->
 			</span>
 		</template>
 	</el-dialog>
@@ -28,6 +28,7 @@ export default defineComponent({
 			searchParams: {
 				relateId: '', ////检查记录ID
 				relateType:"",
+				gmtCreate:[],
 			},
 		});
 		const tableData = ref();
@@ -35,7 +36,7 @@ export default defineComponent({
 			dialogVisible.value = true;
 			form.value.searchParams.relateId=data
 			form.value.searchParams.relateType=type
-			goalManagementApi().getworkApproveListCheckData(form.value).then(res=>{
+			goalManagementApi().getworkApproveListCode(form.value).then(res=>{
 				if(res.data.code==200){
 					tableData.value=res.data.data
 				}

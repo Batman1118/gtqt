@@ -25,7 +25,7 @@
 					<el-button size="default" type="primary" @click="onOpenAdd">
 						<el-icon> <Plus /> </el-icon>新建
 					</el-button>
-					<el-button size="default" type="warning" plain :disabled="warning">
+					<el-button size="default" type="warning" plain :disabled="warning" @click="onEdit('修改', deleteAll[0])">
 						<el-icon> <Edit /> </el-icon>修改
 					</el-button>
 					<el-button size="default" type="danger" plain :disabled="danger" @click="onDeleteAll">

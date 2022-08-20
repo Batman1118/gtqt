@@ -11,8 +11,8 @@
 				<el-col :span="11" :offset="2">
 					<el-form-item label="适用范围" size="default">
 						<el-select v-model="form.applyRange" style="width: 100%" placeholder="请选择">
-							<el-option label="安全生产xxx" value="1" />
-							<el-option label="安全生产xxx" value="2" />
+							<el-option label="安全生产责任制考核1" value="1" />
+							<el-option label="安全生产责任制考核2" value="2" />
 						</el-select>
 					</el-form-item>
 				</el-col>
@@ -111,12 +111,14 @@ export default defineComponent({
 			applyRange: '', ////适用范围
 		});
 		const titles = ref();
+		const titleT = ref();
 		const disabled = ref(false);
 		const clickType = ref(false);
 		// 打开弹窗
 		const openDailog = (title: string, value: any, id: number) => {
 			dialogVisible.value = true;
 			titles.value = `${title}安全考核管理`;
+			titleT.value=title
 			disabled.value = title == '查看' ? true : false;
 			if (title == '查看' || title == '修改') {
 				goalManagementApi()
@@ -146,6 +148,9 @@ export default defineComponent({
 		};
 		// 提交
 		const submitForm = () => {
+			if(titleT.value=='新建'){
+				delete form.value.id
+			}
 			dialogVisible.value = false;
 			goalManagementApi()
 				.getexamineTemplateAddOrUpdate(form.value)
@@ -210,6 +215,7 @@ export default defineComponent({
 			}
 		};
 		return {
+			titleT,
 			index,
 			form,
 			dialogVisible,

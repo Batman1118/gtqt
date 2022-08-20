@@ -69,7 +69,7 @@ import { ElMessageBox, ElMessage, ElButton, ElInput, TabsPaneContext, FormInstan
 import { Plus, Delete, Upload, Download, Refresh, View } from '@element-plus/icons-vue';
 import { goalManagementApi } from '/@/api/goalManagement';
 
-// import * as XLSX from 'xlsx';
+import * as XLSX from 'xlsx';
 
 export default defineComponent({
 	components: { ElButton, ElInput },
