@@ -69,16 +69,12 @@
 	export default defineComponent({
 		name: 'fire',
 		components: {},
-		props:{
-			details: Object
-		},
-		setup(props) {
+		props:['details'],
+		setup() {
 			const userInfo = useUserInfo()
 			const { userInfos } = storeToRefs(userInfo);
-			const details1 = props.details
 			return {
-				Search,
-				details1
+				Search
 			};
 		},
 	});

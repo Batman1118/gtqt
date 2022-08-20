@@ -64,7 +64,7 @@
                     <broken v-if="dialogType == 5" :details = details></broken>
                     <height v-if="dialogType == 6" :details = details></height>
                     <power v-if="dialogType == 7" :details = details></power>
-                    <plate v-if="dialogType == 8" :details = details></plate>
+                    <plate v-else :details = details></plate>
                     <template #footer>
                       <span class="dialog-footer">
                         <el-button type="primary" @click="dialogDetails = false"

@@ -2,28 +2,28 @@
 	<div class="home-container">
 		<el-tabs type="border-card">
 			<el-tab-pane label="动火作业">
-				<fire-form></fire-form>
+				<fire-form :workerList = allWorkers></fire-form>
 			</el-tab-pane>
 			<el-tab-pane label="受限空间作业">
-				<space-form></space-form>
+				<space-form :workerList = allWorkers></space-form>
 			</el-tab-pane>
 			<el-tab-pane label="吊装作业">
-				<hoist-form></hoist-form>
+				<hoist-form :workerList = allWorkers></hoist-form>
 			</el-tab-pane>
 			<el-tab-pane label="动土作业">
-				<ground-form></ground-form>
+				<ground-form :workerList = allWorkers></ground-form>
 			</el-tab-pane>
 			<el-tab-pane label="断路作业">
-				<broken-form></broken-form>
+				<broken-form :workerList = allWorkers></broken-form>
 			</el-tab-pane>
 			<el-tab-pane label="高处作业">
-				<height-form></height-form>
+				<height-form :workerList = allWorkers></height-form>
 			</el-tab-pane>
 			<el-tab-pane label="临时用电作业">
-				<power-form></power-form>
+				<power-form :workerList = allWorkers></power-form>
 			</el-tab-pane>
 			<el-tab-pane label="盲板抽堵作业">
-				<plate-form></plate-form>
+				<plate-form :workerList = allWorkers></plate-form>
 			</el-tab-pane>
 		</el-tabs>
 	</div>
@@ -42,7 +42,7 @@
 
 
 	interface stateType {
-
+		allWorkers: Array<any>
 	}
 	export default defineComponent({
 		name: 'workTicket',
@@ -60,12 +60,12 @@
 			const userInfo = useUserInfo()
 			const { userInfos } = storeToRefs(userInfo);
 			const state  = reactive<stateType>({
-
+				allWorkers: []
 			});
 			const getAll = async ()=>{
 				const res = await workApplyApi().getAllUsers()
 				if (res.data.code === '200') {
-					console.log(res.data.data)
+					state.allWorkers = JSON.parse(JSON.stringify(res.data.data))
 				} else {
 					ElMessage({
 						type: 'warning',
