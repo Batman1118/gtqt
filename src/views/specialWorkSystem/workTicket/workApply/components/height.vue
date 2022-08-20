@@ -85,7 +85,9 @@
 								v-model="form.workDetail.operationHeight"
 								type="number"
 								placeholder="请输入"
-						/>
+						>
+							<template #append>米(m)</template>
+						</el-input>
 					</el-form-item>
 				</el-col>
 			</el-row>
@@ -333,7 +335,7 @@
 		.applyBtn{
 			width: 100%;
 			background: #fff;
-			height: 80px;
+			padding-top: 15px;
 			z-index: 5;
 			box-shadow: 0 -3px 8px rgba(150,150,150,.1);
 			display: flex;
