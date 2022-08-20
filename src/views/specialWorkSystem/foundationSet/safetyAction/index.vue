@@ -289,7 +289,7 @@ export default {
 <style scoped lang="scss">
 $homeNavLengh: 8;
 .home-container {
-    height: calc(100vh - 114px);
+    height: calc(100vh - 144px);
     box-sizing: border-box;
     overflow: hidden;
     .homeCard {
@@ -411,9 +411,6 @@ $homeNavLengh: 8;
         border: 2px solid #0098f5;
         color: #0098f5;
     }
-}
-:deep(.el-date-editor) {
-    width: 100%;
 }
 :deep(.el-textarea.is-disabled .el-textarea__inner) {
     background-color: var(--el-card-bg-color);
