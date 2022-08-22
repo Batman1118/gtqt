@@ -280,7 +280,6 @@ export default defineComponent({
 
         // 初始化表格数据
         const initRectifyTableData = async () => {
-            debugger;
             if (state.rectifyData.params.serialCode.toString().length === 0) {
                 let res = await hiddenRectifyApi().getHiddenRectifyList(state.rectifyData.params);
                 if (res.data.code === '200') {

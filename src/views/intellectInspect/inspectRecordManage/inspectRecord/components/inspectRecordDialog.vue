@@ -238,7 +238,7 @@ export default {
             data.classGroupList = JSON.parse(JSON.stringify(classGroupList));
             data.ifShowInspectTaskDialog = true;
             data.inspectPointConfirm = false;
-            data.title = '查看巡检任务';
+            data.title = '查看巡检记录';
             inspectRecordApi()
                 .getInspectRecordById({ id: value.id, uuid: value.uuid })
                 .then((res) => {

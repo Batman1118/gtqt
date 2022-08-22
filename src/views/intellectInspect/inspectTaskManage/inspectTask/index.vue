@@ -175,7 +175,7 @@ export default {
                 }
             },
             workTypeList: [
-                { id: 1, name: '日常任务' },
+                { id: 1, name: '单次任务' },
                 { id: 2, name: '周期任务' }
             ],
             quotaList: [],

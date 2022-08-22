@@ -85,7 +85,6 @@
                                         </el-card>
                                     </div>
                                     <div v-show="disabled">
-                                        <!--								<el-button type="primary" size="default" @click="addFlow(index)">新增下一区域</el-button>-->
                                         <el-button type="primary" style="margin-left: 12px" size="default" @click="openApproveLevelDialog('修改', item)">修改</el-button>
                                         <el-button type="danger" size="default" @click="deleteApproveLevel(index, item)">删除</el-button>
                                     </div>
@@ -94,11 +93,13 @@
                         </el-form-item>
                     </el-col>
                 </el-row>
-                <div align="right" v-show="disabled">
+            </el-form>
+            <template #footer>
+                <div v-show="disabled" class="dialog-footer">
                     <el-button type="warning" @click="ifShowApproveRuleDialog = false" size="default" plain>取消</el-button>
                     <el-button type="primary" @click="submitApproveRule()" size="default">确认</el-button>
                 </div>
-            </el-form>
+            </template>
         </el-dialog>
         <approve-level-dialog ref="approveLevelDialogRef" @addApprovalLevel="achieveApprovalLevel"></approve-level-dialog>
     </div>
@@ -325,7 +326,6 @@ export default {
 
         const parseNumber = (type: string, value: number) => {
             if (type === '时间单位') {
-                debugger;
                 return data.timeList.find((item) => item.id === value)?.name;
             }
         };

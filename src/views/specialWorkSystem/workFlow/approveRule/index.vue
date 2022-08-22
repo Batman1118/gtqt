@@ -248,7 +248,6 @@ export default {
                 type: 'warning'
             })
                 .then(async () => {
-                    debugger;
                     let res = await approveRuleApi().deleteApproveRule(state.deleteList);
                     if (res.data.code === '200') {
                         ElMessage({
@@ -281,7 +280,6 @@ export default {
         };
 
         const handleSelectionChange = (val: Array<deleteType>) => {
-            debugger;
             state.deleteList.ids = val.map((item) => {
                 return item.ruleId;
             }) as [];

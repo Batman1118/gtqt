@@ -129,7 +129,6 @@ export default {
 
         const getUploadUrl = async (rawFile: any) => {
             const res = await RFIDApi().getUploadUrl(rawFile.name);
-            debugger;
             state.RFIDForm.rfidImage = res.data.rfidImage;
             state.uploadUrl = res.data.uploadUrl;
         };
