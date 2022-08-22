@@ -175,7 +175,7 @@ export default {
             ],
             resultStatusList: [
                 { id: 0, name: '正常' },
-                { id: 1, name: '异常' }
+                { id: 1, name: '存在异常' }
             ],
             taskStatusList: [
                 { id: 1, name: '待巡检' },

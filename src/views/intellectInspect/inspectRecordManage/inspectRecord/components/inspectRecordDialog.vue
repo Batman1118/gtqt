@@ -38,16 +38,35 @@
                     <el-tabs class="active" v-model="activeName">
                         <el-tab-pane label="巡检链" name="inspectChain">
                             <el-table :data="inspectTaskForm.points" fit style="width: 100%">
-                                <el-table-column type="index" label="序号" width="60" />
-                                <el-table-column prop="region" label="巡检点" show-overflow-tooltip align="center"></el-table-column>
+                                <el-table-column type="index" label="序号"/>
+                                <el-table-column prop="point" label="巡检点" show-overflow-tooltip align="center"></el-table-column>
+                                <el-table-column prop="region" label="所属设备" show-overflow-tooltip align="center"></el-table-column>
+                                <el-table-column prop="rfid" label="RFID" show-overflow-tooltip align="center"></el-table-column>
                                 <el-table-column prop="quotaContent" label="指标作业" show-overflow-tooltip align="center"></el-table-column>
+                                <el-table-column prop="secondReferenceResult" label="记录值" show-overflow-tooltip align="center">
+                                    <template #default="scope">
+                                        <div :style="{ color: scope.row.reportResult == 1 ? '#ff0000' : '#409eff' }">
+                                            {{ scope.row.dataReportType == 1 ? '无' : scope.row.secondReferenceResult }}
+                                        </div>
+                                    </template>
+                                </el-table-column>
                                 <el-table-column prop="quotaUnit" label="指标单位" show-overflow-tooltip align="center"></el-table-column>
+                                <el-table-column prop="reportResult" label="结果" show-overflow-tooltip align="center">
+                                    <template #default="scope">
+                                        <div :style="{ color: scope.row.reportResult == 1 ? '#ff0000' : '#409eff' }">
+                                            {{ scope.row.reportResult == 0 ? '正常' : scope.row.reportResult == 1 ? '存在异常' : '无' }}
+                                        </div>
+                                    </template>
+                                </el-table-column>
                                 <!--                                <el-table-column label="操作" width="150" align="center">-->
                                 <!--                                    <template #default="scope">-->
                                 <!--                                        <el-button size="small" text type="danger" @click="onDelCheckUnit(scope.$index, scope.row)">删除</el-button>-->
                                 <!--                                    </template>-->
                                 <!--                                </el-table-column>-->
                             </el-table>
+                        </el-tab-pane>
+                        <el-tab-pane label="统计数据" name="allData">
+                            alldata
                         </el-tab-pane>
                     </el-tabs>
                 </div>
@@ -238,7 +257,7 @@ export default {
             data.classGroupList = JSON.parse(JSON.stringify(classGroupList));
             data.ifShowInspectTaskDialog = true;
             data.inspectPointConfirm = false;
-            data.title = '查看巡检任务';
+            data.title = '查看巡检记录';
             inspectRecordApi()
                 .getInspectRecordById({ id: value.id, uuid: value.uuid })
                 .then((res) => {
