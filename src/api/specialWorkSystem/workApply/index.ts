@@ -3,7 +3,7 @@ import request from '/@/utils/request';
 export function workApplyApi() {
     return {
         // 分页获取申请列表
-        getApplyListtPage: (data: object) => {
+        getApplyListPage: (data: object) => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/work/apply/applying/page/list`,
                 method: 'post',
