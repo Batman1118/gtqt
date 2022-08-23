@@ -66,7 +66,7 @@
                             </el-table>
                         </el-tab-pane>
                         <el-tab-pane label="统计数据" name="allData">
-                            alldata
+                            <sum-data :sumData="taskAndQuotas"></sum-data>
                         </el-tab-pane>
                     </el-tabs>
                 </div>

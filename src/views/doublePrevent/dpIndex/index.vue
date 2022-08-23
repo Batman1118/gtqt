@@ -583,18 +583,6 @@
                 align-items: center;
                 min-height: 36px;
             }
-
-            .topInfo {
-                display: flex;
-                align-items: center;
-                font-size: 16px;
-                font-weight: bold;
-
-                & > div {
-                    white-space: nowrap;
-                    margin-right: 20px;
-                }
-            }
         }
     }
     .el-input {
