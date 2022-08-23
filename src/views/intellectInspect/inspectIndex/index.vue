@@ -7,13 +7,22 @@
                     <el-icon :size="18" color="#F3001E" style="margin-right: 4px"><BellFilled /></el-icon>
                     预警消息：
                     <div v-if="unchecked != 0">
-                        当日超期未巡检任务<span @click="toOverTime(4)">{{ unchecked }}</span
-                        >个
+                        当日超期未巡检任务<el-tooltip
+                            class="box-item"
+                            effect="light"
+                            content="查看相关记录"
+                            placement="bottom-start"
+                    ><span @click="toOverTime(4)">{{ unchecked }}</span></el-tooltip>个
                     </div>
                     <span v-if="unchecked != 0 && unusual != 0">，</span>
                     <div v-if="unusual != 0">
-                        存在异常任务<span @click="toOverTime(5)">{{ unusual }}</span
-                        >个
+                        存在异常任务<el-tooltip
+                            class="box-item"
+                            effect="light"
+                            content="查看相关记录"
+                            placement="bottom-start"
+                    ><span @click="toOverTime(5)">{{ unusual }}</span
+                        ></el-tooltip>个
                     </div>
                     。
                 </div>
