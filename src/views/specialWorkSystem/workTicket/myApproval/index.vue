@@ -350,7 +350,6 @@ export default defineComponent({
             const data = { pageSize: state.pageSize1, pageIndex: state.pageIndex1, searchParams: { workType: state.searchWord } };
             let res = await workApprovalApi().getApprovalListPage(data);
             if (res.data.code === '200') {
-                console.log(res.data.data,'approval')
                 state.applyData = JSON.parse(JSON.stringify(res.data.data));
                 state.applyData = state.applyData.map((item) => {
                     if (item.operators == null || item.operators == []) {

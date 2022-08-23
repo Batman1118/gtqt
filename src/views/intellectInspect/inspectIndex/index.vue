@@ -12,7 +12,7 @@
                     </div>
                     <span v-if="unchecked != 0 && unusual != 0">，</span>
                     <div v-if="unusual != 0">
-                        存在异常任务<span @click="toUnusual(1)">{{ unusual }}</span
+                        存在异常任务<span @click="toOverTime(5)">{{ unusual }}</span
                         >个
                     </div>
                     。
@@ -167,9 +167,6 @@ export default {
             if (res.data.code === '200') {
                 state.unchecked = res.data.data.noCheckTaskCount;
                 state.unusual = res.data.data.abnormalTaskCount;
-                state.uncheckedList = JSON.parse(JSON.stringify(res.data.data.noCheckTasks));
-                console.log(state.uncheckedList, '555555555555555');
-                state.abnormalList = JSON.parse(JSON.stringify(res.data.data.abnormalTasks));
             } else {
                 ElMessage({
                     type: 'warning',
@@ -199,27 +196,13 @@ export default {
 
         const toOverTime = (id) => {
             console.log(state.uncheckedList, 'list');
-            debugger;
             router.push({
                 path: 'inspectRecord',
                 query: {
                     id: id,
-                    dataList: JSON.stringify(state.uncheckedList),
-                    total: state.uncheckedList.length
                 }
             });
         };
-
-        // const toUnusual = (status) =>{
-        //     router.push({
-        //         path: 'inspectRecord',
-        //         query: {
-        //             status: status,
-        //             dataList: state.abnormalList,
-        //             total: state.abnormalList.length
-        //         }
-        //     });
-        // }
         const toDetails = (type: string, item) => {
             inspectRecordDialogRef.value.showInspectRecordDialog(type, item, state.workTypeList, state.departmentList, state.timeType, state.classGroupList, state.quotaList, state.inspectPointAllList);
         };
@@ -256,9 +239,9 @@ $homeNavLengh: 8;
             font-size: 16px;
             align-items: center;
             padding: 10px 15px;
-            background: #ffd057;
+            background: #ffeb87;
             border-radius: 8px;
-            border: 1px solid #f3001e;
+            border: 1px solid #ffae00;
 
             & > div {
                 vertical-align: middle;
