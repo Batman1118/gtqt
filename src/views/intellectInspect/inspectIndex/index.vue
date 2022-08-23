@@ -251,6 +251,10 @@ $homeNavLengh: 8;
                     color: #f3001e;
                     margin: 0 4px;
                     cursor: pointer;
+
+                    &:hover{
+                        text-decoration: underline;
+                    }
                 }
             }
         }
