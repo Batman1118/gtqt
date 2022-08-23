@@ -27,7 +27,7 @@
                             </el-select>
                         </el-form-item>
                     </el-col>
-                    <el-col :span="12" style="margin-bottom: 20px" v-if="inspectTaskForm.workType === 2">
+                    <el-col :span="12" style="margin-bottom: 20px" v-if="inspectTaskForm.workType === 1">
                         <el-form-item label="巡检周期" prop="checkCycle">
                             <el-input v-model="inspectTaskForm.checkCycle" @input="onVerifiyNumberInteger($event, 'checkCycle')" :disabled="!inspectPointConfirm" placeholder="请输入巡检周期" class="input-add">
                                 <template #append>

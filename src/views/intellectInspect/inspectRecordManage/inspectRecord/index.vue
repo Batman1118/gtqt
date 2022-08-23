@@ -100,7 +100,7 @@ import { departmentApi } from '/@/api/systemManage/department';
 import { teamManageApi } from '/@/api/systemManage/personShiftManage/teamManage';
 import { inspectPointApi } from '/@/api/intellectInspectSystem/inspectPointManage';
 import { inspectTaskApi } from '/@/api/intellectInspectSystem/inspectTask';
-import {useRoute} from "vue-router";
+import { useRoute } from 'vue-router';
 let global: any = {
     homeChartOne: null,
     homeChartTwo: null,
@@ -172,8 +172,8 @@ export default {
                 }
             },
             workTypeList: [
-                { id: 1, name: '单次任务' },
-                { id: 2, name: '周期任务' }
+                { id: 1, name: '周期任务' },
+                { id: 2, name: '单次任务' }
             ],
             resultStatusList: [
                 { id: 0, name: '正常' },
@@ -312,11 +312,10 @@ export default {
 
         // 页面加载时
         onMounted(() => {
-            if(route.query.id){
-                console.log(route.query.dataList,'list')
-                state.tableData.params.taskStatus = Number(route.query.id)
-                state.tableData.inspectRecordData = route.query.dataList
-                state.tableData.total = Number(route.query.total)
+            if (route.query.id) {
+                state.tableData.params.taskStatus = Number(route.query.id);
+                state.tableData.inspectRecordData = JSON.parse(route.query.dataList);
+                state.tableData.total = Number(route.query.total);
             }
             // getInspectRecord();
             getQuotaList();
