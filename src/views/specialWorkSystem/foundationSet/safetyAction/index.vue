@@ -27,13 +27,13 @@
                 <div class="main-card">
                     <el-row class="cardTop">
                         <el-col :span="12" class="mainCardBtn">
-                            <el-button type="primary" :icon="Plus" size="default" @click="openSafetyActionDialog('新增', {})">新建</el-button>
+                            <el-button type="primary" :icon="Plus" size="default" @click="openSafetyActionDialog('新增', {})">新增</el-button>
                             <!--                            <el-button type="danger" :icon="Delete" size="default" plain>删除</el-button>-->
                         </el-col>
                         <el-button type="primary" :icon="Refresh" size="default" />
                     </el-row>
-                    <el-table ref="multipleTableRef" :data="tableData.safetyActionData" style="width: 100%" height="calc(100% - 100px)" :header-cell-style="{ background: '#fafafa' }" @selection-change="handleSelectionChange">
-                        <el-table-column type="selection" width="55" />
+                    <el-table ref="multipleTableRef" :data="tableData.safetyActionData" style="width: 100%" height="calc(100% - 100px)" :header-cell-style="{ background: '#fafafa' }">
+<!--                        <el-table-column type="selection" width="55" />-->
                         <el-table-column property="workType" label="作业类型">
                             <template #default="scope">
                                 <span>
@@ -48,7 +48,7 @@
                                 </span>
                             </template>
                         </el-table-column>
-                        <el-table-column property="context" label="措施内容"></el-table-column>
+                        <el-table-column :show-overflow-tooltip="true" property="context" label="措施内容"></el-table-column>
                         <el-table-column prop="correctVal" label="正确值" show-overflow-tooltip>
                             <template #default="scope">
                                 <span>
