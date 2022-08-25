@@ -180,6 +180,10 @@ export default defineComponent({
         };
         // 页面加载时
         onMounted(() => {
+            let a = { name: 1, c: { name: 1 } };
+            let b = Object.assign({}, a);
+            b.c.name = 2;
+            console.log(a.c.name);
             initUserTableData();
             getDepartmentData();
             getRoleData();

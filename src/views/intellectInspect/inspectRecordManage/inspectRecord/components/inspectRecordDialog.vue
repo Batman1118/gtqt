@@ -38,7 +38,7 @@
                     <el-tabs class="active" v-model="activeName">
                         <el-tab-pane label="巡检链" name="inspectChain">
                             <el-table :data="inspectTaskForm.points" fit style="width: 100%">
-                                <el-table-column type="index" label="序号"/>
+                                <el-table-column type="index" label="序号" />
                                 <el-table-column prop="point" label="巡检点" show-overflow-tooltip align="center"></el-table-column>
                                 <el-table-column prop="region" label="所属设备" show-overflow-tooltip align="center"></el-table-column>
                                 <el-table-column prop="rfid" label="RFID" show-overflow-tooltip align="center"></el-table-column>
@@ -80,7 +80,7 @@
 </template>
 
 <script lang="ts">
-    import {reactive, toRefs, ref, defineAsyncComponent} from 'vue';
+import { reactive, toRefs, ref, defineAsyncComponent } from 'vue';
 import { RFIDApi } from '/@/api/intellectInspectSystem/RFID';
 import { ElMessage } from 'element-plus/es';
 import { inspectTaskApi } from '/@/api/intellectInspectSystem/inspectTask';
@@ -261,7 +261,6 @@ export default {
             data.ifShowInspectTaskDialog = true;
             data.inspectPointConfirm = false;
             data.title = '查看巡检记录';
-            getSum(item.id)
             inspectRecordApi()
                 .getInspectRecordById({ id: value.id, uuid: value.uuid })
                 .then((res) => {
