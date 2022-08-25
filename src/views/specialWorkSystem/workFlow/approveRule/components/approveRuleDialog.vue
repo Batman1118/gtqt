@@ -263,9 +263,9 @@ export default {
             if (data.approveRuleForm.workType === 1) {
                 data.approveRuleForm.workLevel = null;
                 data.workLevelList = [
+                    { id: 3, name: '特级动火作业' },
                     { id: 1, name: '一级动火作业' },
-                    { id: 2, name: '二级动火作业' },
-                    { id: 3, name: '三级动火作业' }
+                    { id: 2, name: '二级动火作业' }
                 ];
             } else if (data.approveRuleForm.workType === 3) {
                 data.approveRuleForm.workLevel = null;
@@ -277,10 +277,10 @@ export default {
             } else if (data.approveRuleForm.workType === 6) {
                 data.approveRuleForm.workLevel = null;
                 data.workLevelList = [
+                    { id: 7, name: '特级高处作业' },
                     { id: 4, name: '一级高处作业' },
                     { id: 5, name: '二级高处作业' },
                     { id: 6, name: '三级高处作业' },
-                    { id: 7, name: '四级高处作业' }
                 ];
             } else if (data.approveRuleForm.workType === 8) {
                 data.approveRuleForm.workLevel = null;
@@ -297,9 +297,9 @@ export default {
         const setValue = (workType: number) => {
             if (workType === 1) {
                 data.workLevelList = [
+                    { id: 3, name: '特级动火作业' },
                     { id: 1, name: '一级动火作业' },
                     { id: 2, name: '二级动火作业' },
-                    { id: 3, name: '三级动火作业' }
                 ];
             } else if (workType === 3) {
                 data.workLevelList = [
@@ -309,10 +309,10 @@ export default {
                 ];
             } else if (workType === 6) {
                 data.workLevelList = [
+                    { id: 7, name: '四级高处作业' },
                     { id: 4, name: '一级高处作业' },
                     { id: 5, name: '二级高处作业' },
-                    { id: 6, name: '三级高处作业' },
-                    { id: 7, name: '四级高处作业' }
+                    { id: 6, name: '三级高处作业' }
                 ];
             } else if (workType === 8) {
                 data.workLevelList = [
