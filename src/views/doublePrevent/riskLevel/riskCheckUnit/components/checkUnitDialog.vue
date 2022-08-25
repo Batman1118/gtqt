@@ -78,7 +78,7 @@
 </template>
 
 <script lang="ts">
-import SelectMeasureControlDialog from '/@/views/doublePrevent/riskLevel/riskCheckUnit/components/selectMeasureControlDialog.vue';
+import SelectMeasureControlDialog from './selectMeasureControlDialog.vue';
 import { reactive, toRefs, ref } from 'vue';
 import { checkUnitApi } from '/@/api/doublePreventSystem/checkUnit';
 import { ElMessage } from 'element-plus';
