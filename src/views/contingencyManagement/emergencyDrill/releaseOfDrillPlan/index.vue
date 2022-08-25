@@ -130,7 +130,7 @@ import {
 } from '@element-plus/icons-vue'
 import {useRouter} from "vue-router"
 import OpenAdd from '/@/views/contingencyManagement/emergencyDrill/releaseOfDrillPlan/component/openAdd.vue';
-// import FlowChart from '/@/views/contingencyManagement/emergencyDrill/releaseOfDrillPlan/components/flowChart.vue';
+// import FlowChart from '/@/views/contingencyManagement/emergencyDrill/releaseOfDrillPlan/component/flowChart.vue';
 import UpData from '/@/views/contingencyManagement/panManagement/component/upData.vue';
 import { releaseDrillPlanApi } from '/@/api/contingencyManagement/emergencyDrillPlan';
 

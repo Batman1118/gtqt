@@ -101,6 +101,45 @@ export function accidentManagementSystemApi() {
                 url: import.meta.env.VITE_API_URL_OUT + `/accidentExpress/casualty/del/${id}`,
                 method: 'get'
             });
+        },
+        // 事故案例 一览
+        getaccidentCaseList: (params: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL_OUT + `/accidentCase/page/list`,
+                method: 'post',
+                data: params
+            });
+        },
+        //事故案例 新增
+        getaccidentCaseAdd: (params: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL_OUT + `/accidentCase/add`,
+                method: 'post',
+                data: params
+            });
+        },
+        //事故案例 新增
+        getaccidentCaseUpdata: (params: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL_OUT + `/accidentCase/update`,
+                method: 'post',
+                data: params
+            });
+        },
+        //事故案例 详情
+        getaccidentCaseDetail: (id: number) => {
+            return request({
+                url: import.meta.env.VITE_API_URL_OUT + `/accidentCase/info/${id}`,
+                method: 'get'
+            });
+        },
+        //事故案例 删除
+        getaccidentCaseDelete: (params: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL_OUT + `/accidentCase/batchDelete`,
+                method: 'post',
+                data: params
+            });
         }
     };
 }

@@ -235,7 +235,7 @@ export function goalManagementApi() {
         //安全目标考核 列表
         gettargetExamineList: (params: object) => {
             return request({
-                url: import.meta.env.VITE_API_URL_OUT + '/targetExamine/page/list',
+                url: import.meta.env.VITE_API_URL_OUT + '/targetMng/page/list',
                 method: 'post',
                 data: params
             });

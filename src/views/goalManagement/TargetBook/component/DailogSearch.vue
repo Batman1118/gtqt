@@ -99,8 +99,8 @@ export default defineComponent({
 				name: 'Tom',
 				address: 'No. 189, Grove St, Los Angeles',
 			},
-			{
-				id:3,
+			{	
+				id:3,	
 				date: '岗位3',
 				name: 'Tom',
 				address: 'No. 189, Grove St, Los Angeles',

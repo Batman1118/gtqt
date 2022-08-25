@@ -137,7 +137,7 @@ export default defineComponent({
 		const radio1 = ref('');
 		const list=ref([])
 		const radio = (event: any) => {
-
+			
 				goalManagementApi()
 					.getexamineTemplateDetail(event.id)
 					.then((res) => {

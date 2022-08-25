@@ -219,7 +219,7 @@ export default defineComponent({
 			form.value = {};
 			formUp.value = {};
 			tableData.value=[];
-			dialogVisible.value = false;
+			dialogVisible.value = false;	
 		};
 		const titleName = ref();
 		const typeScope = ref();

@@ -172,12 +172,12 @@ import type {} from // FormInstance,
 'element-plus';
 import { Plus, Edit, Delete, Upload, Download, Refresh, VideoPause, VideoPlay, EditPen, FullScreen } from '@element-plus/icons-vue';
 import OpenAdd from '/@/views/contingencyManagement/panManagement/component/openAdd.vue';
-// import StartUp from '/@/views/contingencyManagement/panManagement/components/startUp.vue';
+// import StartUp from '/@/views/contingencyManagement/panManagement/component/startUp.vue';
 import AbolishLibrary from '/@/views/contingencyManagement/panManagement/component/abolishLibrary.vue';
 import ApprovalProcess from '/@/views/contingencyManagement/panManagement/component/approvalProcess.vue';
 import InitiateApproval from '/@/views/contingencyManagement/panManagement/component/initiateApproval.vue';
 import Approval from '/@/views/contingencyManagement/panManagement/component/approval.vue';
-// import UpData from '/@/views/contingencyManagement/panManagement/components/upData.vue';
+// import UpData from '/@/views/contingencyManagement/panManagement/component/upData.vue';
 import { emergencyPlanApi } from '/@/api/contingencyManagement/emergencyPlan';
 import { emergencyPlanLogApi } from '/@/api/contingencyManagement/emergencyPlanLog';
 
