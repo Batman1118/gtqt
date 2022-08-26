@@ -21,7 +21,7 @@ export const useUserInfo = defineStore('userInfo', {
     }),
     actions: {
         async setUserInfos(value: any) {
-            this.userInfos.userName = value.username;
+            this.userInfos.userName = value.realName;
             this.userInfos.uid = value.uid;
             this.userInfos.roles = value.role;
             // const userName = Cookies.get('userName');
