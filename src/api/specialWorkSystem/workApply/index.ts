@@ -108,5 +108,35 @@ export function workApplyApi() {
                 data: data
             });
         },
+
+        // 获取图片上传路径
+        getUploadUrl: (name: string) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialWork/file/getPresignUrl`,
+                method: 'post',
+                data: { prefixName: name.split('.')[0], suffixName: name.split('.')[1] }
+            });
+        },
+
+        // 上传图片
+        uploadFile: (path: string, file: any) => {
+            return request({
+                headers: {
+                    contentType: 'application/json;charset=UTF-8'
+                },
+                url: path,
+                method: 'put',
+                data: file
+            });
+        },
+
+        // 删除图片
+        deleteFile: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialWork/file/deleteFile`,
+                method: 'post',
+                data: data
+            });
+        }
     };
 }
