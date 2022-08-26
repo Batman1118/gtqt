@@ -19,6 +19,7 @@ export const useUserInfo = defineStore('userInfo', {
             dataList: []
         }
     }),
+    persist:true,
     actions: {
         async setUserInfos(value: any) {
             this.userInfos.userName = value.realName;
