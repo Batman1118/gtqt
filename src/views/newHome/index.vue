@@ -14,7 +14,7 @@
                 <span></span>
                 <div class="avator">
                     <img src="../../assets/menu/admin.png" />
-                    <div>admin</div>
+                    <div>{{userName}}</div>
                 </div>
             </div>
         </div>
@@ -232,6 +232,10 @@ export default defineComponent({
             dayTime: '',
             isScreenfull: false
         });
+
+        const userName = computed(() =>{
+            return userInfos.value.userName
+        })
         // 获取布局配置信息
         const getThemeConfig = computed(() => {
             return themeConfig.value;
@@ -395,6 +399,7 @@ export default defineComponent({
         });
         return {
             render,
+            userName,
             logoMini,
             onLoginOut,
             getDateTime,
