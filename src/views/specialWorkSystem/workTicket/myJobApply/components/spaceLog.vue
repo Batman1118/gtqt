@@ -25,7 +25,7 @@
 			<el-form-item label="作业地址">
 				<el-input v-model="details.workLocation" readonly type="textarea" />
 			</el-form-item>
-			<el-form-item label="受限空间所属单位ID">
+			<el-form-item label="受限空间所属单位">
 				<el-input v-model="details.workDetail.csDepId" readonly type="textarea" />
 			</el-form-item>
 			<el-form-item label="受限空间名称">
