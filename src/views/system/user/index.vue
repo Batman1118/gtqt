@@ -2,8 +2,8 @@
     <div class="system-user-container">
         <el-card shadow="hover">
             <div class="system-user-search mb15">
-                <el-input size="default" v-model="userTableData.listQuery.searchParams.username" placeholder="请输入用户名称" style="max-width: 180px"> </el-input>
-                <el-input size="default" v-model="userTableData.listQuery.searchParams.realName" placeholder="请输入真实姓名" style="max-width: 180px; margin-left: 10px"> </el-input>
+                <el-input size="default" v-model.trim="userTableData.listQuery.searchParams.username" placeholder="请输入用户名" style="max-width: 180px"> </el-input>
+                <el-input size="default" v-model.trim="userTableData.listQuery.searchParams.realName" placeholder="请输入真实姓名" style="max-width: 180px; margin-left: 10px"> </el-input>
                 <el-button size="default" type="primary" class="ml10" @click="initUserTableData">
                     <el-icon>
                         <ele-Search />
@@ -19,8 +19,8 @@
             </div>
             <el-table :data="userTableData.data" style="width: 100%">
                 <el-table-column type="index" label="序号" width="60" />
-                <el-table-column prop="username" label="账户名称" show-overflow-tooltip></el-table-column>
-                <el-table-column prop="realName" label="用户昵称" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="username" label="用户名" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="realName" label="真实姓名" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="sex" label="性别" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="role.name" label="关联角色" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="department.name" label="部门" show-overflow-tooltip></el-table-column>
@@ -36,7 +36,7 @@
                 <el-table-column label="操作" width="100">
                     <template #default="scope">
                         <el-button :disabled="scope.row.userName === 'admin'" size="small" text type="primary" @click="onOpenUserDialog('修改', scope.row)">修改</el-button>
-                        <el-button :disabled="scope.row.userName === 'admin'" size="small" text type="primary" @click="onRowDel(scope.row)">删除</el-button>
+                        <el-button style="color: red" :disabled="scope.row.userName === 'admin'" size="small" text type="primary" @click="onRowDel(scope.row)">删除</el-button>
                     </template>
                 </el-table-column>
             </el-table>
@@ -158,13 +158,26 @@ export default defineComponent({
 
         // 删除用户
         const onRowDel = (row: TableDataRow) => {
-            ElMessageBox.confirm(`此操作将永久删除账户名称：“${row.userName}”，是否继续?`, '提示', {
+            ElMessageBox.confirm(`此操作将永久删除账户名称：“${row.realName}”，是否继续?`, '提示', {
                 confirmButtonText: '确认',
                 cancelButtonText: '取消',
                 type: 'warning'
             })
-                .then(() => {
-                    ElMessage.success('删除成功');
+                .then(async () => {
+                    let res = await userApi().deleteUser({ uid: row.uid });
+                    if (res.data.code === '200') {
+                        ElMessage({
+                            type: 'success',
+                            duration: 2000,
+                            message: '删除成功'
+                        });
+                        await initUserTableData();
+                    } else {
+                        ElMessage({
+                            type: 'warning',
+                            message: res.data.msg
+                        });
+                    }
                 })
                 .catch(() => {});
         };
@@ -200,3 +213,15 @@ export default defineComponent({
     }
 });
 </script>
+<style  scoped>
+:deep(.el-textarea.is-disabled .el-textarea__inner) {
+    background-color: var(--el-card-bg-color);
+    color: var(--el-input-text-color, var(--el-text-color-regular));
+}
+:deep(.el-input.is-disabled .el-input__inner) {
+    color: var(--el-input-text-color, var(--el-text-color-regular));
+}
+:deep(.el-input.is-disabled .el-input__wrapper) {
+    background-color: var(--el-card-bg-color);
+}
+</style>

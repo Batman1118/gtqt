@@ -27,6 +27,14 @@ export function userApi() {
             });
         },
         // v1
+        deleteUser: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/account/del`,
+                method: 'post',
+                data: data
+            });
+        },
+        // v1
         getUserLByDepartment: (depId: number | null) => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/account/dep/list?depId=${depId == null ? '' : depId}`,
