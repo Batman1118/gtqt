@@ -16,8 +16,6 @@
 						</el-select>
 					</el-form-item>
 				</el-col>
-			</el-row>
-			<el-row>
 				<el-col :span="12">
 					<el-form-item label="作业时间" prop="workTimeLine">
 						<el-date-picker
@@ -54,8 +52,7 @@
 					</el-form-item>
 				</el-col>
 			</el-row>
-
-
+				<el-divider border-style="dashed"/>
 			<el-row>
 				<el-col :span="12">
 					<el-form-item label="电源接入点" prop="workDetail.powerAccessPoint">

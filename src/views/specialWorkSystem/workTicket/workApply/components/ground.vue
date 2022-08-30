@@ -16,8 +16,6 @@
 						</el-select>
 					</el-form-item>
 				</el-col>
-			</el-row>
-			<el-row>
 				<el-col :span="12">
 					<el-form-item label="作业时间" prop="workTimeLine">
 						<el-date-picker
@@ -54,6 +52,7 @@
 					</el-form-item>
 				</el-col>
 			</el-row>
+				<el-divider border-style="dashed"/>
 			<el-row>
 				<el-col :span="12">
 					<el-form-item label="作业单位" prop="workDetail.operationDepId">
@@ -104,7 +103,7 @@
 						<el-upload accept="image/*" :on-exceed="showTip" :on-preview="handlePictureCardPreview" :limit='imgLimit' v-model:file-list="fileList" :http-request="upload" :action="uploadUrl" list-type="picture-card" :on-remove="handleRemove" :before-remove="beforeRemove" :before-upload="getUploadUrl">
 							<el-icon><Plus /></el-icon>
 							<template #tip>
-								<div class="el-upload__tip">上传jpg/png图片尺寸小于500KB,最多可上传5张</div>
+								<div class="el-upload__tip">上传jpg/png图片尺寸小于500KB,最多可上传3张</div>
 							</template>
 						</el-upload>
 					</el-form-item>
@@ -175,7 +174,7 @@
 					expEndTime: ''
 				},
 				fileList: [],
-				imgLimit: 5,
+				imgLimit: 3,
 				uploadUrl: '',
 				dialogVisible: false,
 				dialogImageUrl: null,
@@ -448,7 +447,7 @@
 		.el-select{
 			width: 100%;
 		}
-		.el-cascader{
+		:deep(.el-cascader){
 			width: 100% !important;
 		}
 	}

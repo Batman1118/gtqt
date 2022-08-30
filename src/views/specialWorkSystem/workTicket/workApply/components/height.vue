@@ -16,20 +16,6 @@
 						</el-select>
 					</el-form-item>
 				</el-col>
-			</el-row>
-			<el-row>
-				<el-col :span="12">
-					<el-form-item label="作业等级" prop="workLevel">
-						<el-select v-model="form.workLevel">
-							<el-option
-									v-for="item in workLevelList"
-									:key="item.value"
-									:label="item.label"
-									:value="item.value"
-							/>
-						</el-select>
-					</el-form-item>
-				</el-col>
 				<el-col :span="12">
 					<el-form-item label="作业时间" prop="workTimeLine">
 						<el-date-picker
@@ -46,6 +32,18 @@
 			</el-row>
 			<el-row>
 				<el-col :span="12">
+					<el-form-item label="作业等级" prop="workLevel">
+						<el-select v-model="form.workLevel">
+							<el-option
+									v-for="item in workLevelList"
+									:key="item.value"
+									:label="item.label"
+									:value="item.value"
+							/>
+						</el-select>
+					</el-form-item>
+				</el-col>
+				<el-col :span="12">
 					<el-form-item label="作业内容" prop="workContent">
 						<el-input
 								v-model="form.workContent"
@@ -55,6 +53,8 @@
 						/>
 					</el-form-item>
 				</el-col>
+			</el-row>
+			<el-row>
 				<el-col :span="12">
 					<el-form-item label="作业地址" prop="workLocation">
 						<el-input
@@ -66,17 +66,18 @@
 					</el-form-item>
 				</el-col>
 			</el-row>
+				<el-divider border-style="dashed"/>
 			<el-row>
 				<el-col :span="12">
 					<el-form-item label="作业单位" prop="workDetail.operationDepId">
-<!--						<el-select v-model="form.workDetail.operationDepId">-->
-<!--							<el-option-->
-<!--									v-for="item in heDepList"-->
-<!--									:key="item.value"-->
-<!--									:label="item.label"-->
-<!--									:value="item.value"-->
-<!--							/>-->
-<!--						</el-select>-->
+						<!--						<el-select v-model="form.workDetail.operationDepId">-->
+						<!--							<el-option-->
+						<!--									v-for="item in heDepList"-->
+						<!--									:key="item.value"-->
+						<!--									:label="item.label"-->
+						<!--									:value="item.value"-->
+						<!--							/>-->
+						<!--						</el-select>-->
 						<el-cascader v-model="form.workDetail.operationDepId" :options="departList" :props="casProps" :show-all-levels="false" @change="handleChange" />
 					</el-form-item>
 				</el-col>
@@ -349,7 +350,7 @@
 		.el-select{
 			width: 100%;
 		}
-		.el-cascader{
+		:deep(.el-cascader){
 			width: 100% !important;
 		}
 	}
