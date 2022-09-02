@@ -2,7 +2,7 @@
 	<div class="charts-cont">
 		<div class="monitor" :id="monitor">
 			<div>
-				<img src="../../../../assets/loginPage/watersys.JPG">
+				<img src="../../../../assets/warningScreen/video.png">
 			</div>
 		</div>
 	</div>

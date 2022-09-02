@@ -50,7 +50,7 @@
 						['十二月预警消息SPI报告', '↑ 94%']
 					],
 					index: true,
-					columnWidth: [60, 220],
+					columnWidth: [60],
 					align: ['center','center','center'],
 					headerBGC: '#0049af',
 					oddRowBGC: 'none',
