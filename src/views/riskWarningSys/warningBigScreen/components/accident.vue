@@ -62,6 +62,8 @@
 					legend: {
 						top: '0',
 						left: 'center',
+						itemWidth: fontSize(10),
+						itemHeight: fontSize(8),
 						textStyle:{
 							color: '#fff',
 							fontSize: fontSize(11)
@@ -104,7 +106,7 @@
 								{ value: 484, name: '一般事故' },
 								{ value: 300, name: '未遂事故' }
 							],
-							center: ['50%','65%']
+							center: ['50%','60%']
 						}
 					]
 				};
@@ -129,6 +131,8 @@
 					legend: {
 						top: '0',
 						left: 'center',
+						itemWidth: fontSize(10),
+						itemHeight: fontSize(8),
 						textStyle:{
 							color: '#fff',
 							fontSize: fontSize(11)
@@ -171,7 +175,7 @@
 								{ value: 484, name: '一般事故' },
 								{ value: 300, name: '未遂事故' }
 							],
-							center: ['50%','65%']
+							center: ['50%','60%']
 						}
 					]
 				};

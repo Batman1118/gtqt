@@ -23,7 +23,7 @@
 	interface stateType {
 	}
 	export default defineComponent({
-		name: 'risk',
+		name: 'educate',
 		components: {},
 		props:{
 			size: Number
@@ -46,8 +46,10 @@
 				option = {
 					color: ['#67F9D8', '#FFE434', '#56A3F1', '#FF917C'],
 					legend: {
-						top: '5%',
+						top: '8%',
 						left: 'center',
+						itemWidth: fontSize(10),
+						itemHeight: fontSize(8),
 						textStyle:{
 							color: '#fff',
 							fontSize: fontSize(11)
@@ -56,12 +58,12 @@
 					radar: [
 						{
 							indicator: [
-								{ text: '设计培训次数' },
-								{ text: '培训时间（小时）' },
-								{ text: '完成比例（%）' }
+								{ name: '设计培训次数' },
+								{ name: '培训时间（小时）' },
+								{ name: '完成比例（%）' }
 							],
 							center: ['50%', '60%'],
-							radius: fontSize(60),
+							radius: fontSize(65),
 							startAngle: 90,
 							splitNumber: 4,
 							shape: 'circle',

@@ -53,6 +53,9 @@
 							fontSize: fontSize(12)
 						}
 					},
+					tooltip: {
+						trigger: 'axis'
+					},
 					grid: {
 						left: '4%',
 						right: '4%',
@@ -194,6 +197,7 @@
 							name: 'SPI预警指数值',
 							data: [450, 632, 501, 434, 390, 530, 520,750, 632, 401, 634, 590],
 							type: 'line',
+							triggerLineEvent: true,
 							label:{
 								show: true,
 								color: '#fff',

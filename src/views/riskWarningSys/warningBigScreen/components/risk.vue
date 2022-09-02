@@ -71,6 +71,8 @@
 					legend: {
 						top: '1%',
 						left: 'center',
+						itemWidth: fontSize(10),
+						itemHeight: fontSize(8),
 						textStyle:{
 							color: '#fff',
 							fontSize: fontSize(12)
@@ -181,6 +183,8 @@
 					legend: {
 						top: '1%',
 						left: 'center',
+						itemWidth: fontSize(10),
+						itemHeight: fontSize(8),
 						textStyle:{
 							color: '#fff',
 							fontSize: fontSize(12)
