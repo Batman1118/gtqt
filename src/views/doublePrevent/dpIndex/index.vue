@@ -221,7 +221,6 @@
                     },
                     series: [
                         {
-                            name: 'Access From',
                             type: 'pie',
                             radius: ['35%', '60%'],
                             avoidLabelOverlap: false,
@@ -286,7 +285,8 @@
 
                 option = {
                     tooltip: {
-                        trigger: 'item'
+                        trigger: 'item',
+                        formatter: '已完成整改：75%' +  '\n\r' + '整改中：19%' +  '\n\r' + '暂未整改：6%'
                     },
                     legend: {
                         bottom: '5%',
@@ -294,7 +294,6 @@
                     },
                     series: [
                         {
-                            name: 'Access From',
                             type: 'pie',
                             radius: ['35%', '60%'],
                             avoidLabelOverlap: false,

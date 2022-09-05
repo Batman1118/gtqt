@@ -25,7 +25,7 @@
 			<el-form-item label="作业地址">
 				<el-input v-model="details.workLocation" readonly type="textarea" />
 			</el-form-item>
-			<el-form-item label="作业单位ID">
+			<el-form-item label="作业单位">
 				<el-input v-model="details.workDetail.operationDepId" readonly type="textarea" />
 			</el-form-item>
 			<el-form-item label="范围">
@@ -36,6 +36,9 @@
 			</el-form-item>
 			<el-form-item label="关联其他作业">
 				<el-input v-model="details.workDetail.otherSpecialWork" readonly type="textarea"/>
+			</el-form-item>
+			<el-form-item label="图片">
+				<el-image v-for="item in details.workDetail.gbPath" style="width: 150px; height: 150px;margin-right: 50px;margin-bottom: 20px" :src="item" fit="cover" />
 			</el-form-item>
 			<el-form-item label="期望开始时间">
 				<el-input v-model="details.expStartTime" readonly />

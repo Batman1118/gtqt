@@ -328,7 +328,7 @@ export default defineComponent({
         // 去风险大屏
         const toRiskPlatform = () => {
             // router.push({
-            //     name: "bigDataScreen"
+            //     name: "warningScreen"
             // });
             window.open('http://39.104.85.193:8585/');
         };

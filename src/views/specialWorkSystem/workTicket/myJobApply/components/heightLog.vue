@@ -25,7 +25,7 @@
 			<el-form-item label="作业地址">
 				<el-input v-model="details.workLocation" readonly type="textarea" />
 			</el-form-item>
-			<el-form-item label="作业单位ID">
+			<el-form-item label="作业单位">
 				<el-input v-model="details.workDetail.operationDepId" readonly type="textarea" />
 			</el-form-item>
 			<el-form-item label="作业高度">
