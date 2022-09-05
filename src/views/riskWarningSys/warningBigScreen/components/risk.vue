@@ -74,7 +74,7 @@
 						itemWidth: fontSize(10),
 						itemHeight: fontSize(8),
 						textStyle:{
-							color: '#fff',
+							color: 'auto',
 							fontSize: fontSize(12)
 						}
 					},
@@ -91,11 +91,11 @@
 						axisLine:{
 							show: true,
 							lineStyle:{
-								color: '#fff'
+								color: '#999'
 							}
 						},
 						axisLabel:{
-							color: '#fff'
+							color: '#999'
 						}
 					},
 					yAxis: {
@@ -107,7 +107,7 @@
 							}
 						},
 						axisLabel:{
-							color: '#ccc'
+							color: '#999'
 						},
 						splitLine:{
 							show: false
@@ -186,7 +186,7 @@
 						itemWidth: fontSize(10),
 						itemHeight: fontSize(8),
 						textStyle:{
-							color: '#fff',
+							color: 'auto',
 							fontSize: fontSize(12)
 						}
 					},
@@ -203,11 +203,11 @@
 						axisLine:{
 							show: true,
 							lineStyle:{
-								color: '#fff'
+								color: '#999'
 							}
 						},
 						axisLabel:{
-							color: '#fff'
+							color: '#999'
 						}
 					},
 					yAxis: {
@@ -219,7 +219,7 @@
 							}
 						},
 						axisLabel:{
-							color: '#ccc'
+							color: '#999'
 						},
 						splitLine:{
 							show: false

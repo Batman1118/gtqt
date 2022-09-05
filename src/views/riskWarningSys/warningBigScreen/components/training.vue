@@ -111,7 +111,7 @@
 							}
 						},
 						axisLabel:{
-							color: '#ccc'
+							color: '#999'
 						},
 						splitLine:{
 							show: false
@@ -124,11 +124,11 @@
 						axisLine:{
 							show: true,
 							lineStyle:{
-								color: '#fff'
+								color: '#999'
 							}
 						},
 						axisLabel:{
-							color: '#fff'
+							color: '#999'
 						}
 					},
 					series: [
@@ -160,7 +160,7 @@
 							label:{
 								show: true,
 								position: 'outside',
-								color: '#fff',
+								color: '#999',
 								fontSize: fontSize(11)
 							}
 						}
@@ -204,7 +204,7 @@
 							}
 						},
 						axisLabel:{
-							color: '#ccc'
+							color: '#999'
 						},
 						splitLine:{
 							show: false
@@ -217,11 +217,11 @@
 						axisLine:{
 							show: true,
 							lineStyle:{
-								color: '#fff'
+								color: '#999'
 							}
 						},
 						axisLabel:{
-							color: '#fff'
+							color: '#999'
 						}
 					},
 					series: [
@@ -253,7 +253,7 @@
 							label:{
 								show: true,
 								position: 'outside',
-								color: '#fff',
+								color: '#999',
 								fontSize: fontSize(11)
 							}
 						}
@@ -297,7 +297,7 @@
 							}
 						},
 						axisLabel:{
-							color: '#ccc'
+							color: '#999'
 						},
 						splitLine:{
 							show: false
@@ -310,11 +310,11 @@
 						axisLine:{
 							show: true,
 							lineStyle:{
-								color: '#fff'
+								color: '#999'
 							}
 						},
 						axisLabel:{
-							color: '#fff'
+							color: '#999'
 						}
 					},
 					series: [
@@ -346,7 +346,7 @@
 							label:{
 								show: true,
 								position: 'outside',
-								color: '#fff',
+								color: '#999',
 								fontSize: fontSize(11)
 							}
 						}

@@ -63,7 +63,7 @@
 						{
 							name: '消防耗材',
 							type: 'pie',
-							radius: ['40%', '45%'],
+							radius: [fontSize(40), fontSize(50)],
 							data: [
 								{ value: 2103, name: '消防耗材'},
 								{ value: 2310, name: '消防耗材未使用'}
@@ -75,12 +75,12 @@
 								rich: {
 									total:{
 										fontSize: fontSize(12),
-										color:'#fff',
+										color:'#999',
 										lineHeight: fontSize(16)
 									},
 									active: {
 										fontSize: fontSize(16),
-										color:'#fff',
+										color:'#999',
 									},
 								}
 							},
@@ -115,7 +115,7 @@
 						{
 							name: '安全帽',
 							type: 'pie',
-							radius: ['40%', '45%'],
+							radius: [fontSize(40), fontSize(50)],
 							data: [
 								{ value: 23509, name: '安全帽'},
 								{ value: 34312, name: '安全帽未使用'}
@@ -127,12 +127,12 @@
 								rich: {
 									total:{
 										fontSize: fontSize(12),
-										color:'#fff',
+										color:'#999',
 										lineHeight: fontSize(16)
 									},
 									active: {
 										fontSize: fontSize(16),
-										color:'#fff',
+										color:'#999',
 									},
 								}
 							},
@@ -167,7 +167,7 @@
 						{
 							name: '防护服',
 							type: 'pie',
-							radius: ['40%', '45%'],
+							radius: [fontSize(40), fontSize(50)],
 							data: [
 								{ value: 12830, name: '防护服'},
 								{ value: 22140, name: '防护服未使用'}
@@ -179,12 +179,12 @@
 								rich: {
 									total:{
 										fontSize: fontSize(12),
-										color:'#fff',
+										color:'#999',
 										lineHeight: fontSize(16)
 									},
 									active: {
 										fontSize: fontSize(16),
-										color:'#fff',
+										color:'#999',
 									},
 								}
 							},
@@ -221,7 +221,7 @@
 						{
 							name: '劳保鞋',
 							type: 'pie',
-							radius: ['40%', '45%'],
+							radius: [fontSize(40), fontSize(50)],
 							data: [
 								{ value: 5492, name: '劳保鞋'},
 								{ value: 10842, name: '劳保鞋未使用'}
@@ -233,12 +233,12 @@
 								rich: {
 									total:{
 										fontSize: fontSize(12),
-										color:'#fff',
+										color:'#999',
 										lineHeight: fontSize(16)
 									},
 									active: {
 										fontSize: fontSize(16),
-										color:'#fff',
+										color:'#999',
 									},
 								}
 							},
@@ -273,7 +273,7 @@
 						{
 							name: '动火护具',
 							type: 'pie',
-							radius: ['40%', '45%'],
+							radius: [fontSize(40), fontSize(50)],
 							data: [
 								{ value: 44043, name: '动火护具'},
 								{ value: 68102, name: '动火护具未使用' }
@@ -285,12 +285,12 @@
 								rich: {
 									total:{
 										fontSize: fontSize(12),
-										color:'#fff',
+										color:'#999',
 										lineHeight: fontSize(16)
 									},
 									active: {
 										fontSize: fontSize(16),
-										color:'#fff',
+										color:'#999',
 									},
 								}
 							},
@@ -343,7 +343,7 @@
 						{
 							name: '急救包',
 							type: 'pie',
-							radius: ['40%', '45%'],
+							radius: [fontSize(40), fontSize(50)],
 							data: [
 								{ value: 8603, name: '急救包'},
 								{ value: 12032, name: '急救包未使用'}
@@ -355,12 +355,12 @@
 								rich: {
 									total:{
 										fontSize: fontSize(12),
-										color:'#fff',
+										color:'#999',
 										lineHeight: fontSize(16)
 									},
 									active: {
 										fontSize: fontSize(16),
-										color:'#fff',
+										color:'#999',
 									},
 								}
 							},
@@ -397,7 +397,7 @@
 						{
 							name: '人员培训资料',
 							type: 'pie',
-							radius: ['40%', '45%'],
+							radius: [fontSize(40), fontSize(50)],
 							data: [
 								{ value: 8960, name: '人员培训资料'},
 								{ value: 9890, name: '人员培训资料未使用'}
@@ -409,12 +409,12 @@
 								rich: {
 									total:{
 										fontSize: fontSize(12),
-										color:'#fff',
+										color:'#999',
 										lineHeight: fontSize(16)
 									},
 									active: {
 										fontSize: fontSize(16),
-										color:'#fff',
+										color:'#999',
 									},
 								}
 							},
@@ -451,7 +451,7 @@
 						{
 							name: '安全护具',
 							type: 'pie',
-							radius: ['40%', '45%'],
+							radius: [fontSize(40), fontSize(50)],
 							data: [
 								{ value: 12302, name: '安全护具'},
 								{ value: 20130, name: '安全护具未使用'}
@@ -463,12 +463,12 @@
 								rich: {
 									total:{
 										fontSize: fontSize(12),
-										color:'#fff',
+										color:'#999',
 										lineHeight: fontSize(16)
 									},
 									active: {
 										fontSize: fontSize(16),
-										color:'#fff',
+										color:'#999',
 									},
 								}
 							},
@@ -505,7 +505,7 @@
 						{
 							name: '高空护具',
 							type: 'pie',
-							radius: ['40%', '45%'],
+							radius: [fontSize(40), fontSize(50)],
 							data: [
 								{ value: 42948, name: '高空护具'},
 								{ value: 89342, name: '高空护具未使用'}
@@ -517,12 +517,12 @@
 								rich: {
 									total:{
 										fontSize: fontSize(12),
-										color:'#fff',
+										color:'#999',
 										lineHeight: fontSize(16)
 									},
 									active: {
 										fontSize: fontSize(16),
-										color:'#fff',
+										color:'#999',
 									},
 								}
 							},
@@ -559,7 +559,7 @@
 						{
 							name: '防尘护具',
 							type: 'pie',
-							radius: ['40%', '45%'],
+							radius: [fontSize(40), fontSize(50)],
 							data: [
 								{ value: 1220, name: '防尘护具'},
 								{ value: 5034, name: '防尘护具未使用' }
@@ -571,12 +571,12 @@
 								rich: {
 									total:{
 										fontSize: fontSize(12),
-										color:'#fff',
+										color:'#999',
 										lineHeight: fontSize(16)
 									},
 									active: {
 										fontSize: fontSize(16),
-										color:'#fff',
+										color:'#999',
 									},
 								}
 							},
@@ -647,7 +647,7 @@
 	.charts-cont{
 		width: 100%;
 		height: 100%;
-		padding: 4% 2% 2%;
+		padding: 2%;
 		position: relative;
 
 		.stock{

@@ -51,7 +51,7 @@
 						itemWidth: fontSize(10),
 						itemHeight: fontSize(8),
 						textStyle:{
-							color: '#fff',
+							color: 'auto',
 							fontSize: fontSize(11)
 						}
 					},
