@@ -75,7 +75,6 @@ service.interceptors.response.use(
         // window.location.href = '/'
         // return Promise.reject(response)
         // const res = response.data;
-        // debugger
         // if (res.code && res.code !== 0) {
         // 	// `token` 过期或者账号已在别处登录
         // 	if (res.code === 401 || res.code === 4001) {

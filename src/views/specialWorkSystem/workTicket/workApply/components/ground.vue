@@ -1,4 +1,4 @@
-<template>
+ <template>
 	<div class="home-container">
 		<div style="height: 100%">
 		<el-form :model="form" label-width="150px" :rules="applyRules" ref="ruleFormRef">
