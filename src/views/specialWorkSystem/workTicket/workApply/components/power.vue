@@ -52,6 +52,16 @@
 					</el-form-item>
 				</el-col>
 			</el-row>
+			<el-row>
+				<el-col :span="12">
+					<el-form-item label="危害辨识" prop="hazardIdentification">
+						<el-input
+								v-model="form.hazardIdentification"
+								placeholder="请输入危害辨识"
+						/>
+					</el-form-item>
+				</el-col>
+			</el-row>
 				<el-divider border-style="dashed"/>
 			<el-row>
 				<el-col :span="12">
@@ -127,6 +137,7 @@
 					workLevel: 0,
 					workContent: '',
 					workLocation: '',
+					hazardIdentification: '',
 					workDetail:{
 						powerAccessPoint: '',
 						workingVoltage: null,
@@ -158,6 +169,7 @@
 				workLevel: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				workContent: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				workLocation: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+				hazardIdentification: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				workTimeLine: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				"workDetail.powerAccessPoint": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				"workDetail.workingVoltage": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],

@@ -51,6 +51,12 @@ export interface loginInfoState {
     };
 }
 
+export interface screenThemeState {
+    screenTheme: {
+        isDark: boolean
+    }
+}
+
 // 布局配置
 export interface ThemeConfigState {
     isDrawer: boolean;
