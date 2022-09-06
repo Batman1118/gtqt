@@ -17,7 +17,7 @@
 			<div class="button_Line">
 				<div class="button_Left">
 					<el-button size="default" type="primary" @click="onOpenAdd">
-						<el-icon> <Plus /> </el-icon>新建
+						<el-icon> <Plus /> </el-icon>新增
 					</el-button>
 					<el-button size="default" type="warning" plain :disabled="warning"  @click="onEdit('修改', deletAll[0])">
 						<el-icon> <Edit /> </el-icon>修改
@@ -171,10 +171,10 @@ export default defineComponent({
 				danger.value = false;
 			}
 		};
-		// 打开新建用户弹窗
+		// 打开新增用户弹窗
 		const addRef = ref();
 		const onOpenAdd = () => {
-			addRef.value.openDialog('新建应急物资检查');
+			addRef.value.openDialog('新增应急物资检查');
 		};
 		// 新增后刷新
 		const onMyAdd = (e: boolean) => {

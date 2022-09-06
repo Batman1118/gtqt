@@ -376,7 +376,7 @@ export default defineComponent({
 			if(!ruleForm.value.fileList){
 				ruleForm.value.fileList = []
 			}
-			if (title == '新建工伤申报') {
+			if (title == '新增工伤申报') {
 				if (!formEl) return;
 				await formEl.validate((valid, fields) => {
 					if (valid) {

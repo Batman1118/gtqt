@@ -1,5 +1,5 @@
 <template>
-	<el-dialog v-model="dialogVisible" :before-close="resetForm" :fullscreen="full" title="新建考核标准设定" width="60%" draggable>
+	<el-dialog v-model="dialogVisible" :before-close="resetForm" :fullscreen="full" title="新增考核标准设定" width="60%" draggable>
 		<el-button @click="toggleFullscreen" size="small" class="pot" :icon="FullScreen"></el-button>
 		<el-form :model="form" label-width="120px">
 			<el-row>
@@ -148,7 +148,7 @@ export default defineComponent({
 		};
 		// 提交
 		const submitForm = () => {
-			if(titleT.value=='新建'){
+			if(titleT.value=='新增'){
 				delete form.value.id
 			}
 			dialogVisible.value = false;

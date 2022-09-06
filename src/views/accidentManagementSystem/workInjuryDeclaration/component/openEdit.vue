@@ -1,7 +1,7 @@
 <template>
   <div class="system-edit-user-container">
     <el-dialog
-        title="新建事故快报"
+        title="新增事故快报"
         v-model="isShowDialog"
         width="769px"
         draggable

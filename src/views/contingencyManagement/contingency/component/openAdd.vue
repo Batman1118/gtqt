@@ -322,7 +322,7 @@
                 if(!ruleForm.value.fileList){
                     ruleForm.value.fileList = []
                 }
-                if (title == '新建应急队伍管理') {
+                if (title == '新增应急队伍管理') {
                     if (!formEl) return;
                     await formEl.validate((valid, fields) => {
                         if (valid) {
@@ -440,7 +440,7 @@
                                                     type: 'success',
                                                 });
                                                 teamId.value = res.data.data.id
-                                                addRef.value.openDialog('新建应急队伍人员','',teamId.value);
+                                                addRef.value.openDialog('新增应急队伍人员','',teamId.value);
                                             } else {
                                                 ElMessage({
                                                     showClose: true,
@@ -453,7 +453,7 @@
                                 .catch(() => {});
 
                         }else {
-                            addRef.value.openDialog('新建应急队伍人员','',teamId.value);
+                            addRef.value.openDialog('新增应急队伍人员','',teamId.value);
                         }
 
 

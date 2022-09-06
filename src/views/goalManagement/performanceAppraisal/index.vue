@@ -20,7 +20,7 @@
 					</el-form>
 					<div class="btns">
 						<div>
-							<el-button size="default" type="primary" :icon="Plus" @click="openD('新建')">新建</el-button>
+							<el-button size="default" type="primary" :icon="Plus" @click="openD('新增')">新增</el-button>
 							 <el-button size="default" :disabled="warning" type="warning" plain :icon="EditPen"
 										@click="openD('修改', deletAll[0])">修改</el-button>
 							<el-button size="default" :disabled="danger" type="danger" plain :icon="Delete" @click="onDeleteAll">删除</el-button>
@@ -84,7 +84,7 @@
 					</el-form>
 					<div class="btns">
 						<div>
-							<el-button size="default" type="primary" :icon="Plus" @click="openDs('新建')">新建</el-button>
+							<el-button size="default" type="primary" :icon="Plus" @click="openDs('新增')">新增</el-button>
 							<!-- <el-button size="default" :disabled="warnings" type="warning" plain :icon="EditPen">修改</el-button> -->
 							<el-button size="default" :disabled="dangers" type="danger" plain :icon="Delete"  @click="onDeleteAlls">删除</el-button>
 						</div>

@@ -149,7 +149,7 @@ export default defineComponent({
     const titles = ref();
     const disabled = ref();
     const submitForm = async (title: string, formEl: FormInstance | undefined) => {
-      if (title == '新建应急队伍人员') {
+      if (title == '新增应急队伍人员') {
         if (!formEl) return;
         await formEl.validate((valid, fields) => {
           if (valid) {

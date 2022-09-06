@@ -111,7 +111,7 @@ export default defineComponent({
 			if (!formEl) return;
 			await formEl.validate((valid, fields) => {
 				if (valid) {
-					if (titles.value == '新建应急物资保养') {
+					if (titles.value == '新增应急物资保养') {
 						isShowDialog.value = false;
 						delete ruleForm.value.suppliesName
 						delete ruleForm.value.userName

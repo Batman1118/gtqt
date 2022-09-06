@@ -414,7 +414,7 @@ export default defineComponent({
     const submitForm = async (title: string, formEl: FormInstance | undefined) => {
       delete ruleForm.value.drillName
       delete ruleForm.value.autualUserListString
-      if (title == '新建应急演练实施') {
+      if (title == '新增应急演练实施') {
         if (!formEl) return;
         await formEl.validate((valid, fields) => {
           if (valid) {

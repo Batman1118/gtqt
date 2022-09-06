@@ -14,7 +14,7 @@
 			<div class="main-card">
 				<el-row class="cardTop">
 					<el-col :span="12" class="mainCardBtn">
-						<el-button type="primary" :icon="Plus" size="default" @click="dialogAddRecord=true" v-throttle>新建</el-button>
+						<el-button type="primary" :icon="Plus" size="default" @click="dialogAddRecord=true" v-throttle>新增</el-button>
 						<el-button type="danger" :icon="Delete" size="default" plain>删除</el-button>
 						<el-button type="success" size="default" plain>设置分类</el-button>
 					</el-col>

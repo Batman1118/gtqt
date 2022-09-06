@@ -6,7 +6,7 @@
           <el-button size="default" type="primary"  @click="onOpenAdd">
             <el-icon>
               <Plus />
-            </el-icon>新建
+            </el-icon>新增
           </el-button>
           <el-button size="default" type="danger" plain :disabled="danger" @click="onDeleteAll">
             <el-icon>
@@ -178,7 +178,7 @@ export default defineComponent({
     // 打开新增用户弹窗
     const addRef = ref();
     const onOpenAdd = () => {
-      addRef.value.openDialog('新建应急演练实施',false);
+      addRef.value.openDialog('新增应急演练实施',false);
     };
     // 新增后刷新
     const onMyAdd = (e: boolean) => {

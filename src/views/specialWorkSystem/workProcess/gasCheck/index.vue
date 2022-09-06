@@ -28,7 +28,7 @@
 				<div class="main-card">
 					<el-row class="cardTop">
 						<el-col :span="12" class="mainCardBtn">
-							<el-button type="primary" :icon="Plus" size="default" @click="dialogAddRecord = true">新建</el-button>
+							<el-button type="primary" :icon="Plus" size="default" @click="dialogAddRecord = true">新增</el-button>
 						</el-col>
 						<el-button type="primary" :icon="Refresh" size="default"/>
 					</el-row>
@@ -105,7 +105,7 @@
 				</el-form-item>
 			</el-form>
 		</el-dialog>
-		<el-dialog v-model="dialogAddRecord" title="新建" @close="closeAdd" @open="openAdd">
+		<el-dialog v-model="dialogAddRecord" title="新增" @close="closeAdd" @open="openAdd">
 			<el-form :model="addRecord" label-width="120px" ref="addRef" :rules="addRules">
 				<el-form-item label="作业证编号" prop="id">
 					<el-input v-model="addRecord.id"> </el-input>

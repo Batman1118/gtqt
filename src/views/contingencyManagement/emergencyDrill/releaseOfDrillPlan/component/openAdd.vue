@@ -337,7 +337,7 @@ export default defineComponent({
       delete ruleForm.value.userListString
       delete ruleForm.value.chargeUserList
       delete ruleForm.value.gmtModitify
-      if (title == '新建应急演练计划发布') {
+      if (title == '新增应急演练计划发布') {
         if (!formEl) return;
         await formEl.validate((valid, fields) => {
           if (valid) {

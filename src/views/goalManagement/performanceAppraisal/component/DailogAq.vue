@@ -284,7 +284,7 @@ export default defineComponent({
 			if (!formEl) return;
 			await formEl.validate((valid, fields) => {
 				if (valid) {
-					if(titleT.value=='新建'){
+					if(titleT.value=='新增'){
 						delete form.value.id
 					}
 					dialogVisible.value = false;

@@ -24,7 +24,7 @@
 			<el-tabs v-model="ruleForm.searchParams.targetType" class="demo-tabs" @tab-click="handleClick">
 				<div class="btns">
 					<div>
-						<el-button type="primary" size="default" :icon="Plus" @click="openD('新建')">新建</el-button>
+						<el-button type="primary" size="default" :icon="Plus" @click="openD('新增')">新增</el-button>
 						<el-button type="danger" :disabled="danger" size="default" @click="onDeleteAll" :icon="Delete" plain>删除</el-button>
 					</div>
 					<div>
