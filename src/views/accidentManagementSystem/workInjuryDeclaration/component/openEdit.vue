@@ -46,8 +46,8 @@
           <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
             <el-form-item label="事故原因" prop="teamLevel">
               <el-select v-model="ruleForm.teamLevel" class="w100" placeholder="请选择">
-                <el-option label="人的不安全行为" value="admin"></el-option>
-                <el-option label="物的不安全状态" value="common"></el-option>
+                <el-option label="人的不安全行为" value="1"></el-option>
+                <el-option label="物的不安全状态" value="2"></el-option>
               </el-select>
             </el-form-item>
           </el-col>

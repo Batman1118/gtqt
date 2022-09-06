@@ -72,7 +72,7 @@ export default defineComponent({
 			pageSize: 10,
 			pageIndex: 1,
 			searchParams: {
-				caseTitle: '', 
+				caseTitle: '',
 			},
 		});
 		// 下方导航与表格

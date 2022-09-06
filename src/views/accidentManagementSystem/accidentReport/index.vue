@@ -56,8 +56,23 @@
             />
             <el-table-column prop="accidentName" label="事故名称" show-overflow-tooltip sortable></el-table-column>
             <el-table-column prop="deptName" label="事故部门" show-overflow-tooltip sortable></el-table-column>
-            <el-table-column prop="accidentType" label="事故类别" show-overflow-tooltip sortable></el-table-column>
-            <el-table-column prop="accidentGrade" label="事故等级" show-overflow-tooltip sortable></el-table-column>
+            <el-table-column label="事故类别" show-overflow-tooltip sortable>
+              <template #default="scope">
+              <span v-if="scope.row.accidentType==1">人员伤亡事故</span>
+              <span v-if="scope.row.accidentType==2">火灾爆炸事故</span>
+              <span v-if="scope.row.accidentType==3">危险品泄露事故</span>
+              <span v-if="scope.row.accidentType==4">设备事故</span>
+              <span v-if="scope.row.accidentType==5">工艺事故</span>
+              </template>
+            </el-table-column>
+            <el-table-column  label="事故等级" show-overflow-tooltip sortable>
+              <template #default="scope">
+              <span v-if="scope.row.accidentGrade==1">一级</span>
+              <span v-if="scope.row.accidentGrade==2">二级</span>
+              <span v-if="scope.row.accidentGrade==3">三级</span>
+              <span v-if="scope.row.accidentGrade==4">四级</span>
+              </template>
+            </el-table-column>
             <el-table-column prop="occurrencePlace" label="发生地点" show-overflow-tooltip sortable></el-table-column>
             <el-table-column prop="occurrenceTime" label="发生时间" show-overflow-tooltip sortable></el-table-column>
             <el-table-column label="操作" width="260" align="center" fixed="right">

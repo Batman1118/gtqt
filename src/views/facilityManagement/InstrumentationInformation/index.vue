@@ -155,6 +155,8 @@ export default defineComponent({
 		const resetForm = () => {
 			ruleForm.searchParams.qName = '';
 			ruleForm.searchParams.positionNum = '';
+			ruleForm.searchParams.equipmentTypeId = '';
+			listApiTree()
 			listApi();
 		};
 		const listApi = () => {

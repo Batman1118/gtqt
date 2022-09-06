@@ -58,7 +58,12 @@
 				<el-table-column prop="declareUserName" label="申报人名称" show-overflow-tooltip sortable></el-table-column>
 				<el-table-column prop="deptName" label="申报人部门" show-overflow-tooltip sortable></el-table-column>
 				<el-table-column prop="accidentName" label="事故名称" show-overflow-tooltip sortable></el-table-column>
-				<el-table-column prop="workInjuryType" label="工商类型" show-overflow-tooltip sortable></el-table-column>
+				<el-table-column  label="工伤类型" show-overflow-tooltip sortable>
+					<template #default="scope">
+                    <span v-if="scope.row.workInjuryType==1">轻微伤</span>
+					<span v-if="scope.row.workInjuryType==2">轻伤</span>
+					</template>
+				</el-table-column>
 				<el-table-column prop="declareDate" label="申报日期" show-overflow-tooltip sortable></el-table-column>
 				<el-table-column prop="visitHospital" label="就诊医院" show-overflow-tooltip sortable></el-table-column>
 				<el-table-column label="操作" width="260" align="center" fixed="right">
@@ -328,7 +333,7 @@ export default defineComponent({
 			total,
 			onMyAdd,
 			onSelectItem,
-			deletAll
+			deletAll,
 		};
 	},
 });

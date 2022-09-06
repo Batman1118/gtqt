@@ -47,8 +47,8 @@
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="工伤类型" prop="workInjuryType">
 							<el-select v-model="ruleForm.workInjuryType" :disabled="disabled" class="w100" placeholder="请选择">
-								<el-option label="轻微伤" value="轻微伤"></el-option>
-								<el-option label="轻伤" value="轻伤"></el-option>
+								<el-option label="轻微伤" value="1"></el-option>
+								<el-option label="轻伤" value="2"></el-option>
 							</el-select>
 						</el-form-item>
 					</el-col>
