@@ -1004,9 +1004,10 @@ export default {
                 display: flex;
                 justify-content: center;
                 align-items: flex-start;
-                overflow: hidden;
-                overflow-x: auto;
-                overflow-y: auto;
+                overflow: auto;
+
+                &::-webkit-scrollbar { width: 0; height: 0; color: transparent; }
+                &::scrollbar { width: 0; height: 0; color: transparent; }
             }
 
             .line-map {
