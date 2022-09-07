@@ -113,7 +113,11 @@
 		<el-dialog v-model="dialogAddRecord" title="新增" @close="closeAdd" @open="openAdd">
 			<el-form :model="addRecord" label-width="120px" ref="addRef" :rules="addRules">
 				<el-form-item label="作业证编号" prop="id">
-					<el-input v-model="addRecord.id"> </el-input>
+					<el-input v-model="addRecord.id">
+						<template #append>
+							<el-button :icon="Search" />
+						</template>
+					</el-input>
 				</el-form-item>
 				<el-form-item label="作业类型" prop="groupMembers">
 					<el-select v-model="addRecord.groupMembers">
@@ -157,7 +161,7 @@
 	import { Session } from '/@/utils/storage';
 	import { Edit, View, Plus, Delete, Refresh, Search, Download } from '@element-plus/icons-vue';
 	import { ElTable } from 'element-plus';
-	import { FormInstance, FormRules, ElMessage } from 'element-plus';
+	import type { FormInstance, FormRules } from 'element-plus'
 	import { teamManageApi } from '/@/api/systemManage/basicDateManage/personShiftManage/teamManage';
 
 	// 定义接口来定义对象的类型
@@ -446,6 +450,7 @@
 				Delete,
 				Refresh,
 				Plus,
+				Search,
 				handleChange,
 				searchRecord,
 				clearSearch,
