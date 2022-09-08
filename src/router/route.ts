@@ -119,5 +119,13 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         meta: {
             title: '预警预报'
         }
+    },
+    {
+        path: '/msgDetail',
+        name: 'msgDetail',
+        component: () => import('/@/views/riskWarningSys/warningBigScreen/indexs/msgDetail.vue'),
+        meta: {
+            title: 'spi报告详情'
+        }
     }
 ];
