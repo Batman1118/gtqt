@@ -101,6 +101,7 @@ import { NextLoading } from '/@/utils/loading';
 import { useRequestOldRoutes } from '/@/stores/requestOldRoutes';
 import { dynamicRoutes } from '/@/router/route';
 import Cookies from 'js-cookie';
+import {useRoutesList} from "/@/stores/routesList";
 
 export default defineComponent({
     name: 'layoutBreadcrumbUser',
@@ -110,6 +111,7 @@ export default defineComponent({
         const { proxy } = <any>getCurrentInstance();
         const router = useRouter();
         const stores = useUserInfo();
+        const routeList = storeToRefs(useRoutesList())
         const storesThemeConfig = useThemeConfig();
         const { userInfos } = storeToRefs(stores);
         const { themeConfig } = storeToRefs(storesThemeConfig);
@@ -261,7 +263,11 @@ export default defineComponent({
             }
         };
         const backToMenu = () => {
-            router.push({ path: 'newMenu' });
+            router.push({ path: 'newMenu' }).then(()=>{
+                debugger
+                routeList.routesList.value = []
+                console.log(routeList);
+            });
         };
         // 页面加载时
         onMounted(() => {
