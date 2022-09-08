@@ -5,7 +5,7 @@
 			<div class="main-card">
 				<el-row class="cardTop">
 					<el-col :span="12" class="mainCardBtn">
-						<el-button type="primary" size="default" @click="addReport">新建上报类型</el-button>
+						<el-button type="primary" size="default" @click="addReport">新增上报类型</el-button>
 					</el-col>
 				</el-row>
 				<el-table ref="multipleTableRef"
@@ -43,7 +43,7 @@
 			</div>
 		</div>
 		</div>
-		<el-dialog v-model="dialogAddForm" title="新建上报类型" @close="dialogColse">
+		<el-dialog v-model="dialogAddForm" title="新增上报类型" @close="dialogColse">
 			<el-form :model="reportForm" label-width="120px" ref="ruleFormRef" :rules="addRules">
 				<el-form-item label="上报数据类型" prop="type">
 					<el-select v-model="reportForm.type" placeholder="选择上报数据类型">

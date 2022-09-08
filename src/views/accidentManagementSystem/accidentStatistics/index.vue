@@ -3,22 +3,22 @@
         <el-card shadow="hover">
             <div class="system-user-search mb15">
                 <el-form ref="ruleFormRef" size="default" label-width="80px" :inline="true">
-                    <el-row :gutter="35">
-                        <el-col :xs="24" :sm="4" :md="4" :lg="4" :xl="4" class="mb20">
+                    <el-row >
+                        <el-col :span="5">
                             <el-form-item prop="telephone" label="选择年月">
-                                <el-radio-group v-model="params.type" class="w100">
+                                <el-radio-group v-model="params.type" style="width:100%">
                                     <el-radio :label="2">年</el-radio>
                                     <el-radio :label="1">月</el-radio>
                                 </el-radio-group>
                             </el-form-item>
                         </el-col>
-                        <el-col :xs="24" :sm="4" :md="4" :lg="4" :xl="4" class="mb20">
+                        <el-col :span="6">
                             <el-form-item v-if="params.type==2" prop="telephone" label="选择年">
                                 <el-date-picker
                                         v-model="params.year"
                                         :disabled="disabled"
                                         type="year"
-                                        class="w100"
+                                        style="width:100%"
                                         value-format="YYYY"
                                         placeholder="选择日期时间"
                                 />
@@ -29,12 +29,13 @@
                                         :disabled="disabled"
                                         type="month"
                                         class="w100"
+                                         style="width:100%"
                                         value-format="YYYY-MM"
                                         placeholder="选择日期时间"
                                 />
                             </el-form-item>
                         </el-col>
-                        <el-col :xs="24" :sm="8" :md="8" :lg="8" :xl="8" class="mb20">
+                        <el-col :span="3">
                             <el-button size="default" type="primary" class="ml10" @click="emergencySuppliesCount"> 查询</el-button>
                         </el-col>
                     </el-row>

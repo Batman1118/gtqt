@@ -112,9 +112,9 @@ export default defineComponent({
 			await formEl.validate((valid, fields) => {
 				if (valid) {
 					if (titles.value == '新建应急物资保养') {
-						isShowDialog.value = false;
 						delete ruleForm.value.suppliesName
 						delete ruleForm.value.userName
+						delete ruleForm.value.id
 						maintenanceEmergencyMaterialsApi()
 							.addMaintenanceEmergencyMaterials(ruleForm.value)
 							.then((res) => {
@@ -125,6 +125,7 @@ export default defineComponent({
 										type: 'success',
 									});
 									emit('myAdd', true);
+									isShowDialog.value = false;
 								} else {
 									ElMessage({
 										showClose: true,
@@ -135,7 +136,6 @@ export default defineComponent({
 								}
 							});
 					} else if (titles.value == '修改应急物资保养') {
-						isShowDialog.value = false;
 						delete ruleForm.value.suppliesName
 						delete ruleForm.value.userName
 						maintenanceEmergencyMaterialsApi()
@@ -148,6 +148,7 @@ export default defineComponent({
 										type: 'success',
 									});
 									emit('myAdd', true);
+									isShowDialog.value = false;
 								} else {
 									ElMessage({
 										showClose: true,
@@ -163,12 +164,13 @@ export default defineComponent({
 					console.log('error submit!', fields);
 				}
 			});
-			formEl.resetFields();
+
 		};
 		const resetForm = (formEl: FormInstance | undefined) => {
 			isShowDialog.value = false;
 			if (!formEl) return;
 			formEl.resetFields();
+			ruleForm.value.userList=[]
 		};
 		const rules = reactive<FormRules>({
 			nameTitle: [],

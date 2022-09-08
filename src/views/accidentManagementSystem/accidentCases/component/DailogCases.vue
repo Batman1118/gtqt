@@ -21,7 +21,7 @@
 					</el-form-item>
 				</el-col>
 				<el-col :xs="24" :sm="23" :md="23" :lg="23" :xl="23" class="mb20">
-					<el-form-item label="内容" size="default" prop="caseContent">
+					<el-form-item  label="内容" size="default" prop="caseContent">
 						<Wangeditor v-if="dialogVisible" style="width: 100%" :value="form.caseContent"
 									@change="changeCaseContent" showTop=""></Wangeditor>
 					</el-form-item>

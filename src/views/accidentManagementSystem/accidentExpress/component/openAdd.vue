@@ -367,6 +367,7 @@ export default defineComponent({
 										type: 'success',
 									});
 									emit('myAdd', true);
+									formEl.resetFields();
 								} else {
 									ElMessage({
 										showClose: true,
@@ -375,27 +376,12 @@ export default defineComponent({
 									});
 									emit('myAdd', true);
 								}
-								formEl.resetFields();
 							});
 					} else {
 						console.log('error submit!', fields);
 					}
 				});
-				formEl.resetFields();
 			}
-			ruleForm.value = {
-				accidentExpressId: '',
-				emergencyPrecautions: '',
-				accidentCausesPreliminaryAnalysis: '',
-				accidentBriefProcess: '',
-				casualties: '',
-				accidentCause: '',
-				occurrenceTime: '',
-				occurrencePlace: '',
-				accidentDepartmentId: '',
-				accidentName: '',
-				fileList: [],
-			};
 		};
 		const resetForm = (formEl: FormInstance | undefined) => {
 			isShowDialog.value = false;
