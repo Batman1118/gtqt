@@ -66,7 +66,6 @@ export function formatTwoStageRoutes(arr: any) {
 
 // 路由加载前
 router.beforeEach(async (to, from, next) => {
-    debugger
     if (to.path === '/intelligentLine') {
         next();
     } else {
