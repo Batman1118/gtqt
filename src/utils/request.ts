@@ -41,14 +41,16 @@ service.defaults.transformResponse = [
             // if(data.indexOf('http://') === -1){
             //     return data
             // }else{
-                return JSONbig.parse(data);
+        if(typeof JSON.parse(data) === 'object'){
+            return JSONbig.parse(data);
+        };
+
             // }
 
         } catch (err) {
             console.log(err);
             // 转换失败返回一个空对象
-            return {
-            };
+        return data
         }
     }
 ];
