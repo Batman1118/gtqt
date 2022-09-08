@@ -19,6 +19,18 @@ export function workApplyApi() {
             });
         },
 
+        // 导出打印接口
+        postPrinting: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/work/apply/printing`,
+                method: 'post',
+                data: data,
+                responseType: 'blob',
+                headers:{'Content-Type': 'application/json'}
+            });
+        },
+
+
         // 动火申请
         postFireApply: (data: object) => {
             return request({
