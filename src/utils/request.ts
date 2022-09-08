@@ -35,12 +35,16 @@ service.interceptors.request.use(
 service.defaults.transformResponse = [
     function (data) {
         try {
+            if(data.indexOf('PK')==-1){
+                return JSONbig.parse(data);
+            }else{
+                return data
+            }
             // 正常同通过return JSON.parse(data)对数据进行转换
             // 但是转化完成的数据可能超出安全数据长度
             // 因此我们定制使用第三包来转化
-            return JSONbig.parse(data);
+
         } catch (err) {
-            console.log(err);
             // 转换失败返回一个空对象
             return {
             };
