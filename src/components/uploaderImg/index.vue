@@ -51,7 +51,8 @@ export default defineComponent({
 		};
 
 		const handlePictureCardPreview: UploadProps['onPreview'] = (uploadFile) => {
-			dialogImageUrl.value = uploadFile.url!;
+			alert(1)
+			dialogImageUrl.value = uploadFile.url;
 			dialogVisible.value = true;
 		};
 

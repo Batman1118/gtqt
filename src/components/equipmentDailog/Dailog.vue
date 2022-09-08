@@ -654,7 +654,6 @@ export default defineComponent({
 						});
 				}
 			});
-			formEl.resetFields();
 			form.value.takecareDetailList = [];
 			form.value.testDetailList = [];
 			form.value.repaireDetailList = [];

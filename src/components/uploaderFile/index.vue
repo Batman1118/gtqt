@@ -61,8 +61,9 @@ export default defineComponent({
 		};
 
 		const handlePictureCardPreview: UploadProps['onPreview'] = (uploadFile) => {
+			console.log(uploadFile)
 			goalManagementApi()
-					.searchFile(uploadFile.fileName)
+					.searchFile(uploadFile.name)
 					.then((res) => {
 						window.open(res.data, "_blank");
 					})
@@ -104,8 +105,12 @@ export default defineComponent({
 			let form = new FormData();
 			form.append('file', param.file);
 			//组装文件名（传入后缀名）
+			console.log(param)
+			var fileNameList = param.file.name.split('.')
+			var typeFile = param.file.name.split('.')[fileNameList.length-1]
 			var fileName1 = getFileName(param.file.type.split('/')[1], 1);
-			var fileName2 = getFileName(param.file.type.split('/')[1], 2);
+			// var fileName2 = getFileName(param.file.type.split('/')[1], 2);
+			var fileName2 = '.'+typeFile;
 			goalManagementApi()
 				.beforeUploadFile(fileName1, fileName2)
 				.then((res) => {
