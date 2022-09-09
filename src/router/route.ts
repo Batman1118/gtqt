@@ -127,5 +127,13 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         meta: {
             title: 'spi报告详情'
         }
+    },
+    {
+        path: '/workReservation',
+        name: 'workReservation',
+        component: () => import('/@/views/specialWorkSystem/workPlan/workReservation/index.vue'),
+        meta: {
+            title: '作业预约'
+        }
     }
 ];
