@@ -87,7 +87,7 @@
 					<el-input :class="details.checkResultDesc == '异常' ? 'red': ''" v-model="details.checkResultDesc" readonly/>
 				</el-form-item>
 				<el-form-item label="现场图片" v-if="details.imagePaths && details.imagePaths.length>0">
-					<el-image v-for="item in details.imagePaths" style="width: 150px; height: 150px;margin-right: 50px;margin-bottom: 20px" :src="item" fit="cover" />
+					<el-image v-for="item in details.imagePaths" :preview-src-list="details.imagePaths" style="width: 150px; height: 150px;margin-right: 50px;margin-bottom: 20px" :src="item" fit="cover" />
 				</el-form-item>
 				<el-form-item label="描述">
 					<el-input v-model="details.info" type="textarea" readonly/>

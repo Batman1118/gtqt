@@ -97,7 +97,7 @@
 					<el-input v-model="details.warningTypeDesc" readonly/>
 				</el-form-item>
 				<el-form-item label="图片" v-if="details.imagePaths && details.imagePaths.length>0">
-					<el-image v-for="item in details.imagePaths" style="width: 150px; height: 150px;margin-right: 50px;margin-bottom: 20px" :src="item" fit="cover" />
+					<el-image v-for="item in details.imagePaths" :preview-src-list="details.imagePaths" style="width: 150px; height: 150px;margin-right: 50px;margin-bottom: 20px" :src="item" fit="cover" />
 				</el-form-item>
 				<el-form-item label="描述">
 					<el-input v-model="details.warningInfo" type="textarea" readonly/>
