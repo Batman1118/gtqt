@@ -49,7 +49,7 @@
 							ref="multipleTableRef"
 							:data="tableData"
 							style="width: 100%"
-							height="calc(100% - 48px)"
+							height="calc(100% - 100px)"
 							:header-cell-style="{background: '#fafafa'}"
 					>
 						<el-table-column type="index" label="序号" width="80"/>
