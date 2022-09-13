@@ -36,6 +36,15 @@ export function workAppointApi() {
                 method: 'post',
                 data: data
             });
+        },
+
+        //获取各部门各作业的数量
+        getAllRecords: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialWork/appointment/statistics`,
+                method: 'post',
+                data: data
+            });
         }
     };
 }
