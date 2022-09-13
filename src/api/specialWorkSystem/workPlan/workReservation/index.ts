@@ -5,7 +5,7 @@ export function workReserveApi() {
         // 分页获取列表
         getReserveListPage: (data: object) => {
             return request({
-                url: import.meta.env.VITE_API_URL + `/specialWork/appointment/listAll`,
+                url: import.meta.env.VITE_API_URL + `/specialWork/appointment/listByDep`,
                 method: 'post',
                 data: data
             });

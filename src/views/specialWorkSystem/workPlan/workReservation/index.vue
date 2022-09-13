@@ -37,16 +37,16 @@
 					>
 <!--						<el-table-column type="selection" width="55" />-->
 						<el-table-column type="index" label="序号" width="80" />
-						<el-table-column prop="applyDepName" label="申请部门"/>
-						<el-table-column prop="appointmentTime" label="预约时间"/>
-						<el-table-column prop="hotWork" label="动火作业"/>
-						<el-table-column prop="confinedSpaceOper" label="受限空间作业"/>
-						<el-table-column prop="liftingOper" label="吊装作业"/>
-						<el-table-column prop="groundBreakingOper" label="动土作业"/>
-						<el-table-column prop="openCircuitOper" label="断路作业"/>
-						<el-table-column prop="workAtHeight" label="高处作业" />
-						<el-table-column prop="temporaryPowerOper" label="临时用电作业"/>
-						<el-table-column prop="blindPlatePluggingOper" label="盲板抽堵作业"/>
+						<el-table-column prop="applyDepName" align="center" label="申请部门"/>
+						<el-table-column prop="appointmentTime" align="center" label="预约时间"/>
+						<el-table-column prop="hotWork" align="center" label="动火作业"/>
+						<el-table-column prop="confinedSpaceOper" align="center" label="受限空间作业"/>
+						<el-table-column prop="liftingOper" align="center" label="吊装作业"/>
+						<el-table-column prop="groundBreakingOper" align="center" label="动土作业"/>
+						<el-table-column prop="openCircuitOper" align="center" label="断路作业"/>
+						<el-table-column prop="workAtHeight" align="center" label="高处作业" />
+						<el-table-column prop="temporaryPowerOper" align="center" label="临时用电作业"/>
+						<el-table-column prop="blindPlatePluggingOper" align="center" label="盲板抽堵作业"/>
 						<el-table-column fixed="right" label="操作" align="center" width="250">
 							<template #default="scope">
 								<el-button link type="primary" size="small" :icon="View" @click="viewRecord(scope.row)">查看</el-button>
@@ -224,7 +224,7 @@
 	import type { FormInstance, FormRules, UploadProps, UploadUserFile } from 'element-plus'
 	import { workReserveApi } from '/@/api/specialWorkSystem/workPlan/workReservation';
 	import { teamManageApi } from '/@/api/systemManage/basicDateManage/personShiftManage/teamManage';
-	import {holidayGroupApi} from "/@/api/systemManage/basicDateManage/personShiftManage/holidayTimeGroup";
+
 	// 定义接口来定义对象的类型
 	interface stateType {
 		tableData: Array<any>;
