@@ -323,7 +323,8 @@ export default {
                     if (state.chosenIndex == null) {
                         await addRecord(data);
                     } else {
-                        (data.id = JSON.stringify(state.addRecord.id)), await editRecord(data);
+                        data.id = JSON.stringify(state.addRecord.id)
+                        await editRecord(data);
                     }
                     state.dialogAddRecord = false;
                 } else {
