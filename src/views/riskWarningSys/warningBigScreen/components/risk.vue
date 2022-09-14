@@ -392,7 +392,7 @@
 			position: absolute;
 			z-index: 999;
 			top: -20px;
-			right: 1.5rem;
+			right: 1.6rem;
 			width: 30%;
 			height: 20px;
 			margin-right: 0.8rem;
@@ -435,7 +435,7 @@
 			position: absolute;
 			z-index: 999;
 			top: -20px;
-			right: 1.5rem;
+			right: 1.6rem;
 			width: 30%;
 			height: 20px;
 			margin-right: 0.8rem;
