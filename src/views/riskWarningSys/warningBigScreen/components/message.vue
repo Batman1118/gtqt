@@ -22,6 +22,7 @@
 	import {useScreenTheme} from "/@/stores/screenTheme"
 
 	interface stateType {
+		config: object
 	}
 	export default defineComponent({
 		name: 'message',

@@ -264,7 +264,6 @@ export default defineComponent({
         };
         const backToMenu = () => {
             router.push({ path: 'newMenu' }).then(()=>{
-                debugger
                 routeList.routesList.value = []
                 console.log(routeList);
             });
