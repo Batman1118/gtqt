@@ -107,6 +107,7 @@
 					},
 				},
 			]
+
 			// 页面载入时执行方法
 			onMounted(() => {
 				getListByPage()
@@ -134,7 +135,7 @@
 					}else{
 						ElMessage({
 							type: 'warning',
-							message: '暂无数据'
+							message: '该时段暂无数据'
 						});
 					}
 				} else {
@@ -149,6 +150,7 @@
 				let dom = document.getElementById(chartName.value);
 				let myChart = echarts.init(dom);
 
+				type EChartsOption = echarts.EChartsOption
 				let option: EChartsOption;
 
 				option = {
