@@ -124,7 +124,6 @@ export default defineComponent({
 
 <style scoped lang="scss">
 .layout-navbars-breadcrumb {
-	flex: 1;
 	height: inherit;
 	display: flex;
 	align-items: center;
