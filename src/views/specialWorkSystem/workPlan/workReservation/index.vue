@@ -151,46 +151,63 @@
 							type="date"
 							format="YYYY-MM-DD" value-format="YYYY-MM-DD"
 							:disabled = isDisabled
+							placeholder="请选择预约时间段"
 					/>
 				</el-form-item>
 				<el-form-item label="动火作业" prop="hotWork">
 					<el-input
 							v-model="addRecord.hotWork"
+							type="number"
+							placeholder="预约数量（没有则为0）"
 					/>
 				</el-form-item>
 				<el-form-item label="受限空间作业" prop="confinedSpaceOper">
 					<el-input
 							v-model="addRecord.confinedSpaceOper"
+							type="number"
+							placeholder="预约数量（没有则为0）"
 					/>
 				</el-form-item>
 				<el-form-item label="吊装作业" prop="liftingOper">
 					<el-input
 							v-model="addRecord.liftingOper"
+							type="number"
+							placeholder="预约数量（没有则为0）"
 					/>
 				</el-form-item>
 				<el-form-item label="动土作业" prop="groundBreakingOper">
 					<el-input
 							v-model="addRecord.groundBreakingOper"
+							type="number"
+							placeholder="预约数量（没有则为0）"
 					/>
 				</el-form-item>
 				<el-form-item label="断路作业" prop="openCircuitOper">
 					<el-input
 							v-model="addRecord.openCircuitOper"
+							type="number"
+							placeholder="预约数量（没有则为0）"
 					/>
 				</el-form-item>
 				<el-form-item label="高处作业" prop="workAtHeight">
 					<el-input
 							v-model="addRecord.workAtHeight"
+							type="number"
+							placeholder="预约数量（没有则为0）"
 					/>
 				</el-form-item>
 				<el-form-item label="临时用电作业" prop="temporaryPowerOper">
 					<el-input
 							v-model="addRecord.temporaryPowerOper"
+							type="number"
+							placeholder="预约数量（没有则为0）"
 					/>
 				</el-form-item>
 				<el-form-item label="盲板抽堵作业" prop="blindPlatePluggingOper">
 					<el-input
 							v-model="addRecord.blindPlatePluggingOper"
+							type="number"
+							placeholder="预约数量（没有则为0）"
 					/>
 				</el-form-item>
 			</el-form>
