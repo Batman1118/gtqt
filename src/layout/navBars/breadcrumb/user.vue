@@ -312,6 +312,16 @@ export default defineComponent({
                 padding-left: 10px
             }
         }
+        .backBtn {
+            font-size: 16px;
+            cursor: pointer;
+            margin-right: 20px;
+
+            &:hover {
+                color: #409eff;
+                font-weight: bolder;
+            }
+        }
     }
     @media screen and (min-width: 1200px) and (max-width: 1400px) {
         .logo{
@@ -325,6 +335,16 @@ export default defineComponent({
                 font-weight: bolder;
                 border-left: 2px solid #409eff;
                 padding-left: 10px
+            }
+        }
+        .backBtn {
+            font-size: 14px;
+            cursor: pointer;
+            margin-right: 20px;
+
+            &:hover {
+                color: #409eff;
+                font-weight: bolder;
             }
         }
     }
@@ -341,6 +361,16 @@ export default defineComponent({
                 font-weight: bolder;
                 border-left: 2px solid #409eff;
                 padding-left: 10px
+            }
+        }
+        .backBtn {
+            font-size: 12px;
+            cursor: pointer;
+            margin-right: 20px;
+
+            &:hover {
+                color: #409eff;
+                font-weight: bolder;
             }
         }
     }
@@ -395,16 +425,6 @@ export default defineComponent({
         }
         ::v-deep(.el-badge__content.is-fixed) {
             top: 12px;
-        }
-        .backBtn {
-            font-size: 16px;
-            cursor: pointer;
-            margin-right: 20px;
-
-            &:hover {
-                color: #409eff;
-                font-weight: bolder;
-            }
         }
     }
 </style>
