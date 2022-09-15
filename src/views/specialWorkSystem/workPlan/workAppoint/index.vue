@@ -369,7 +369,7 @@
 				if (res.data.code === '200') {
 					ElMessage({
 						type: 'success',
-						message: res.data.msg
+						message: '添加成功！'
 					});
 					getListByPage();
 				} else {
@@ -386,7 +386,7 @@
 				if (res.data.code === '200') {
 					ElMessage({
 						type: 'success',
-						message: res.data.msg
+						message: '修改成功！'
 					});
 					getListByPage();
 				} else {
@@ -463,7 +463,7 @@
 				if (res.data.code === '200') {
 					ElMessage({
 						type: 'success',
-						message: res.data.msg
+						message: '删除成功！'
 					});
 					getListByPage();
 				} else {

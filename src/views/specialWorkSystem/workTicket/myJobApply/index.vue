@@ -437,7 +437,7 @@ export default defineComponent({
             if (res.data.code === '200') {
                 ElMessage({
                     type: 'success',
-                    message: res.data.msg
+                    message: '删除成功！'
                 });
                 getListByPage();
             } else {
@@ -453,7 +453,7 @@ export default defineComponent({
             state.deleteDialog = false;
         };
 
-        // 导出
+        // 导出图表
         const downLoadBtn = (row:any) =>{
             state.downLoadId = row.workApplyId;
             state.downLoadName = row.workTypeDesc + row.workPermitNo
