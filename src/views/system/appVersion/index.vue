@@ -85,8 +85,8 @@
                     <el-input v-model="addRecord.fileName"> </el-input>
                 </el-form-item>
                 <el-form-item label="上传文件" prop="link">
-                    <el-upload accept=".apk" :on-exceed="showTip" :on-preview="handlePictureCardPreview" :limit='fileLimit' v-model:file-list="fileList" :http-request="upload" :action="uploadUrl" list-type="picture-card" :on-remove="handleRemove" :before-remove="beforeRemove" :before-upload="getUploadUrl">
-                        <el-icon><Plus /></el-icon>
+                    <el-upload accept=".apk" :on-exceed="showTip" :on-preview="handlePictureCardPreview" :limit='fileLimit' v-model:file-list="fileList" :http-request="upload" :action="uploadUrl" :on-remove="handleRemove" :before-remove="beforeRemove" :before-upload="getUploadUrl">
+                        <el-button type="primary" plain>选择文件</el-button>
                         <template #tip>
                             <div class="el-upload__tip">上传新版APP</div>
                         </template>
