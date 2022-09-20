@@ -2,7 +2,7 @@
     <div class="system-menu-container">
         <el-card shadow="hover">
             <div class="system-menu-search mb15">
-                <el-select size="default" v-model="projectId" placeholder="请选择项目名称" style="max-width: 180px" @change="getMenuList()">
+                <el-select size="default" v-model="projectId" placeholder="请选择项目名称" style="min-width: 350px" @change="getMenuList()">
                     <el-option v-for="item in projectList" :key="item.key" :value="item.id" :label="item.name"> </el-option>
                 </el-select>
                 <el-button size="default" type="primary" class="ml10" @click="getMenuList">
@@ -92,16 +92,16 @@ export default defineComponent({
             menuTableData: [],
             projectList: [
                 { id: '1', name: '安全基础信息系统', key: 0 },
-                { id: '2', name: '双重预防系统', key: 1 },
-                { id: '3', name: '特殊作业系统', key: 2 },
-                { id: '4', name: '智能巡检系统', key: 3 },
-                { id: '5', name: '安全风险综合预警预报平台', key: 4 },
+                { id: '2', name: '智能安全双重预防系统', key: 1 },
+                { id: '3', name: '智能安全特殊作业系统', key: 2 },
+                { id: '4', name: '智能安全巡检系统', key: 3 },
+                { id: '5', name: '智能安全风险综合预警预报平台', key: 4 },
                 { id: '6', name: '应急管理系统', key: 5 },
-                { id: '7', name: '目标责任管理系统', key: 6 },
-                { id: '8', name: '事故管理系统', key: 7 },
+                { id: '7', name: '安全目标责任管理系统', key: 6 },
+                { id: '8', name: '安全事故管理系统', key: 7 },
                 { id: '9', name: '设备综合管控系统', key: 8 },
                 { id: '10', name: '安全知识图谱系统', key: 9 },
-                { id: '11', name: '危险化学品全生命周期安全', key: 10 }
+                { id: '11', name: '智能安全危险化学品全生命周期管控系统', key: 10 }
             ]
         });
         // // 获取 vuex 中的路由

@@ -166,7 +166,7 @@ interface stateType {
 }
 
 export default {
-    name: 'workingHours',
+    name: 'holidayTime',
     components: {},
     setup() {
         const userInfo = useUserInfo();
@@ -377,7 +377,7 @@ export default {
             if (res.data.code === '200') {
                 ElMessage({
                     type: 'success',
-                    message: res.data.msg
+                    message: '添加成功！'
                 });
                 getListByPage();
             } else {
@@ -392,8 +392,6 @@ export default {
         const editRecordBtn = (index, row) => {
             state.dialogAddRecord = true;
             state.chosenIndex = index;
-            console.log(row, '编辑时的row');
-            console.log(state.tableData, '编辑时的tableData');
             state.addRecord = JSON.parse(JSON.stringify(row));
             state.addRecord.ruleNumber = row.ruleNumber.split(',').map((i) => {
                 return Number(i);
@@ -406,7 +404,7 @@ export default {
             if (res.data.code === '200') {
                 ElMessage({
                     type: 'success',
-                    message: res.data.msg
+                    message: '修改成功！'
                 });
                 getListByPage();
             } else {
@@ -466,7 +464,7 @@ export default {
             if (res.data.code === '200') {
                 ElMessage({
                     type: 'success',
-                    message: res.data.msg
+                    message: '删除成功！'
                 });
                 getListByPage();
             } else {
@@ -505,7 +503,7 @@ export default {
                 state.deleteSetDialog = false;
                 ElMessage({
                     type: 'success',
-                    message: res.data.msg
+                    message: '删除成功！'
                 });
                 getListByPage();
             } else {

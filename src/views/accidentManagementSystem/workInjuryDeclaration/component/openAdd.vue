@@ -530,10 +530,10 @@ export default defineComponent({
 .textarea {
 	height: 168px !important;
 }
-.textarea ::v-deep .el-textarea__inner {
+.textarea ::v-deep(.el-textarea__inner) {
 	height: 168px !important;
 }
-::v-deep .el-table__cell {
+::v-deep(.el-table__cell) {
 	font-weight: 400;
 }
 .el-divider--horizontal {

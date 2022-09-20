@@ -418,7 +418,7 @@ export default defineComponent({
             if (res.data.code === '200') {
                 ElMessage({
                     type: 'success',
-                    message: res.data.msg
+                    message: '取消成功！'
                 });
                 getListByPage();
             } else {

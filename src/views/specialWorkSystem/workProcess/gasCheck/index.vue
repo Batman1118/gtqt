@@ -325,7 +325,7 @@
 				if (res.data.code === '200') {
 					ElMessage({
 						type: 'success',
-						message: res.data.msg
+						message: '添加成功！'
 					});
 					getListByPage();
 				} else {
