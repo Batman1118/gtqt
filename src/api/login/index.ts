@@ -21,6 +21,14 @@ export function useLoginApi() {
                 url: import.meta.env.VITE_API_URL + '/auth/logout',
                 method: 'post'
             });
-        }
+        },
+        // 更改密码
+        changeCode: (params: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + '/account/pwd/forget',
+                method: 'post',
+                data: params
+            });
+        },
     };
 }
