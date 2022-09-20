@@ -317,9 +317,10 @@ export default {
 
         const addRef = ref<FormInstance>();
         const addRules = reactive<FormRules>({
-            groupName: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
-            department: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
-            groupMembers: [{ required: true, message: '该内容不能为空', trigger: 'blur' }]
+            fileType: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+            fileName: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+            link: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+            version: [{ required: true, message: '该内容不能为空', trigger: 'blur' }]
         });
 
         // 页面载入时执行方法

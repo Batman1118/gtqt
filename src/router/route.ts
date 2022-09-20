@@ -129,11 +129,11 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         }
     },
     {
-        path: '/workReservation',
-        name: 'workReservation',
-        component: () => import('/@/views/specialWorkSystem/workPlan/workReservation/index.vue'),
+        path: '/material',
+        name: 'material',
+        component: () => import('/@/views/specialWorkSystem/foundationSet/material/index.vue'),
         meta: {
-            title: '作业预约'
+            title: '作业物资'
         }
     }
 ];
