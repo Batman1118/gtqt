@@ -13,7 +13,7 @@ export const dynamicRoutes: Array<RouteRecordRaw> = [
             {
                 path: '/home',
                 name: 'home',
-                component: () => import('/@/views/home/index.vue'),
+                component: () => import('/@/views/newHome/index.vue'),
                 meta: {
                     title: '首页',
                     isLink: '',
