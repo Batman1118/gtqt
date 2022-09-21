@@ -47,13 +47,13 @@
 						<el-table-column prop="workAtHeight" align="center" label="高处作业" />
 						<el-table-column prop="temporaryPowerOper" align="center" label="临时用电作业"/>
 						<el-table-column prop="blindPlatePluggingOper" align="center" label="盲板抽堵作业"/>
-<!--						<el-table-column fixed="right" label="操作" align="center" width="250">-->
-<!--							<template #default="scope">-->
-<!--								<el-button link type="primary" size="small" :icon="View" @click="viewRecord(scope.row)">查看</el-button>-->
+						<el-table-column fixed="right" label="操作" align="center" width="250">
+							<template #default="scope">
+								<el-button link type="primary" size="small" :icon="View" @click="viewRecord(scope.row)">查看</el-button>
 <!--								<el-button link type="primary" size="small" :icon="Edit" @click="editRecordBtn(scope.$index, scope.row)">修改</el-button>-->
 <!--								<el-button link type="danger" size="small" :icon="Delete" @click="deleteRecordBtn(scope.row)">删除</el-button>-->
-<!--							</template>-->
-<!--						</el-table-column>-->
+							</template>
+						</el-table-column>
 					</el-table>
 					<div class="pageBtn">
 						<el-pagination
