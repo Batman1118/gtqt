@@ -97,6 +97,14 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         }
     },
     {
+        path: '/material',
+        name: 'material',
+        component: () => import('/@/views/specialWorkSystem/foundationSet/material/index.vue'),
+        meta: {
+            title: '物资管理'
+        }
+    },
+    {
         path: '/msgDetail',
         name: 'msgDetail',
         component: () => import('/@/views/riskWarningSys/warningBigScreen/indexs/msgDetail.vue'),
