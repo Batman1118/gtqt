@@ -113,7 +113,7 @@
                     <el-upload :on-exceed="showTip" :on-preview="handlePictureCardPreview" :limit='fileLimit' v-model:file-list="fileList" :http-request="upload" :action="uploadUrl" :on-remove="handleRemove" :before-remove="beforeRemove" :before-upload="getUploadUrl">
                         <el-button type="primary" plain>选择文件</el-button>
                         <template #tip>
-                            <div class="el-upload__tip">上传新版APP</div>
+                            <div class="el-upload__tip">上传APP源文件</div>
                         </template>
                     </el-upload>
                 </el-form-item>
@@ -121,7 +121,7 @@
                     <el-upload :on-exceed="showTip" :on-preview="handlePictureCardPreview" :limit='fileLimit' v-model:file-list="fileList" :http-request="upload" :action="uploadUrl" :on-remove="handleRemove" :before-remove="beforeRemove" :before-upload="getUploadUrl">
                         <el-button type="primary" plain>选择文件</el-button>
                         <template #tip>
-                            <div class="el-upload__tip">上传新版APP(不上传则默认使用当前版本)</div>
+                            <div class="el-upload__tip">上传新版APP源文件(不上传则默认使用原版本)</div>
                         </template>
                     </el-upload>
                 </el-form-item>
