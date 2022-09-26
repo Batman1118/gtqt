@@ -11,6 +11,15 @@ export function workApplyApi() {
             });
         },
 
+        // 所有记录列表
+        getApplyList: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/work/apply/all/page/list`,
+                method: 'post',
+                data: data
+            });
+        },
+
         // 分页获取申请列表
         getAllUsers: () => {
             return request({
