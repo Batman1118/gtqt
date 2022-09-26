@@ -27,7 +27,7 @@
                         <el-input v-model="searchName"/>
                     </div>
                 </el-col>
-                <el-button style="margin-left: 20px" type="primary" @click="searchRecord">查询</el-button>
+                <el-button type="primary" @click="searchRecord">查询</el-button>
                 <el-button plain @click="clearSearch">重置</el-button>
             </el-row>
             <div class="homeCard">
@@ -72,7 +72,7 @@
                     <el-input v-model="details.appTypeDesc" readonly />
                 </el-form-item>
                 <el-form-item label="app名称">
-                    <el-input v-model="details.name" readonly />
+                    <el-input v-model="details.name" readonly/>
                 </el-form-item>
                 <el-form-item label="文件链接">
                     <el-input v-model="details.objectUrl" type="textarea" autosize readonly />
@@ -129,7 +129,7 @@
                     <el-input v-model="addRecord.customVersion"> </el-input>
                 </el-form-item>
                 <el-form-item label="备注" prop="info">
-                    <el-input v-model="addRecord.info" type="textarea"> </el-input>
+                    <el-input v-model="addRecord.info" type="textarea" :rows="2" autosize> </el-input>
                 </el-form-item>
                 <el-form-item>
                     <el-button type="warning" @click="dialogAddRecord = false" size="default" plain>取消</el-button>
@@ -204,7 +204,6 @@ export default {
     setup() {
         const userInfo = useUserInfo();
         const { userInfos } = storeToRefs(userInfo);
-
         const state = reactive<stateType>({
             pageIndex: 1,
             pageSize: 10,
@@ -231,7 +230,13 @@ export default {
             dialogAddRecord: false,
             deleteDialog: false,
             deleteSetDialog: false,
-            addRecord: {},
+            addRecord: {
+                appType: 1,
+                name: '',
+                objectName: '',
+                info: '',
+                customVersion: ''
+            },
             details: {},
             deleteId: null,
             deleteArr: [],
@@ -291,7 +296,6 @@ export default {
                 });
             }
         };
-
 
         // const handleChange = async (value) => {
         //     state.addRecord.depId = value;
@@ -544,7 +548,13 @@ export default {
         };
 
         const closeAdd = () => {
-            state.addRecord = {};
+            state.addRecord = {
+                appType: 1,
+                name: '',
+                objectName: '',
+                info: '',
+                customVersion: ''
+            }
             state.uploadUrl = ''
             state.fileList = []
             state.chosenIndex = null;
