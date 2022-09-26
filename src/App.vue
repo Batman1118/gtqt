@@ -1,9 +1,9 @@
 <template>
-    <!--    <transition name="fade" mode="out-in">-->
-    <!--        <keep-alive :exclude="excludeList">-->
-    <!--            <router-view v-if="!$route.meta.iskeepAlive" :key="$route.id"></router-view>-->
-    <!--        </keep-alive>-->
-    <!--    </transition>-->
+<!--        <transition name="fade" mode="out-in">-->
+<!--            <keep-alive :exclude="excludeList">-->
+<!--                <router-view v-if="!$route.meta.iskeepAlive" :key="$route.path"></router-view>-->
+<!--            </keep-alive>-->
+<!--        </transition>-->
     <!--    <router-view v-if="!$route.meta.iskeepAlive" v-slot="{ Component }">-->
     <!--        <transition name="fade" mode="in-out">-->
     <!--            <keep-alive :exclude="excludeList" :include="includeList">-->

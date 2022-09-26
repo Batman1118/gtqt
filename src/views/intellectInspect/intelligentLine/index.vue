@@ -151,6 +151,7 @@ export default {
                     alert('您的浏览器不支持socket');
                 } else {
                     // 实例化socket
+                    debugger
                     let uid =  userInfos.value.uid.toString()
                     var url = state.path + uid + '*' + id;
                     console.log(url,'url',uid,'uid')
@@ -186,6 +187,7 @@ export default {
 
         // 接口获取数据
         const getLine = async (id:string) => {
+            debugger
             let res = await lineApi().getLine({ id: id });
             if (res.data.code === '200') {
                 userInfos.value.dataList = res.data.data;

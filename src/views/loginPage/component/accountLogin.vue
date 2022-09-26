@@ -125,7 +125,7 @@ export default defineComponent({
 
         const hasUserCodeOrPassword =()=> {
             if (localStorage.getItem('userCode') && localStorage.getItem('userPassword')) {
-                state.ruleForm.username = localStorage.getItem('userCode')
+                state.ruleForm.username = localStorage.getItem('userCode') as string
                 state.ruleForm.password = Base64.decode(localStorage.getItem('userPassword'))//解密
                 state.saveCode = true
             }
