@@ -92,6 +92,9 @@
                                     <div class="text">
                                         审批类型：<span>{{ item.typeDesc }}</span>
                                     </div>
+                                    <div class="text" v-if="item.auditTypeDesc">
+                                        审批类型：<span>{{ item.auditTypeDesc }}</span>
+                                    </div>
                                     <div class="text" v-show="item.startApprovalTime != null">
                                         开始时间：<span>{{ item.startApprovalTime }}</span>
                                     </div>
