@@ -135,13 +135,13 @@
 						<el-form label-width="150px" label-position="top">
 							<div v-if="item.mustList.length>0" style="width: 100%;border-bottom: 1px solid #ccc;padding-bottom: 6px;margin-bottom: 10px;font-weight: bolder">必选</div>
 							<el-form-item v-if="item.mustList.length>0" class="tab-i" v-for="(i,x) in item.mustList" :key="x" :label="item.mustList[x].materialName + '：'" prop="defaultVal" :rules="[{ type: 'defaultVal', required: true, message: '该内容不能为空', trigger: 'blur'}]">
-								<el-input size="default" type="number" v-model="item.mustList[x].value" placeholder="请输入配置数量，空值默认为0">
+								<el-input size="default" type="number" v-model="item.mustList[x].value" @change="(val)=>toZero(val,index,'mustList',x)" placeholder="请输入配置数量，空值默认为0">
 									<template #append>{{'库存：' + item.mustList[x].stock}}</template>
 								</el-input>
 							</el-form-item>
 							<div v-if="item.unList.length>0" style="width: 100%;border-bottom: 1px solid #ccc;padding-bottom: 6px;margin-bottom: 10px;font-weight: bolder">其他</div>
 							<el-form-item v-if="item.unList.length>0" class="tab-i" v-for="(i,x) in item.unList" :key="x" :label="item.unList[x].materialName + '：'">
-								<el-input size="default" type="number" v-model="item.unList[x].value" placeholder="请输入配置数量，空值默认为0">
+								<el-input size="default" type="number" v-model="item.unList[x].value" @change="(val)=>toZero(val,index,'unList',x)" placeholder="请输入配置数量，空值默认为0">
 									<template #append>{{'库存：' + item.unList[x].stock}}</template>
 								</el-input>
 							</el-form-item>
@@ -313,6 +313,11 @@
 				"workDetail.gbMethod": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				"workDetail.gbPath": [{ required: true, message: '该内容不能为空', trigger: 'blur' }]
 			});
+			const toZero = (value: string | number,index: number,name: string,x:number) =>{
+				if(!value){
+					state.materialList[index][name][x].value = 0
+				}
+			}
 			const submitForm = async (formEl: FormInstance | undefined) => {
 				if (!formEl) return
 				await formEl.validate(async (valid, fields) => {
@@ -570,6 +575,7 @@
 				Plus,
 				ruleFormRef,
 				applyRules,
+				toZero,
 				getMaList,
 				conFirmDevices,
 				closeMaterial,

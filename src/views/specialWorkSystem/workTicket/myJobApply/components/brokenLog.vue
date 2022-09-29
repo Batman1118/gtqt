@@ -40,6 +40,18 @@
 			<el-form-item label="图片">
 				<el-image v-for="item in details.workDetail.bcPath" :preview-src-list="details.workDetail.bcPath" style="width: 150px; height: 150px;margin-right: 50px;margin-bottom: 20px" :src="item" fit="cover" />
 			</el-form-item>
+			<el-form-item label="关联物资">
+				<el-table :data="details.workMaterial" style="width: 100%" border>
+					<el-table-column prop="materialTypeName" label="物资类型" align="center"/>
+					<el-table-column prop="materialName" label="物资名称" align="center"/>
+					<el-table-column prop="consumables" label="是否耗材" align="center">
+						<template #default="scope">
+							{{scope.row.consumables?'耗材':'非耗材'}}
+						</template>
+					</el-table-column>
+					<el-table-column prop="defaultVal" label="配置数量" align="center"/>
+				</el-table>
+			</el-form-item>
 			<el-form-item label="期望开始时间">
 				<el-input v-model="details.expStartTime" readonly />
 			</el-form-item>
