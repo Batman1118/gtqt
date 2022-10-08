@@ -917,8 +917,8 @@ export default defineComponent({
                     border: 2px solid rgba(255,255,255,0.8);
 
                     .iconImg{
-                        animation: upDown 0.3s 1 cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-                        filter: drop-shadow(0 3px 6px rgba(20, 97, 234, 0.3));
+                        animation: upDown 0.3s 1 ease-in-out forwards;
+                        filter: drop-shadow(0 3px 8px rgba(20, 97, 234, 0.3));
                     }
                     .itemTit1{
                         text-shadow: 0 3px 8px rgba(20, 97, 234, .1);
