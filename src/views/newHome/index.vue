@@ -918,7 +918,7 @@ export default defineComponent({
 
                     .iconImg{
                         animation: upDown 0.3s 1 ease-in-out forwards;
-                        filter: drop-shadow(0 0 8px rgba(20, 97, 234, 0.4));
+                        filter: drop-shadow(0 0 12px rgba(20, 97, 234, 0.4));
                     }
                 }
             }
