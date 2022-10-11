@@ -110,7 +110,7 @@ import { reactive, toRefs, ref } from 'vue';
 import { ElMessage } from 'element-plus/es';
 import { approveRuleApi } from '/@/api/specialWorkSystem/approveRule';
 import { Edit, View, Plus, Delete, Refresh, Search, Download } from '@element-plus/icons-vue';
-import approveLevelDialog from '/@/views/specialWorkSystem/workFlow/approveRule/components/approveLevelDialog.vue';
+import approveLevelDialog from '/@/views/specialWorkSystem/flow/ruleofApp/components/approveLevelDialog.vue';
 interface dataState {
     title: string;
     pointTitle: string;

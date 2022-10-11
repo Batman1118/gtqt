@@ -155,7 +155,7 @@
 	}
 
 	export default {
-		name: 'alertRecord',
+		name: 'alerts',
 		components: {},
 		setup() {
 			const userInfo = useUserInfo();

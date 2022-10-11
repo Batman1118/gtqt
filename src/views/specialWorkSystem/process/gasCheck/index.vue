@@ -209,7 +209,7 @@
 	export default {
 		name: 'gasCheck',
 		components: {
-			permitNo: defineAsyncComponent(() => import('/@/views/specialWorkSystem/workProcess/components/dialogPermitNo.vue'))
+			permitNo: defineAsyncComponent(() => import('/@/views/specialWorkSystem/process/components/dialogPermitNo.vue'))
 		},
 		setup() {
 			const userInfo = useUserInfo();

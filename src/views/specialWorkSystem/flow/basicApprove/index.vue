@@ -3,27 +3,17 @@
         <div style="height: 100%">
             <el-row class="homeCard">
                 <div class="basic-line">
-                    <span>规则名称：</span>
-                    <el-input v-model="tableData.params.searchParams.ruleName" class="input-box" placeholder="规则名称"> </el-input>
-                </div>
-                <div class="basic-line">
-                    <span>部门：</span>
-                    <el-cascader placeholder="部门名称" :options="departmentList" :props="{ emitPath: false, checkStrictly: true, value: 'depId', label: 'depName' }" clearable filterable class="input-box" v-model="tableData.params.searchParams.depId"> </el-cascader>
-                </div>
-                <div class="basic-line">
-                    <span>作业类型：</span>
-                    <el-select v-model="tableData.params.searchParams.workType" clearable filterable class="input-box" placeholder="作业类型">
-                        <el-option v-for="item in workTypeList" :key="item.id" :label="item.name" :value="item.id"></el-option>
+                    <span>标准类型：</span>
+                    <el-select v-model="tableData.params.searchParams.ruleStandType" clearable filterable class="input-box" placeholder="标准类型">
+                        <el-option v-for="item in ruleStandTypeList" :key="item.id" :label="item.name" :value="item.id"></el-option>
                     </el-select>
                 </div>
                 <div class="basic-line">
-                    <span>作业等级：</span>
-                    <el-select v-model="tableData.params.searchParams.workLevel" clearable filterable class="input-box" placeholder="作业等级">
-                        <el-option v-for="item in workLevelList" :key="item.id" :label="item.name" :value="item.id"></el-option>
-                    </el-select>
+                    <span>标题：</span>
+                    <el-input v-model.trim="tableData.params.searchParams.title" clearable filterable class="input-box" placeholder="标题"> </el-input>
                 </div>
                 <div style="padding-bottom: 10px">
-                    <el-button type="primary" @click="getApproveRule">查询</el-button>
+                    <el-button type="primary" @click="getInspectionTask">查询</el-button>
                     <el-button plain @click="reset">重置</el-button>
                 </div>
             </el-row>
@@ -31,47 +21,61 @@
                 <div class="main-card">
                     <el-row class="cardTop">
                         <el-col :span="12" class="mainCardBtn">
-                            <el-button type="primary" :icon="Plus" size="default" @click="openApproveRuleDialog('新增', {})">新增</el-button>
-                            <el-button type="danger" :icon="Delete" size="default" @click="deleteMoreApproveRule" plain>批量删除</el-button>
+                            <el-button type="primary" :icon="Plus" size="default" @click="openApproveBasicDialog('新增', {})">新增</el-button>
+                            <el-button type="danger" :icon="Delete" size="default" @click="deleteMoreApproveBasic" plain>批量删除</el-button>
                         </el-col>
                         <el-button type="primary" :icon="Refresh" size="default" />
                     </el-row>
-                    <el-table ref="multipleTableRef" :data="tableData.approveRuleData" style="width: 100%" height="calc(100% - 100px)" :header-cell-style="{ background: '#fafafa' }" @selection-change="handleSelectionChange">
+                    <el-table ref="multipleTableRef" :data="tableData.approveBasicData" style="width: 100%" height="calc(100% - 100px)" :header-cell-style="{ background: '#fafafa' }" @selection-change="handleSelectionChange">
                         <el-table-column type="selection" width="55" />
-                        <el-table-column property="ruleName" label="任务名称" />
-                        <el-table-column property="workType" label="作业类型">
+                        <el-table-column property="title" label="标题" />
+                        <el-table-column property="ruleStandType" label="标准类型">
                             <template #default="scope">
                                 <span>
-                                    {{ parseNumber(scope.row.workType, '作业类型') }}
+                                    {{ parseNumber(scope.row.ruleStandType, '标准类型') }}
                                 </span>
                             </template>
                         </el-table-column>
-                        <el-table-column property="workLevel" label="作业等级">
+                        <el-table-column property="minVal" label="最低值">
                             <template #default="scope">
                                 <span>
-                                    {{ parseNumber(scope.row.workLevel, '作业等级') }}
+                                    {{ parseNumber(scope.row.minValMatchPattern, '最低值') }}
+                                </span>
+                                <span>
+                                    {{ scope.row.minVal }}
                                 </span>
                             </template>
                         </el-table-column>
+                        <el-table-column property="maxVal" label="最高值">
+                            <template #default="scope">
+                                <span>
+                                    {{ parseNumber(scope.row.maxValMatchPattern, '最高值') }}
+                                </span>
+                                <span>
+                                    {{ scope.row.maxVal }}
+                                </span>
+                            </template>
+                        </el-table-column>
+                        <el-table-column property="info" label="描述" />
                         <el-table-column prop="createUname" label="创建人" show-overflow-tooltip></el-table-column>
                         <el-table-column prop="gmtCreate" label="创建时间" show-overflow-tooltip></el-table-column>
                         <el-table-column prop="modifiedUname" label="最后修改人" show-overflow-tooltip></el-table-column>
                         <el-table-column prop="gmtModified" label="最后修改时间" show-overflow-tooltip></el-table-column>
+                        <el-table-column property="status" label="状态" width="60" />
                         <el-table-column fixed="right" label="操作" align="center" width="300">
                             <template #default="scope">
-                                <el-button link type="primary" size="small" :icon="View" @click="openApproveRuleDialog('查看', scope.row)">查看</el-button>
-                                <el-button link type="primary" size="small" :icon="Edit" @click="openApproveRuleDialog('修改', scope.row)">修改</el-button>
-                                <el-button link type="primary" style="color: red" size="small" :icon="Delete" @click="deleteApproveRule(scope.row)">删除</el-button>
+                                <el-button link type="primary" size="small" :icon="View" @click="openApproveBasicDialog('查看', scope.row)">查看</el-button>
+                                <el-button link type="primary" size="small" :icon="Edit" @click="openApproveBasicDialog('修改', scope.row)">修改</el-button>
+                                <el-button link type="danger" size="small" :icon="Delete" @click="deleteApproveBasic(scope.row)">删除</el-button>
                             </template>
                         </el-table-column>
                     </el-table>
-                    <div class="pageBtn">
-                        <el-pagination @size-change="onHandleSizeChange" @current-change="onHandleCurrentChange" :pager-count="5" :page-sizes="[10, 20, 30]" v-model:current-page="tableData.params.pageIndex" background v-model:page-size="tableData.params.pageSize" layout="total, sizes, prev, pager, next, jumper" :total="tableData.total" class="page-position"> </el-pagination>
-                    </div>
+                    <br />
+                    <el-pagination @size-change="onHandleSizeChange" @current-change="onHandleCurrentChange" :pager-count="5" :page-sizes="[10, 20, 30]" v-model:current-page="tableData.params.pageIndex" background v-model:page-size="tableData.params.pageSize" layout="total, sizes, prev, pager, next, jumper" :total="tableData.total" class="page-position"> </el-pagination>
                 </div>
             </div>
         </div>
-        <approve-rule-dialog ref="approveRuleDialogRef" @refreshApproveRule="getApproveRule"></approve-rule-dialog>
+        <approve-basic-dialog ref="approveBasicDialogRef" @refreshApproveBasic="getInspectionTask"></approve-basic-dialog>
     </div>
 </template>
 
@@ -79,105 +83,92 @@
 import { toRefs, reactive, ref, onMounted } from 'vue';
 import { Edit, View, Plus, Delete, Refresh, Search, Download } from '@element-plus/icons-vue';
 import { ElTable, ElMessage, ElMessageBox } from 'element-plus';
-import approveRuleDialog from '/@/views/specialWorkSystem/workFlow/approveRule/components/approveRuleDialog.vue';
+import { approveBasicApi } from '/@/api/specialWorkSystem/approveBasic';
 import { departmentApi } from '/@/api/systemManage/department';
-import { approveRuleApi } from '/@/api/specialWorkSystem/approveRule/index';
-import { userApi } from '/@/api/systemManage/user';
+import approveBasicDialog from '/@/views/specialWorkSystem/flow/basicApprove/components/approveBasicDialog.vue';
+let global: any = {
+    homeChartOne: null,
+    homeChartTwo: null,
+    homeCharThree: null,
+    dispose: [null, '', undefined]
+};
 
 interface stateType {
     tableData: {
-        approveRuleData: [];
+        approveBasicData: [];
         total: number;
         loading: boolean;
         params: {
             pageIndex: number | null;
             pageSize: number | null;
             searchParams: {
-                ruleName: string | null;
-                depId: number | null;
-                workType: number | null;
-                workLevel: number | null;
+                ruleStandType: number | null;
+                title: string | null;
             };
         };
     };
-    workTypeList: Array<type>;
-    departmentList: [];
-    userList: [];
-    workLevelList: Array<type>;
-    deleteList: { ids: Array<deleteType> };
-    timeType: Array<type>;
+    ruleStandTypeList: Array<type>;
+    typeList: Array<type>;
+    typeTwoList: Array<type>;
+    deleteList: {
+        ids: Array<number>;
+    };
 }
-interface deleteType {
-    ruleId: number;
-}
-
 interface type {
     id: number;
     name: string;
 }
-
+interface ruleType {
+    ruleStandId: number;
+}
 export default {
     name: 'index',
-    components: { approveRuleDialog },
+    components: { approveBasicDialog },
     setup() {
-        const approveRuleDialogRef = ref();
+        const approveBasicDialogRef = ref();
         const state = reactive<stateType>({
             tableData: {
-                approveRuleData: [],
+                approveBasicData: [],
                 total: 0,
                 loading: false,
                 params: {
                     pageIndex: 1,
                     pageSize: 10,
                     searchParams: {
-                        ruleName: null,
-                        depId: null,
-                        workType: null,
-                        workLevel: null
+                        ruleStandType: null,
+                        title: null
                     }
                 }
             },
-            workTypeList: [
-                { id: 1, name: '动火作业' },
-                { id: 2, name: '受限空间作业' },
-                { id: 3, name: '吊装作业' },
-                { id: 4, name: '动土作业' },
-                { id: 5, name: '断路作业' },
-                { id: 6, name: '高处作业' },
-                { id: 7, name: '临时用电作业' },
-                { id: 8, name: '盲板抽堵作业' }
+            ruleStandTypeList: [
+                { id: 1, name: '可燃气浓度' },
+                { id: 2, name: '氧气浓度' },
+                { id: 3, name: '一氧化碳浓度' },
+                { id: 4, name: '硫化氢浓度' },
+                { id: 5, name: '温度' },
+                { id: 6, name: '压力' },
+                { id: 7, name: '震动' }
             ],
-            workLevelList: [
-                { id: 3, name: '特级动火作业' },
-                { id: 1, name: '一级动火作业' },
-                { id: 2, name: '二级动火作业' },
-                { id: 7, name: '特级高处作业' },
-                { id: 4, name: '一级高处作业' },
-                { id: 5, name: '二级高处作业' },
-                { id: 6, name: '三级高处作业' },
-                { id: 8, name: '一级吊装作业' },
-                { id: 9, name: '二级吊装作业' },
-                { id: 10, name: '三级吊装作业' },
-                { id: 11, name: '抽盲板作业' },
-                { id: 12, name: '堵盲板作业' }
+            typeList: [
+                { id: 1, name: '大于' },
+                { id: 2, name: '等于' },
+                { id: 4, name: '大于等于' }
             ],
-            departmentList: [],
-            userList: [],
-            deleteList: { ids: [] },
-            timeType: [
-                { id: 1, name: '分' },
-                { id: 2, name: '小时' },
-                { id: 3, name: '日' },
-                { id: 4, name: '月' },
-                { id: 5, name: '年' }
-            ]
+            typeTwoList: [
+                { id: 3, name: '小于' },
+                { id: 2, name: '等于' },
+                { id: 5, name: '小于等于' }
+            ],
+            deleteList: {
+                ids: []
+            }
         });
 
         //获取巡检任务数据
-        const getApproveRule = async () => {
-            let res = await approveRuleApi().getApproveRuleList(state.tableData.params);
+        const getInspectionTask = async () => {
+            let res = await approveBasicApi().getApproveBasicList(state.tableData.params);
             if (res.data.code === '200') {
-                state.tableData.approveRuleData = res.data.data;
+                state.tableData.approveBasicData = res.data.data;
                 state.tableData.total = res.data.total;
             } else {
                 ElMessage({
@@ -187,49 +178,36 @@ export default {
             }
         };
 
-        //获取部门
-        const getDepartmentData = async () => {
-            let res = await departmentApi().getDepartmentList();
-            if (res.data.code === '200') {
-                state.departmentList = res.data.data;
-            } else {
-                ElMessage({
-                    type: 'warning',
-                    message: res.data.msg
-                });
-            }
-        };
-
-        //获取用户列表
-        const getUserData = async () => {
-            let res = await userApi().getAllUser();
-            if (res.data.code === '200') {
-                state.userList = res.data.data;
-            } else {
-                ElMessage({
-                    type: 'warning',
-                    message: res.data.msg
-                });
-            }
-        };
+        // //获取部门
+        // const getDepartmentData = async () => {
+        //     let res = await departmentApi().getDepartmentList();
+        //     if (res.data.code === '200') {
+        //         state.departmentList = res.data.data;
+        //     } else {
+        //         ElMessage({
+        //             type: 'warning',
+        //             message: res.data.msg
+        //         });
+        //     }
+        // };
 
         // 删除
-        const deleteApproveRule = (row: any) => {
-            ElMessageBox.confirm(`此操作将永久删除该审批规则，是否继续?`, '提示', {
+        const deleteApproveBasic = (row: any) => {
+            ElMessageBox.confirm(`此操作将永久删除该任务：“${row.title}”，是否继续?`, '提示', {
                 confirmButtonText: '确认',
                 cancelButtonText: '取消',
                 type: 'warning'
             })
                 .then(async () => {
-                    let res = await approveRuleApi().deleteApproveRule({ ids: [row.id] });
-                    state.deleteList.ids = [];
+                    let res = await approveBasicApi().deleteApproveBasic({ ids: [row.ruleStandId] });
                     if (res.data.code === '200') {
+                        state.deleteList.ids = [];
                         ElMessage({
                             type: 'success',
                             duration: 2000,
                             message: '删除成功'
                         });
-                        await getApproveRule();
+                        await getInspectionTask();
                     } else {
                         ElMessage({
                             type: 'warning',
@@ -241,21 +219,21 @@ export default {
         };
 
         // 批量删除
-        const deleteMoreApproveRule = (row: any) => {
-            ElMessageBox.confirm(`此操作将永久删除这些审批规则，是否继续?`, '提示', {
+        const deleteMoreApproveBasic = (row: any) => {
+            ElMessageBox.confirm(`此操作将永久删除这些标准项，是否继续?`, '提示', {
                 confirmButtonText: '确认',
                 cancelButtonText: '取消',
                 type: 'warning'
             })
                 .then(async () => {
-                    let res = await approveRuleApi().deleteApproveRule(state.deleteList);
+                    let res = await approveBasicApi().deleteApproveBasic(state.deleteList);
                     if (res.data.code === '200') {
                         ElMessage({
                             type: 'success',
                             duration: 2000,
                             message: '删除成功'
                         });
-                        await getApproveRule();
+                        await getInspectionTask();
                     } else {
                         ElMessage({
                             type: 'warning',
@@ -266,34 +244,35 @@ export default {
                 .catch(() => {});
         };
 
-        const openApproveRuleDialog = (type: string, value: {}) => {
-            approveRuleDialogRef.value.showApproveRuleDialog(type, value, state.departmentList, state.userList, state.workTypeList);
+        const handleSelectionChange = (val: Array<ruleType>) => {
+            state.deleteList.ids = val.map((item) => {
+                return item.ruleStandId;
+            });
+        };
+
+        const openApproveBasicDialog = (type: string, value: {}) => {
+            approveBasicDialogRef.value.showApproveBasicDialog(type, value);
         };
 
         const parseNumber = (value: number, type: string) => {
-            if (type === '作业类型') {
-                return state.workTypeList.find((item) => item.id === value)?.name;
-            } else if (type === '作业等级') {
-                return state.workLevelList.find((item) => item.id == value)?.name;
+            if (type === '标准类型') {
+                return state.ruleStandTypeList.find((item) => item.id === value)?.name;
+            } else if (type === '最高值') {
+                return state.typeTwoList.find((item) => item.id == value)?.name;
             } else {
+                return state.typeList.find((item) => item.id == value)?.name;
             }
-        };
-
-        const handleSelectionChange = (val: Array<deleteType>) => {
-            state.deleteList.ids = val.map((item) => {
-                return item.ruleId;
-            }) as [];
         };
 
         // 分页改变
         const onHandleSizeChange = (val: number) => {
             state.tableData.params.pageSize = val;
-            getApproveRule();
+            getInspectionTask();
         };
         // 分页改变
         const onHandleCurrentChange = (val: number) => {
             state.tableData.params.pageIndex = val;
-            getApproveRule();
+            getInspectionTask();
         };
 
         const reset = () => {
@@ -301,19 +280,15 @@ export default {
                 pageIndex: 1,
                 pageSize: 10,
                 searchParams: {
-                    ruleName: null,
-                    depId: null,
-                    workType: null,
-                    workLevel: null
+                    ruleStandType: null,
+                    title: null
                 }
             };
         };
 
         // 页面加载时
         onMounted(() => {
-            getApproveRule();
-            getDepartmentData();
-            getUserData();
+            getInspectionTask();
         });
 
         return {
@@ -324,14 +299,14 @@ export default {
             Plus,
             reset,
             parseNumber,
-            deleteApproveRule,
-            getApproveRule,
-            deleteMoreApproveRule,
             handleSelectionChange,
+            deleteApproveBasic,
+            deleteMoreApproveBasic,
+            getInspectionTask,
             onHandleSizeChange,
             onHandleCurrentChange,
-            approveRuleDialogRef,
-            openApproveRuleDialog,
+            approveBasicDialogRef,
+            openApproveBasicDialog,
             ...toRefs(state)
         };
     }

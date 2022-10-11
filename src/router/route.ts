@@ -89,35 +89,11 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         }
     },
     {
-        path: '/screenPage',
-        name: 'screenPage',
-        component: () => import('/@/views/riskWarningSys/warningBigScreen/indexs/index.vue'),
-        meta: {
-            title: '预警预报'
-        }
-    },
-    {
-        path: '/material',
-        name: 'material',
-        component: () => import('/@/views/specialWorkSystem/foundationSet/material/index.vue'),
-        meta: {
-            title: '物资管理'
-        }
-    },
-    {
         path: '/msgDetail',
         name: 'msgDetail',
         component: () => import('/@/views/riskWarningSys/warningBigScreen/indexs/msgDetail.vue'),
         meta: {
             title: 'spi报告详情'
-        }
-    },
-    {
-        path: '/material',
-        name: 'material',
-        component: () => import('/@/views/specialWorkSystem/foundationSet/material/index.vue'),
-        meta: {
-            title: '作业物资'
         }
     }
 ];

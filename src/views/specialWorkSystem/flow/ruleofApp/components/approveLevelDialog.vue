@@ -97,7 +97,7 @@
 
 <script lang="ts">
 import { reactive, toRefs, ref, nextTick, onMounted } from 'vue';
-import approveItemDialog from '/@/views/specialWorkSystem/workFlow/approveRule/components/approveItemDialog.vue';
+import approveItemDialog from '/@/views/specialWorkSystem/flow/ruleofApp/components/approveItemDialog.vue';
 import { ElMessage } from 'element-plus/es';
 import { safetyActionApi } from '/@/api/specialWorkSystem/safetyAction';
 import { approveBasicApi } from '/@/api/specialWorkSystem/approveBasic';

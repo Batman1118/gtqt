@@ -95,7 +95,7 @@ import {
 import { Plus, Search, Delete, Edit, Download, Refresh, View, EditPen } from '@element-plus/icons-vue';
 // import OpenSee from '/@/views/contingencyManagement/emergencyPlanStartRecord/component/openSee.vue';
 // import UpData from '/@/views/contingencyManagement/panManagement/component/upData.vue';
-// import EmergencySupplies from '/@/components/emergencySupplies/index.vue';
+// import EmergencySupplies from '/@/components/emergencySupplies/spi.vue';
 // import OpenAdd from '/@/views/contingencyManagement/emergencyResources/maintenanceOfEmergencyMaterials/component/openAdd.vue';
 // import { contingencyApi } from '/@/api/contingency';
 // import { emergencySuppliesMaintainApi } from '/@/api/emergencySuppliesMaintain';

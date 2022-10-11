@@ -320,7 +320,7 @@ export default defineComponent({
         // 填写表单
         const toApply = () => {
             router.push({
-                path: 'workApply'
+                path: 'apply'
             });
         };
 
