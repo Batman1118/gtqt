@@ -61,7 +61,7 @@
                         <el-table-column prop="gmtCreate" label="创建时间" show-overflow-tooltip></el-table-column>
                         <el-table-column prop="modifiedUname" label="最后修改人" show-overflow-tooltip></el-table-column>
                         <el-table-column prop="gmtModified" label="最后修改时间" show-overflow-tooltip></el-table-column>
-                        <el-table-column property="status" label="状态" width="60" />
+<!--                        <el-table-column property="status" label="状态" width="60" />-->
                         <el-table-column fixed="right" label="操作" align="center" width="300">
                             <template #default="scope">
                                 <el-button link type="primary" size="small" :icon="View" @click="openApproveBasicDialog('查看', scope.row)">查看</el-button>
