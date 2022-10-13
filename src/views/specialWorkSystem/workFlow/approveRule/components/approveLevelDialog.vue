@@ -185,8 +185,8 @@ export default {
                 { id: 3, name: '分析人' }
             ],
             auditTypeList: [
-                { id: 0, name: '单审' },
-                { id: 1, name: '会审' },
+                { id: 1, name: '单审' },
+                { id: 2, name: '会审' },
             ],
             approveTypeList: [
                 { id: 1, name: '数值' },

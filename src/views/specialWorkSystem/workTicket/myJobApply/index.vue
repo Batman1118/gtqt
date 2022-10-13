@@ -15,6 +15,7 @@
                                             :value="item.id"
                                     />
                                 </el-select>
+
                                 <el-button type="primary" @click="searchRecord">查询</el-button>
                                 <el-button plain @click="clearSearch">重置</el-button>
                             </div>
