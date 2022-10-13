@@ -95,5 +95,13 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         meta: {
             title: 'spi报告详情'
         }
+    },
+    {
+        path: '/screenPage',
+        name: 'screenPage',
+        component: () => import('/@/views/riskWarningSys/warningBigScreen/indexs/index.vue'),
+        meta: {
+            title: '预警预报'
+        }
     }
 ];
