@@ -23,7 +23,7 @@
 				<el-input v-model="details.workContent" readonly type="textarea" />
 			</el-form-item>
 			<el-form-item label="作业地址">
-				<el-input v-model="details.workLocation" readonly type="textarea" />
+				<el-input v-model="details.workLocation" readonly type="textarea"/>
 			</el-form-item>
 			<el-form-item label="受限空间所属单位">
 				<el-input v-model="details.workDetail.csDepId" readonly type="textarea" />
@@ -33,6 +33,18 @@
 			</el-form-item>
 			<el-form-item label="空间原有介质名称">
 				<el-input v-model="details.workDetail.csOriginalName" readonly type="textarea" />
+			</el-form-item>
+			<el-form-item label="关联物资">
+				<el-table :data="details.workMaterial" style="width: 100%" border>
+					<el-table-column prop="materialTypeName" label="物资类型" align="center"/>
+					<el-table-column prop="materialName" label="物资名称" align="center"/>
+					<el-table-column prop="consumables" label="是否耗材" align="center">
+						<template #default="scope">
+							{{scope.row.consumables?'耗材':'非耗材'}}
+						</template>
+					</el-table-column>
+					<el-table-column prop="defaultVal" label="配置数量" align="center"/>
+				</el-table>
 			</el-form-item>
 			<el-form-item label="关联其他作业">
 				<el-input v-model="details.workDetail.otherSpecialWork" readonly type="textarea" />

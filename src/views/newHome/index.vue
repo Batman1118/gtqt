@@ -327,10 +327,10 @@ export default defineComponent({
         };
         // 去风险大屏
         const toRiskPlatform = () => {
-            // router.push({
-            //     name: "warningScreen"
-            // });
-            window.open('http://39.104.85.193:8585/');
+            router.push({
+                name: "warningScreen"
+            });
+            // window.open('http://39.104.85.193:8585/');
         };
         const throttle = (renderMenu: any, delay: number) => {
             let flag = true;
@@ -431,6 +431,20 @@ export default defineComponent({
         100% {
             position: absolute;
             left: 0;
+        }
+    }
+    @keyframes upDown {
+        50% {
+            -webkit-transform: translateY(-8px);
+            -ms-transform: translateY(-8px);
+            -o-transform: translateY(-8px);
+            transform: translateY(-8px);
+        }
+        100% {
+            -webkit-transform: translateY(0);
+            -ms-transform: translateY(0);
+            -o-transform: translateY(0);
+            transform: translateY(0);
         }
     }
 @media screen and (min-width: 1400px) {
@@ -895,11 +909,18 @@ export default defineComponent({
                 overflow: hidden;
                 cursor: pointer;
                 transition: 0.3s;
-                border: none;
+                border: 2px solid rgba(255,255,255,0);
 
                 &:hover {
+                    border-radius: 16px;
                     background-image: radial-gradient(ellipse farthest-side at 50% 100%, #48a3ff 0%, #fff 120%);
                     box-shadow: -8px -8px 24px rgba(20, 97, 234, 0.2), 8px 8px 24px rgba(20, 97, 234, 0.2);
+                    border: 2px solid #fff;
+
+                    .iconImg{
+                        animation: upDown 0.3s 1 ease-in-out forwards;
+                        filter: drop-shadow(0 0 12px rgba(20, 97, 234, 0.4));
+                    }
                 }
             }
             .cont-bg-1 {

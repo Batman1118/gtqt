@@ -158,6 +158,15 @@ export function workApplyApi() {
                 method: 'post',
                 data: data
             });
+        },
+
+        // 获取物资配置数据
+        getMaterial: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialWork/material/queryByWorkTypeOrLevel`,
+                method: 'post',
+                data: data
+            });
         }
     };
 }
