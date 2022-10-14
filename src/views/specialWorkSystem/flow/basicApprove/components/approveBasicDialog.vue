@@ -125,13 +125,9 @@ export default {
             departmentList: [],
             isShowApproveBasicDialog: false,
             ruleStandTypeList: [
-                { id: 1, name: '可燃气浓度' },
-                { id: 2, name: '氧气浓度' },
-                { id: 3, name: '一氧化碳浓度' },
-                { id: 4, name: '硫化氢浓度' },
-                { id: 5, name: '温度' },
-                { id: 6, name: '压力' },
-                { id: 7, name: '震动' }
+                { id: 1, name: '可燃气体' },
+                { id: 3, name: '有毒有害气体' },
+                { id: 2, name: '氧气' },
             ],
             typeList: [
                 { id: 1, name: '大于' },
