@@ -40,7 +40,7 @@ const viteConfig = defineConfig((mode: ConfigEnv) => {
         build: {
             outDir: 'dist',
             sourcemap: false,
-            chunkSizeWarningLimit: 1500,
+            chunkSizeWarningLimit: 2000,
             rollupOptions: {
                 output: {
                     entryFileNames: `assets/[name].${new Date().getTime()}.js`,
