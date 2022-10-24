@@ -321,7 +321,7 @@ export default defineComponent({
         // 填写表单
         const toApply = () => {
             router.push({
-                path: 'apply'
+                path: 'zysq'
             });
         };
 
@@ -471,10 +471,10 @@ export default defineComponent({
             axios.post(import.meta.env.VITE_API_URL + `/work/apply/printing`,data,{headers:{'Content-Type': 'application/json','Authorization': `${Cookies.get('token')}`,'uid':`${Cookies.get('uid')}`},responseType: 'blob'}).then(res=>{
                 if (res) {
                     const link = document.createElement('a')
-                    let blob = new Blob([res.data],{type: 'application/pdf'})
+                    let blob = new Blob([res.data],{type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})
                     link.style.display = "none";
                     link.href = URL.createObjectURL(blob); // 创建URL
-                    link.setAttribute("download", state.downLoadName + "作业证.pdf");
+                    link.setAttribute("download", state.downLoadName + "作业证.docx");
                     document.body.appendChild(link);
                     link.click();
                     document.body.removeChild(link);

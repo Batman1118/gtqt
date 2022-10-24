@@ -226,7 +226,7 @@
                 <el-form-item label="物资标准配置">
                     <el-tabs tab-position="left" class="demo-tabs" type="border-card">
                         <el-tab-pane v-for="(item,index) in allList" :label="item.materialTypeName" :key="index">
-                            <div class="tab-i" v-for="(i,x) in item.list" :key="x">
+                            <div class="tab-i" v-for="(i,x) in item.list" :key="x" v-if="item.list && item.list.length>0">
                             <el-checkbox :label="i.materialName" v-model="checkData[index].list[x].checked">
                             </el-checkbox>
                             <el-form v-if="checkData[index].list[x].checked" :model="checkData[index].list[x]" label-width="100px" ref="addListRef" :rules="addListRules">
@@ -246,6 +246,7 @@
                                 </el-form-item>
                             </el-form>
                             </div>
+                            <div v-else>暂无物资配置数据</div>
                         </el-tab-pane>
                     </el-tabs>
                     <div v-if="chosenIndex != null" style="color: #79bbff">注：修改配置数据须重新填写配置</div>
