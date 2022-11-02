@@ -103,5 +103,13 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         meta: {
             title: '预警预报'
         }
+    },
+    {
+        path: '/securities',
+        name: 'securities',
+        component: () => import('/@/views/facilityManagement/securities/index.vue'),
+        meta: {
+            title: '安全物资与设备'
+        }
     }
 ];
