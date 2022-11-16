@@ -94,7 +94,7 @@
 						<el-input
 								v-model="form.workDetail.operationHeight"
 								type="number"
-								placeholder="请输入"
+								placeholder="请输入作业高度（大于等于0）"
 						>
 							<template #append>米(m)</template>
 						</el-input>

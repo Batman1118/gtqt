@@ -79,7 +79,7 @@
 						<el-input
 								v-model="form.workDetail.workingVoltage"
 								type="number"
-								placeholder="请输入"
+								placeholder="请输入工作电压（大于等于0）"
 						>
 							<template #append>伏特(v)</template>
 						</el-input>
