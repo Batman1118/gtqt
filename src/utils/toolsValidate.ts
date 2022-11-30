@@ -60,6 +60,26 @@ export function verifyNumberIntegerAndFloat(val: string) {
 }
 
 /**
+ * 0到9
+ * @param val 当前值字符串
+ * @returns 返回处理后的字符串
+ */
+export function verifyString(val: string) {
+    let v = val.replace(/(^\s*)|(\s*$)/g, '');
+    // 只能是数字和小数点，不能是其他输入
+    v = v.replace(/[^\d.]/g, '');
+    // 以0开始只能输入一个
+    v = v.replace(/^\./g, '');
+    // 小数只能出现1位
+    v = v.replace('.', '$#$').replace(/\./g, '').replace('$#$', '.');
+    // 小数点后面保留2位
+    v = v.replace(/^(\-)*(\d+)\.(\d\d).*$/, '$1$2.$3');
+    // 返回结果
+    return v;
+}
+
+
+/**
  * 正整数验证
  * @param val 当前值字符串
  * @returns 返回处理后的字符串

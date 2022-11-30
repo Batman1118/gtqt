@@ -15,6 +15,7 @@ export const useUserInfo = defineStore('userInfo', {
             roles: [],
             authBtnList: [],
             uid: '',
+            depId: '',
             projectId: '',
             dataList: []
         }
@@ -25,6 +26,7 @@ export const useUserInfo = defineStore('userInfo', {
             this.userInfos.userName = value.realName;
             this.userInfos.uid = value.uid;
             this.userInfos.roles = value.role;
+            this.userInfos.depId = value.depId
             // const userName = Cookies.get('userName');
             // // 模拟数据
             // let defaultRoles: Array<string> = [];

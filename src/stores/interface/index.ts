@@ -11,6 +11,7 @@ export interface UserInfosState {
     time: number;
     userName: string;
     uid: string;
+    depId: string;
     projectId: string;
     dataList: [];
 }
