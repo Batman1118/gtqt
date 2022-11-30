@@ -103,7 +103,7 @@
 						<el-input
 								v-model="form.workDetail.temperature"
 								type="number"
-								placeholder="请输入"
+								placeholder="请输入温度（大于等于0）"
 						>
 							<template #append>摄氏度(℃)</template>
 						</el-input>
@@ -114,7 +114,7 @@
 						<el-input
 								v-model="form.workDetail.pressure"
 								type="number"
-								placeholder="请输入"
+								placeholder="请输入压力（大于等于0）"
 						>
 							<template #append>千帕(kPa)</template>
 						</el-input>

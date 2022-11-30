@@ -91,7 +91,7 @@
 						<el-input
 								v-model="form.workDetail.weightMass"
 								type="number"
-								placeholder="请输入"
+								placeholder="请输入起吊物体质量（大于等于0）"
 						>
 							<template #append>吨(t)</template>
 						</el-input>
