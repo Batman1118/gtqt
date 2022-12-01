@@ -111,13 +111,5 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         meta: {
             title: '安全物资与设备'
         }
-    },
-    {
-        path: '/intelligentLine',
-        name: 'intelligentLine',
-        component: () => import('/@/views/intellectInspect/intelligentLine/index.vue'),
-        meta: {
-            title: '巡检路线'
-        }
     }
 ];

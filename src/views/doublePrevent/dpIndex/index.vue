@@ -30,7 +30,7 @@
                             </div>
                         </template>
                     </el-table-column>
-                    <el-table-column prop="reportTime" label="上报时间" show-overflow-tooltip></el-table-column>
+                    <el-table-column prop="reportTime" label="上报时间" show-overflow-tooltip align="center"></el-table-column>
                     <el-table-column prop="dangerStatus" label="隐患状态" show-overflow-tooltip>
                         <template #default="scope">
                             <div :style="{color: scope.row.dangerStatus==0 || scope.row.dangerStatus==1 ?'#67C23A':(scope.row.dangerStatus==2 || scope.row.dangerStatus==3?'#F56C6C':'#409EFF')}">
