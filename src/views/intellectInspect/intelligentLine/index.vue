@@ -187,7 +187,6 @@ export default {
 
         // 接口获取数据
         const getLine = async (id:string) => {
-            debugger
             let res = await lineApi().getLine({ id: id });
             if (res.data.code === '200') {
                 userInfos.value.dataList = res.data.data;
@@ -1007,7 +1006,6 @@ export default {
                 justify-content: center;
                 align-items: flex-start;
                 overflow: auto;
-
                 &::-webkit-scrollbar { width: 0; height: 0; color: transparent; }
                 &::scrollbar { width: 0; height: 0; color: transparent; }
             }
