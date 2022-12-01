@@ -41,7 +41,7 @@
 
 <script setup lang="ts">
 
-import {defineEmits, reactive} from "vue";
+import { reactive} from "vue";
 import {checkOutStateType, GoodsDetailDataType} from "/@/views/facilityManagement/goodsDetailManage/index";
 import {teamManageApi} from "/@/api/systemManage/basicDateManage/personShiftManage/teamManage";
 import {ElMessage} from "element-plus/es";

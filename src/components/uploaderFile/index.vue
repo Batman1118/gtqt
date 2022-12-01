@@ -65,7 +65,6 @@ export default defineComponent({
 			goalManagementApi()
 					.searchFile(uploadFile.name)
 					.then((res) => {
-                        debugger
 						window.open(res.data, "_blank");
 					})
 			dialogImageUrl.value = uploadFile.url!;
