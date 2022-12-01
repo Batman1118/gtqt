@@ -151,7 +151,6 @@ export default {
                     alert('您的浏览器不支持socket');
                 } else {
                     // 实例化socket
-                    debugger
                     let uid =  userInfos.value.uid.toString()
                     var url = state.path + uid + '*' + id;
                     console.log(url,'url',uid,'uid')
