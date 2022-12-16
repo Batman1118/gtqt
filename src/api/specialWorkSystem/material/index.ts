@@ -15,7 +15,7 @@ export function materialApi() {
         //物资列表
         getRecordList: () => {
             return request({
-                url: import.meta.env.VITE_API_URL + `/specialWork/material/emegency/materials`,
+                url: import.meta.env.VITE_API_URL + `/specialWork/material/equipment/materialClassify`,
                 method: 'post'
             });
         },
