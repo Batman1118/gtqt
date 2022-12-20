@@ -125,7 +125,7 @@
 </template>
 
 <script lang="ts">
-	import { toRefs, reactive, defineComponent, ref, defineAsyncComponent } from 'vue';
+import {toRefs, reactive, defineComponent, ref, defineAsyncComponent} from 'vue';
 	import { storeToRefs } from 'pinia';
 	import { initBackEndControlRoutes } from '/@/router/backEnd';
 	import {useUserInfo} from "/@/stores/userInfo";
@@ -134,7 +134,6 @@
 	import { ElMessage, ElMessageBox } from 'element-plus'
 	import type { FormInstance, FormRules } from 'element-plus'
 	import { workApplyApi } from '/@/api/specialWorkSystem/workApply';
-
 
 	interface stateType {
 		form: Object,
@@ -149,7 +148,7 @@
       materialDialog: defineAsyncComponent(() => import('/@/views/specialWorkSystem/workTicket/zysq/components/materialDialog.vue')),
     },
 		props:['workerList','departList'],
-		setup() {
+		setup(props: any, context: any) {
 			const userInfo = useUserInfo()
 			const { userInfos } = storeToRefs(userInfo);
 			const state  = reactive<stateType>({
@@ -157,10 +156,10 @@
 				form: {
 					operatorUids: [],
 					workType: 2,
-					workLevel: null,
+					workLevel: 0,
 					workContent: '',
 					workLocation: '',
-          maId: null,
+          maBaseId: null,
 					hazardIdentification: '',
 					workDetail:{
 						csDepId: null,
@@ -168,7 +167,7 @@
 						csOriginalName: '',
 						otherSpecialWork: []
 					},
-					wmAddReqDTOList: [],
+          receiveUids: [],
 					workTimeLine: [],
 					expStartTime: '',
 					expEndTime: ''
@@ -263,21 +262,24 @@
 			// }
 
       const openMaList = ()=>{
-        material.value.equipmentDialog = true
-        material.value.getMaList(state.form.workType,state.form.workLevel)
-      }
-      const conFirmMaterials = (addList: Array<any>,chosenId: number) =>{
-        state.form.maId = null
-        state.form.wmAddReqDTOList = []
-        if(addList.length > 0){
-          for(let i in addList){
-            if(addList[i].depId != null && addList[i].useCount != null){
-              state.form.wmAddReqDTOList.push(addList[i])
-            }
+        if(state.form.operatorUids == []){
+          ElMessage({
+            type: 'warning',
+            message: '请先选择作业人再获取相应物资配置'
+          });
+        }else{
+          if(material.value.receiveUids.length==0){
+            material.value.receiveUids = state.form.operatorUids
           }
+          material.value.getMaList(state.form.workType,state.form.workLevel)
+          material.value.workerList = props.workerList
         }
-        // state.form.wmAddReqDTOList = addList
-        state.form.maId = chosenId
+      }
+      const conFirmMaterials = (receiveUids: Array<number>,chosenId: number) =>{
+        state.form.maBaseId = null
+        state.form.receiveUids = []
+        state.form.receiveUids = receiveUids
+        state.form.maBaseId = chosenId
       }
 
 			const submitForm = async (formEl: FormInstance | undefined) => {
@@ -302,8 +304,8 @@
 								message: res.data.msg
 							});
 						}
-            state.form.maId = null
-            state.form.wmAddReqDTOList = []
+            material.value.maBaseId = null
+            material.value.receiveUids = []
 					} else {
 						console.log('error submit!', fields)
 					}
