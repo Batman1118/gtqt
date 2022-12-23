@@ -28,7 +28,10 @@
 			<el-form-item label="作业方式">
 				<el-input v-model="details.workDetail.hotMethod" readonly type="textarea" />
 			</el-form-item>
-			<el-form-item label="关联物资">
+      <el-form-item label="物资状态">
+        <span>{{ details.materialStatus==0?'未关联物资':(details.materialStatus==1?'必选物资配备不足':(details.materialStatus==2?'必选物资配备齐全':(details.materialStatus==3?'物资配置专业':(details.materialStatus==4?'物资配置高端':'-')))) }}</span>
+      </el-form-item>
+			<el-form-item label="关联物资" v-if="details.workMaterial&&details.workMaterial.length>0">
 				<el-table :data="details.workMaterial" style="width: 100%" border>
 					<el-table-column prop="bigClassifyName" label="物资类型" align="center"/>
 					<el-table-column prop="materialName" label="物资名称" align="center"/>
