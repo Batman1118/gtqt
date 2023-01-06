@@ -168,6 +168,7 @@ const submitGoodsClassify = async () => {
         if(res.data.code === '200'){
             addGoodsState.showAddGoodsClassifyDialog = false;
             await getGoodsClassifyDataByPage();
+            emit('refreshClassify')
             ElMessage({
                 type: 'success',
                 message: '编辑成功',
@@ -247,6 +248,8 @@ const load = (
         resolve([])
     }, 1000)
 }
+
+const emit = defineEmits(['refreshClassify'])
 
 defineExpose({
     openAddGoodsDialog,

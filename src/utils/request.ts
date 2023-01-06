@@ -44,7 +44,7 @@ service.defaults.transformResponse = [
         // if(typeof JSON.parse(data) === 'object'){
         //     return JSONbig.parse(data);
         // };
-        return JSONbig.parse(data);
+            return JSONbig.parse(data);
         } catch (err) {
             // 转换失败返回一个空对象
         return data

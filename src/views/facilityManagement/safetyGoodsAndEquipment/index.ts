@@ -36,6 +36,7 @@ export type AddGoodsStateType = {
 	activeName: string;
 	goodsData: BigClassifyType [];
 	goodsBigClassifyList: BigClassifyType [];
+	consumableList?: Type [];
 	total: number;
 	listQuery: {
 		pageSize: number;
@@ -48,6 +49,7 @@ export type AddGoodsStateType = {
 		id: null | number;
 		materialClassifyName: string;
 		parentId: number | null;
+		consumable?: number | null;
 	};
 	goodsClassifyRules: {
 
@@ -78,7 +80,7 @@ export type BatchOutStorageStateType = {
 	outStorageData: {
 		smId: null | number,
 		count: null | number,
-		claimantId: null | number,
+		receiveUid: null | number,
 		rfid: null | string,
 	};
 	outStorageDataRules: {
@@ -96,7 +98,7 @@ export type safetyGoodsAndEquipmentFormType = {
 	bigClassifyId: null | number,
 	smallClassifyId: null | number,
 	depId: null | number,
-	consumable: null | number,
+	// consumable: null | number,
 }
 
 export type DataType = {
@@ -119,6 +121,7 @@ export type DepartmentType = {
 export type BigClassifyType = {
 	id: number;
 	materialClassifyName: string;
+	consumable?: number | null;
 	parentId?: number;
 	childList?: BigClassifyType [];
 }

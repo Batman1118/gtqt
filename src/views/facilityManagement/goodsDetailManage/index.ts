@@ -90,7 +90,7 @@ export interface checkOutStateType {
 	materialName: string;
 	checkOutForm: {
 		id?: null | number;
-		claimantId: null | number;
+		receiveUid: null | number;
 		ids?: Array<number>;
 	};
 	// checkOutMoreForm: {

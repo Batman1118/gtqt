@@ -40,8 +40,9 @@
                         <el-form-item label="有效期至:" prop="validTime">
                             <el-date-picker
                                 v-model="batchInStorageState.inStorageData.validTime"
-                                format="YYYY-MM-DD"
-                                value-format="YYYY-MM-DD"
+                                type="datetime"
+                                format="YYYY-MM-DD HH:mm:ss"
+                                value-format="YYYY-MM-DD HH:mm:ss"
                                 placeholder="选择日期时间"
                                 style="width: 90%" />
                         </el-form-item>
@@ -94,9 +95,9 @@ const openBatchInStorageDialog = (value: DataType) => {
 }
 
 const submitInStorageData = () => {
+    batchInStorageState.loading = true;
     inStorageDataRef.value.validate(async (valid: boolean) => {
         if(valid){
-            batchInStorageState.loading = true;
             let res = await goodsAndEquipmentApi().batchInStorageGoods(batchInStorageState.inStorageData);
             if(res.data.code === '200'){
                 batchInStorageState.batchInStorageDialogVisible = false;
@@ -112,7 +113,6 @@ const submitInStorageData = () => {
                     message:res.data.msg
                 });
             }
-            batchInStorageState.loading = false
         }else{
             ElMessage({
                 type: 'warning',
@@ -120,6 +120,7 @@ const submitInStorageData = () => {
             });
         }
     });
+    batchInStorageState.loading = false;
 };
 
 const emit = defineEmits(['refreshData',]);
