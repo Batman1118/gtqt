@@ -176,6 +176,15 @@ export function workApplyApi() {
                 method: 'post',
                 data: data
             });
+        },
+
+        // 根据物资配置id和领取人获取领取情况
+        getMaterialDetail: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialWork/material/receive`,
+                method: 'post',
+                data: data
+            });
         }
     };
 }
