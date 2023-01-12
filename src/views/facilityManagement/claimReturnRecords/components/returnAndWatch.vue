@@ -52,7 +52,7 @@
                         <el-table-column prop="remark" label="备注" show-overflow-tooltip align="center"/>
                     </el-table>
                 </el-tab-pane>
-                <el-tab-pane label="无效操作" name="Invalid">
+                <el-tab-pane label="耗材" name="Invalid">
                     <el-table
                         :data="returnAndWatchState.invalidData"
                         border fit highlight-current-row lazy
