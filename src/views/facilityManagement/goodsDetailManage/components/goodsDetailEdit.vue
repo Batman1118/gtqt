@@ -150,7 +150,7 @@ const openGoodsDetailEditDialog = async (title: string, value: GoodsDetailDataTy
             goodsDetailEditState.goodsDetailForm[i] = value[i];
         }
     }
-
+    debugger
 
 }
 

@@ -34,7 +34,7 @@
                         <el-button type="primary" size="default" @click="openGoodsDetailAdd('新增入库','')">新增入库</el-button>
                         <el-button type="danger" size="default" @click="deleteBatchGoodsDetail('批量删除','')">批量删除</el-button>
                         <el-button type="warning" size="default" @click="checkInAndOut('批量出库','')">批量出库</el-button>
-                        <el-button type="success" size="default" @click="checkInAndOut('批量重新入库','')">批量重新入库</el-button>
+<!--                        <el-button type="success" size="default" @click="checkInAndOut('批量重新入库','')">批量重新入库</el-button>-->
                     </el-col>
                 </el-row>
                 <div class="main-card">

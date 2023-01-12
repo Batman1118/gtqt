@@ -197,6 +197,7 @@ const openGoodsDetailAddDialog = async (title: string, value: GoodsDetailDataTyp
 // }
 
 const changeClassify = (value: number | null) => {
+    debugger
     goodsDetailAddState.goodsDetailForm.smId = null
     goodsDetailAddState.goodsList = JSON.parse(JSON.stringify(
         (goodsDetailAddState.classifyList.find(item => item.materialClassifyId === value) ?? {baseMaterialList:[]})?.baseMaterialList as Array<BaseMaterialListType>
