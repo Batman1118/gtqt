@@ -99,7 +99,7 @@
                                             <!--                                            </div>-->
                                             <div class="text item" v-for="i in RFIDList">
                                                 <div v-if="i.id == item.rfidId">
-                                                    所属设备区域：<span>{{ i.rfidName }}</span>
+                                                    关联RFID：<span>{{ i.rfidName }}</span>
                                                 </div>
                                             </div>
                                             <!--                                            <div class="text item">-->
@@ -107,7 +107,7 @@
                                             <!--                                            </div>-->
                                             <div class="text item" v-for="i in quotaList">
                                                 <div v-if="i.id == item.quotaId">
-                                                    所属设备区域：<span>{{ i.type }}</span>
+                                                    巡检指标：<span>{{ i.type }}</span>
                                                 </div>
                                             </div>
                                             <!--                                            <div class="text item">-->
@@ -115,7 +115,7 @@
                                             <!--                                            </div>-->
                                             <div class="text item" v-for="i in dataReportTypeList">
                                                 <div v-if="i.id == item.dataReportType">
-                                                    所属设备区域：<span>{{ i.name }}</span>
+                                                    数据填报类型：<span>{{ i.name }}</span>
                                                 </div>
                                             </div>
                                             <!--                                            <div class="text item">-->
