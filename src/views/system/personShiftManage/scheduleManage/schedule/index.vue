@@ -22,6 +22,7 @@
                     </el-row>
                     <el-table ref="multipleTableRef" :data="tableData" style="width: 100%" height="calc(100% - 100px)" :header-cell-style="{ background: '#fafafa' }" @selection-change="handleSelectionChange">
                         <el-table-column property="groupName" label="班组名称" />
+                        <el-table-column property="department" label="所属部门" />
                         <el-table-column property="groupMembers" label="班组人员" :show-overflow-tooltip="true" />
                         <el-table-column property="groupInfo" label="描述" />
                         <el-table-column fixed="right" label="操作" align="center" width="250">
@@ -38,7 +39,7 @@
                 </div>
             </div>
         </div>
-        <el-dialog v-model="dialogDetails" title="时间策略">
+        <el-dialog v-model="dialogDetails" title="班组管理">
             <el-form :model="details" label-width="120px">
                 <el-form-item label="班组名称">
                     <el-input v-model="details.groupName" readonly />
@@ -54,7 +55,7 @@
                 </el-form-item>
             </el-form>
         </el-dialog>
-        <el-dialog v-model="dialogAddRecord" title="时间策略编辑" @close="closeAdd" @open="openAdd">
+        <el-dialog v-model="dialogAddRecord" title="班组管理编辑" @close="closeAdd" @open="openAdd">
             <el-form :model="addRecord" label-width="120px" ref="addRef" :rules="addRules">
                 <el-form-item label="班组名称" prop="groupName">
                     <el-input v-model="addRecord.groupName"> </el-input>
