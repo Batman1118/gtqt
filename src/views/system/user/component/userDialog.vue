@@ -31,12 +31,12 @@
                         </el-form-item>
                     </el-col>
                     <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-                        <el-form-item label="身份证" prop="identify">
+                        <el-form-item label="身份证">
                             <el-input v-model.trim="userForm.identify" placeholder="请输入身份证" clearable></el-input>
                         </el-form-item>
                     </el-col>
                     <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-                        <el-form-item label="邮箱" prop="email">
+                        <el-form-item label="邮箱">
                             <el-input v-model.trim="userForm.email" placeholder="请输入" clearable></el-input>
                         </el-form-item>
                     </el-col>
@@ -139,8 +139,6 @@ export default defineComponent({
                 roleId: [{ required: true, message: '请选择用户角色', trigger: 'change' }],
                 depId: [{ required: true, message: '请选择部门', trigger: 'change' }],
                 phone: [{ required: true, message: '请填写手机号', trigger: 'blur' }],
-                email: [{ required: true, message: '请填写邮箱地址', trigger: 'blur' }],
-                identify: [{ required: true, message: '请填写身份证号', trigger: 'blur' }],
                 gender: [{ required: true, message: '请选择性别', trigger: 'change' }],
                 expireTime: [{ required: true, message: '请输入账户过期时间', trigger: 'blur' }],
                 password: [{ required: true, message: '请输入账户密码', trigger: 'blur' }],
