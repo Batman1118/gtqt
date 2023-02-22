@@ -64,9 +64,9 @@
 				</el-table-column>
 				<el-table-column prop="level" label="预案级别" show-overflow-tooltip sortable>
 					<template #default="scope">
-						<span v-if="scope.row.level == 1">综合应急预案</span>
-						<span v-if="scope.row.level == 2">现场处置方案</span>
-						<span v-if="scope.row.level == 3">专项应急预案</span>
+						<span v-if="scope.row.level == 1">公司级</span>
+						<span v-if="scope.row.level == 2">分厂级</span>
+						<span v-if="scope.row.level == 3">车间级</span>
 					</template>
 				</el-table-column>
 				<el-table-column prop="releaseDate" label="发布实施日期" show-overflow-tooltip sortable></el-table-column>
