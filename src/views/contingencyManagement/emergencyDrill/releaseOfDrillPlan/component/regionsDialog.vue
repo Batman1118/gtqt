@@ -102,7 +102,7 @@ export default defineComponent({
     const onSubmit = async () => {
       let res = await emergencyPlanApi().getEmergencyPlanList(listQuery);
       if (res.data.code === '200') {
-        tableData.value = res.data.data;
+        tableData.value = JSON.parse(JSON.stringify(res.data.data));
         pageIndex.value = res.data.pageIndex;
         pageSize.value = res.data.pageSize;
         total.value = res.data.total;
