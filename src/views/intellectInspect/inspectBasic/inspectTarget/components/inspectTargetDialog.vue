@@ -129,7 +129,7 @@ export default {
                         if (res.data.code === '200') {
                             ElMessage({
                                 type: 'success',
-                                message: '生巡检指标修改成功',
+                                message: '巡检指标修改成功',
                                 duration: 2000
                             });
                             state.isShowInspectTargetDialog = false;

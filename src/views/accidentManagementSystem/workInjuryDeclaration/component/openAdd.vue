@@ -19,7 +19,7 @@
 					</el-col>
 					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
 						<el-form-item label="申报人部门" placeholder="请选择" prop="declareDepartmentId">
-							<el-tree-select v-model="ruleForm.declareDepartmentId" :disabled="disabled"
+							<el-tree-select v-model="ruleForm.declareDepartmentId" :disabled="disabled" check-strictly
 											:data="newTreeList" :props="propse" class="w100" placeholder="请选择" />
 						</el-form-item>
 					</el-col>

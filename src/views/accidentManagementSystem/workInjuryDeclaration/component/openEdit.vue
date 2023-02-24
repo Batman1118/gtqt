@@ -25,6 +25,7 @@
               <el-tree-select
                   v-model="ruleForm.responsibleDepartment"
                   :data="data" class="w100"
+                  check-strictly
                   placeholder="请选择"/>
             </el-form-item>
           </el-col>

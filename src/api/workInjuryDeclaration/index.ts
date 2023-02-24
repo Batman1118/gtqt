@@ -100,7 +100,7 @@ export function accidentManagementSystemApi() {
         // 工伤申报详情
         seeAccidentManagementSystem: (params: number) => {
             return request({
-                url: import.meta.env.VITE_API_URL_OUT + `workInjuryDeclaration/info/${params}`,
+                url: import.meta.env.VITE_API_URL_OUT + `/workInjuryDeclaration/info/${params}`,
                 method: 'get'
             });
         },

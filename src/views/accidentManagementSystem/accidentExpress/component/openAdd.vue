@@ -17,6 +17,7 @@
 								:disabled="disabled"
 								:props="propse"
 								:data="newTreeList"
+                check-strictly
 								class="w100"
 								placeholder="请选择"
 							/>
