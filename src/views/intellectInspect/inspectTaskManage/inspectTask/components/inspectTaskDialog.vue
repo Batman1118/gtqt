@@ -371,7 +371,8 @@ export default {
             ],
             firstReferenceValueList: [
                 { id: 0, name: '正常' },
-                { id: 1, name: '异常' }
+                { id: 1, name: '异常' },
+                { id: 2, name: '备' }
             ],
             secondReferenceSignList: [
                 { id: 1, name: '>' },

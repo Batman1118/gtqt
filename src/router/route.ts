@@ -97,19 +97,27 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         }
     },
     {
-        path: '/screenPage',
-        name: 'screenPage',
-        component: () => import('/@/views/riskWarningSys/warningBigScreen/indexs/index.vue'),
-        meta: {
-            title: '预警预报'
-        }
-    },
-    {
         path: '/securities',
         name: 'securities',
         component: () => import('/@/views/facilityManagement/securities/index.vue'),
         meta: {
             title: '安全物资与设备'
         }
-    }
+    },
+    {
+        path: '/specialIndex',
+        name: 'specialIndex',
+        component: () => import('/@/views/specialWorkSystem/specialIndex/index.vue'),
+        meta: {
+            title: '特殊作业首页'
+        }
+    },
+    {
+        path: '/inspectIndex',
+        name: 'inspectIndex2',
+        component: () => import('/@/views/intellectInspect/inspectIndex2/index.vue'),
+        meta: {
+            title: '巡检首页'
+        }
+    },
 ];
