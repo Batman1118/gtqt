@@ -11,7 +11,7 @@ export function claimReturnRecordsApi() {
 		},
 		returnGoods: (data: {}) => {
 			return request({
-				url: import.meta.env.VITE_API_URL_OUT + `/equipment/material/record/revert`,
+				url: import.meta.env.VITE_API_URL_OUT + `/equipment/material/record/revert?a=${123}&b=${true}`,
 				method: 'post',
 				data
 			});

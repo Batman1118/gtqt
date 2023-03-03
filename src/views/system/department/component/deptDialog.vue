@@ -88,7 +88,6 @@ export default defineComponent({
                 {id:1,name:'公司'},
                 {id:2,name:'事业部'},
                 {id:3,name:'车间'},
-                {id:4,name:'班组'}
             ] // 部门数据
         });
 

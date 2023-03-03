@@ -161,7 +161,7 @@ const openSafetyGoodsAndEquipmentDialog =
 const changeSmallClassify = (id: number | null) => {
     dialogState.safetyGoodsAndEquipmentForm.smallClassifyId = null;
     dialogState.goodsSmallClassifyList = dialogState.goodsBigClassifyList[dialogState.goodsBigClassifyList.
-    findIndex(item => item.id === (dialogState.safetyGoodsAndEquipmentForm.bigClassifyId || id))].childList as Array<BigClassifyType>;
+    findIndex(item => item.id === (dialogState.safetyGoodsAndEquipmentForm.bigClassifyId ?? id))].childList as Array<BigClassifyType>;
 }
 
 const submitSafetyGoodsAndEquipment = () => {

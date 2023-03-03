@@ -202,7 +202,7 @@ const refreshInvalidDeal = (value: InvalidDealFormType) => {
             }
         }
     }
-}
+};
 
 const handleSelectionChange = (val: materialType []) => {
     returnAndWatchState.returnFormList.materialList = val.map((item: materialType) => {
@@ -216,7 +216,7 @@ const handleSelectionChange = (val: materialType []) => {
 
 const filterMaterialStatus = (value: number) => {
     return returnAndWatchState.reasonList.find(item => item.id === value)?.name
-}
+};
 
 const emit = defineEmits(['refreshReturnData']);
 
