@@ -99,7 +99,6 @@ interface DeptData {}
 interface roleData {}
 interface dutyData {}
 interface sexData {}
-interface type {}
 interface UserState {
     title: string;
     disabled: boolean;
@@ -113,7 +112,6 @@ interface UserState {
         phone: string;
         email: string;
         gender: number | null;
-        type: number | null;
         password: string;
         expireTime: string;
         status: number;
@@ -126,7 +124,6 @@ interface UserState {
     roleData: Array<roleData>;
     dutyData: Array<dutyData>;
     sexList: Array<sexData>;
-    userTypeList: Array<type>;
 }
 
 export default defineComponent({
@@ -148,7 +145,6 @@ export default defineComponent({
                 gender: null, // 性别
                 password: '', // 账户密码
                 positionId: null, // 岗位
-                type: null, // 用户类型
                 expireTime: '', // 账户过期
                 status: 1 // 用户状态
             },
@@ -159,7 +155,6 @@ export default defineComponent({
                 depId: [{ required: true, message: '请选择部门', trigger: 'change' }],
                 positionId: [{ required: true, message: '请选择职务', trigger: 'change' }],
                 phone: [{ required: true, message: '请填写手机号', trigger: 'blur' }],
-                type: [{ required: true, message: '请填写用户类型', trigger: 'blur' }],
                 gender: [{ required: true, message: '请选择性别', trigger: 'change' }],
                 expireTime: [{ required: true, message: '请输入账户过期时间', trigger: 'blur' }],
                 password: [{ required: true, message: '请输入账户密码', trigger: 'blur' }],
@@ -170,11 +165,6 @@ export default defineComponent({
             sexList: [
                 { id: 1, name: '男' },
                 { id: 0, name: '女' }
-            ],
-            userTypeList: [
-                { id: 1, name: '超级管理员' },
-                { id: 2, name: '管理员' },
-                { id: 3, name: '普通员工' }
             ]
         });
         // 打开弹窗
@@ -196,7 +186,6 @@ export default defineComponent({
                     identify: '',
                     positionId: null,
                     gender: null,
-                    type: null,
                     password: '',
                     expireTime: '',
                     status: 1

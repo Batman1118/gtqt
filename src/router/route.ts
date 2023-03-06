@@ -112,4 +112,20 @@ export const staticRoutes: Array<RouteRecordRaw> = [
             title: '巡检首页'
         }
     },
+    {
+        path: '/video',
+        name: 'video',
+        component: () => import('/@/views/system/video/index.vue'),
+        meta: {
+            title: '视频设备管理'
+        }
+    },
+    {
+        path: '/specialIndex',
+        name: 'specialIndex',
+        component: () => import('/@/views/specialWorkSystem/specialIndex/index.vue'),
+        meta: {
+            title: '特殊作业首页'
+        }
+    }
 ];
