@@ -15,7 +15,7 @@
                     </el-col>
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                         <el-form-item label="所属部门" prop="bizDepId">
-                            <el-cascader v-model="videoForm.bizDepId" :options="departmentData" :props="{ emitPath: false, checkStrictly: true, value: 'depId', label: 'depName' }" placeholder="请选择部门" clearable class="w100"> </el-cascader>
+                            <el-cascader v-model="videoForm.bizDepId" :options="departmentData" :props="addProps" placeholder="请选择部门" :show-all-levels="false" clearable class="w100"> </el-cascader>
                         </el-form-item>
                     </el-col>
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
@@ -55,7 +55,8 @@ interface UserState {
     videoFormRules:{
 
     },
-    departmentData: Array<DeptData>
+    departmentData: Array<DeptData>;
+    addProps:{}
 }
 
 export default defineComponent({
@@ -78,6 +79,13 @@ export default defineComponent({
                 bizDepId: [{ required: true, message: '请选择部门', trigger: 'change' }]
             },
             departmentData: [], // 部门数据
+            addProps:{
+              expandTrigger: 'hover',
+              emitPath: false,
+              value: 'depId',
+              label: 'depName',
+              checkStrictly: true
+            }
         });
         // 打开弹窗
         const openDialog = (type: string, value: any, departmentList: [], roleList: [], dutyList:[]) => {

@@ -70,6 +70,7 @@
                       :value="item.id"
                   />
                 </el-select>
+                <el-button type="text" size="small">所有记录>></el-button>
               </div>
             </div>
             <div class="chart">
@@ -80,7 +81,7 @@
                 <el-table-column property="operators" label="角色" align="center"/>
                 <el-table-column label="是否持证" align="center" width="180">
                   <template #default="scope">
-                    <el-tag :type="scope.row.status==2?'success':(scope.row.status==8||scope.row.status==9)?'warning':'danger'">{{ scope.row.statusDesc }}</el-tag>
+
                   </template>
                 </el-table-column>
               </el-table>
@@ -94,7 +95,7 @@
                   <el-col :span="5" style="display:flex;align-items: center">
                     <span style="white-space: nowrap">作业类型：</span>
                     <div class="grid-content topInfo">
-                      <el-select v-model="searchWord">
+                      <el-select v-model="searchWord" size="small">
                         <el-option
                             v-for="item in workType"
                             :key="item.id"
@@ -107,7 +108,7 @@
                   <el-col :span="5" style="display:flex;align-items: center">
                     <span style="white-space: nowrap">作业状态：</span>
                     <div class="grid-content topInfo">
-                      <el-select v-model="searchStatus">
+                      <el-select v-model="searchStatus" size="small">
                         <el-option
                             v-for="item in workStatus"
                             :key="item.value"
@@ -120,7 +121,7 @@
                   <el-col :span="5" style="display:flex;align-items: center">
                     <span style="white-space: nowrap">作业部门：</span>
                     <div class="grid-content topInfo">
-                      <el-cascader v-model="searchDep" :options="departmentList" :props="casProps" :show-all-levels="false"/>
+                      <el-cascader size="small" v-model="searchDep" :options="departmentList" :props="casProps" :show-all-levels="false"/>
                     </div>
                   </el-col>
                   <el-col :span="6" style="display:flex;align-items: center;">
@@ -128,6 +129,7 @@
                     <div class="grid-content topInfo">
                       <el-date-picker
                           v-model="searchDate"
+                          size="small"
                           type="daterange"
                           unlink-panels
                           range-separator="至"
@@ -137,8 +139,8 @@
                       />
                     </div>
                   </el-col>
-                  <el-button type="primary" style="margin-left: 20px" @click="searchRecord">查询</el-button>
-                  <el-button plain @click="clearSearch">重置</el-button>
+                  <el-button type="primary" style="margin-left: 20px" @click="searchRecord" size="small">查询</el-button>
+                  <el-button plain @click="clearSearch" size="small">重置</el-button>
                 </el-row>
                 <div class="main-card">
                     <el-row class="cardTop" style="justify-content: space-between">
@@ -497,7 +499,7 @@ export default defineComponent({
           xAxis: [
             {
               type: 'category',
-              data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+              data: ['事业部1', '事业部2', '事业部3', '事业部4', '事业部5', '事业部6', '事业部7'],
               axisTick: {
                 alignWithLabel: true
               }

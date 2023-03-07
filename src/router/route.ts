@@ -127,5 +127,13 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         meta: {
             title: '特殊作业首页'
         }
+    },
+    {
+        path: '/facilityIndex',
+        name: 'facilityIndex',
+        component: () => import('/@/views/facilityManagement/facilityIndex/index.vue'),
+        meta: {
+            title: '设备管理首页'
+        }
     }
 ];
