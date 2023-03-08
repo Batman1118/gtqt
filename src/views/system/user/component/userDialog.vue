@@ -65,13 +65,13 @@
                             </el-input>
                         </el-form-item>
                     </el-col>
-                    <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-                        <el-form-item label="用户类型" prop="type">
-                            <el-select v-model="userForm.type" placeholder="请选择" clearable class="w100">
-                                <el-option v-for="item in userTypeList.filter(item => userForm.type === 1 ? item.id === 1 : item.id !== 1)" :key="item.id" :label="item.name" :value="item.id"> </el-option>
-                            </el-select>
-                        </el-form-item>
-                    </el-col>
+                  <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
+                    <el-form-item label="用户类型" prop="type">
+                      <el-select v-model="userForm.type" placeholder="请选择" clearable class="w100">
+                        <el-option v-for="item in userTypeList.filter(item => userForm.type === 1 ? item.id === 1 : item.id !== 1)" :key="item.id" :label="item.name" :value="item.id"> </el-option>
+                      </el-select>
+                    </el-form-item>
+                  </el-col>
                     <!--					<el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">-->
                     <!--						<el-form-item label="用户状态">-->
                     <!--							<el-switch v-model="userForm.status" inline-prompt active-value = 1 inactive-value= 0 active-text="启" inactive-text="禁"></el-switch>-->
@@ -99,6 +99,7 @@ interface DeptData {}
 interface roleData {}
 interface dutyData {}
 interface sexData {}
+interface type {}
 interface UserState {
     title: string;
     disabled: boolean;
@@ -112,6 +113,7 @@ interface UserState {
         phone: string;
         email: string;
         gender: number | null;
+        type: number | null;
         password: string;
         expireTime: string;
         status: number;
@@ -124,6 +126,7 @@ interface UserState {
     roleData: Array<roleData>;
     dutyData: Array<dutyData>;
     sexList: Array<sexData>;
+    userTypeList: Array<type>;
 }
 
 export default defineComponent({
@@ -145,6 +148,7 @@ export default defineComponent({
                 gender: null, // 性别
                 password: '', // 账户密码
                 positionId: null, // 岗位
+                type: null, // 用户类型
                 expireTime: '', // 账户过期
                 status: 1 // 用户状态
             },
@@ -155,6 +159,7 @@ export default defineComponent({
                 depId: [{ required: true, message: '请选择部门', trigger: 'change' }],
                 positionId: [{ required: true, message: '请选择职务', trigger: 'change' }],
                 phone: [{ required: true, message: '请填写手机号', trigger: 'blur' }],
+                type: [{ required: true, message: '请填写用户类型', trigger: 'blur' }],
                 gender: [{ required: true, message: '请选择性别', trigger: 'change' }],
                 expireTime: [{ required: true, message: '请输入账户过期时间', trigger: 'blur' }],
                 password: [{ required: true, message: '请输入账户密码', trigger: 'blur' }],
@@ -165,6 +170,11 @@ export default defineComponent({
             sexList: [
                 { id: 1, name: '男' },
                 { id: 0, name: '女' }
+            ],
+            userTypeList: [
+              { id: 1, name: '超级管理员' },
+              { id: 2, name: '管理员' },
+              { id: 3, name: '普通员工' }
             ]
         });
         // 打开弹窗
@@ -186,6 +196,7 @@ export default defineComponent({
                     identify: '',
                     positionId: null,
                     gender: null,
+                    type: null,
                     password: '',
                     expireTime: '',
                     status: 1
