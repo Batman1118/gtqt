@@ -103,37 +103,5 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         meta: {
             title: '安全物资与设备'
         }
-    },
-    {
-        path: '/inspectIndex2',
-        name: 'inspectIndex2',
-        component: () => import('/@/views/intellectInspect/inspectIndex2/index.vue'),
-        meta: {
-            title: '巡检首页'
-        }
-    },
-    {
-        path: '/video',
-        name: 'video',
-        component: () => import('/@/views/system/video/index.vue'),
-        meta: {
-            title: '视频设备管理'
-        }
-    },
-    {
-        path: '/specialIndex',
-        name: 'specialIndex',
-        component: () => import('/@/views/specialWorkSystem/specialIndex/index.vue'),
-        meta: {
-            title: '特殊作业首页'
-        }
-    },
-    {
-        path: '/facilityIndex',
-        name: 'facilityIndex',
-        component: () => import('/@/views/facilityManagement/facilityIndex/index.vue'),
-        meta: {
-            title: '设备管理首页'
-        }
     }
 ];
