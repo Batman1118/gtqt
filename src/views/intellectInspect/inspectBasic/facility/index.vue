@@ -29,6 +29,7 @@
                 <el-table-column type="index" label="序号" width="60" />
                 <el-table-column prop="region" label="设备区域名称" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="regionType" label="设备区域类型" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="regionDepartment" label="所属部门" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="createByUserName" label="创建人" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="gmtCreate" label="创建时间" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="lastEditUserName" label="最后修改人" show-overflow-tooltip></el-table-column>
@@ -107,6 +108,7 @@ export default defineComponent({
         });
         // 初始化表格数据
         const initFacilityAreaTableData = async () => {
+            debugger
             let res = await facilityAreaApi().getFacilityAreaList(state.facilityAreaData.params);
             if (res.data.code === '200') {
                 state.facilityAreaData.data = res.data.data.records;

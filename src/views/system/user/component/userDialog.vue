@@ -26,11 +26,11 @@
                         </el-form-item>
                     </el-col>
                     <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-                      <el-form-item label="职务" prop="positionId">
-                        <el-select v-model="userForm.positionId" placeholder="请选择" clearable class="w100">
-                          <el-option v-for="item in dutyData" :key="item.positionId" :label="item.positionName" :value="item.positionId"> </el-option>
-                        </el-select>
-                      </el-form-item>
+                        <el-form-item label="职务" prop="positionId">
+                            <el-select v-model="userForm.positionId" placeholder="请选择" clearable class="w100">
+                                <el-option v-for="item in dutyData" :key="item.positionId" :label="item.positionName" :value="item.positionId"> </el-option>
+                            </el-select>
+                        </el-form-item>
                     </el-col>
                     <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
                         <el-form-item label="手机号" prop="phone">
@@ -172,10 +172,10 @@ export default defineComponent({
                 { id: 0, name: '女' }
             ],
             userTypeList: [
-              { id: 1, name: '超级管理员' },
-              { id: 2, name: '管理员' },
-              { id: 3, name: '普通员工' }
-            ]
+                { id: 1, name: '超级管理员' },
+                { id: 2, name: '管理员' },
+                { id: 3, name: '普通员工' }
+            ],
         });
         // 打开弹窗
         const openDialog = (type: string, value: any, departmentList: [], roleList: [], dutyList:[]) => {

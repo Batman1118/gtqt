@@ -31,15 +31,15 @@
                 <el-table-column prop="username" label="用户名" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="realName" label="真实姓名" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="gender" label="性别" show-overflow-tooltip>
-                  <template #default="scope">
-                    <el-tag type="success" v-if="scope.row.gender == 1">男</el-tag>
-                    <el-tag type="success" v-else-if="scope.row.gender == 0">女</el-tag>
-                  </template>
+                    <template #default="scope">
+                        <el-tag type="success" v-if="scope.row.gender == 1">男</el-tag>
+                        <el-tag type="success" v-else-if="scope.row.gender == 0">女</el-tag>
+                    </template>
                 </el-table-column>
                 <el-table-column prop="positionId" label="职务" show-overflow-tooltip>
-                  <template #default="scope">
-                    {{ parseNumber(scope.row.positionId) }}
-                  </template>
+                    <template #default="scope">
+                        {{ parseNumber(scope.row.positionId) }}
+                    </template>
                 </el-table-column>
                 <el-table-column prop="type" label="职务" show-overflow-tooltip>
                     <template #default="scope">
@@ -143,10 +143,10 @@ export default defineComponent({
             roleList: [],
             dutyList: [],
             props: {
-              label: 'depName',
-              value: 'depId',
-              checkStrictly: true,
-              emitPath: false
+                label: 'depName',
+                value: 'depId',
+                checkStrictly: true,
+                emitPath: false
             },
             userTypeList: [
                 { id: 1, name: '超级管理员' },
@@ -196,17 +196,17 @@ export default defineComponent({
             }
         };
 
-      const getDutyData = async () => {
-        let res = await dutyApi().getAllList({positionName: '',positionCode: ''});
-        if (res.data.code === '200') {
-          state.dutyList = res.data.data;
-        } else {
-          ElMessage({
-            type: 'warning',
-            message: res.data.msg
-          });
-        }
-      };
+        const getDutyData = async () => {
+            let res = await dutyApi().getAllList({positionName: '',positionCode: ''});
+            if (res.data.code === '200') {
+                state.dutyList = res.data.data;
+            } else {
+                ElMessage({
+                    type: 'warning',
+                    message: res.data.msg
+                });
+            }
+        };
 
         // 打开新增修改用户弹窗
         const onOpenUserDialog = (type: string, value: any) => {
@@ -250,10 +250,6 @@ export default defineComponent({
         };
         // 页面加载时
         onMounted(() => {
-            let a = { name: 1, c: { name: 1 } };
-            let b = Object.assign({}, a);
-            b.c.name = 2;
-            console.log(a.c.name);
             initUserTableData();
             getDepartmentData();
             getRoleData();

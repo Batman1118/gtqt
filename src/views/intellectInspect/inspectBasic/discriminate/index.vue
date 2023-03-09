@@ -27,6 +27,9 @@
                 <el-table-column type="index" label="序号" width="60" />
                 <el-table-column prop="rfidName" label="RFID名称" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="rfid" label="RFID编码" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="exceptionHandler" label="异常处理人" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="exceptionHandlerPhone" label="异常处理人手机号" show-overflow-tooltip></el-table-column>
+                <el-table-column prop="rfidDepartment" label="RFID所属车间" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="createUserName" label="创建人" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="gmtCreate" label="创建时间" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="lastEditUserName" label="最后修改人" show-overflow-tooltip></el-table-column>
@@ -54,6 +57,7 @@ import RFIDDialog from './components/RFIDDialog.vue';
 import { RFIDApi } from '/@/api/intellectInspectSystem/RFID';
 import { Edit, View, Plus, Delete, Refresh, Search, Download } from '@element-plus/icons-vue';
 import type { UploadProps, UploadUserFile } from 'element-plus'
+import {departmentApi} from "/@/api/systemManage/department";
 // 定义接口来定义对象的类型
 interface TableData {
     quota: string;
@@ -67,6 +71,7 @@ interface TableData {
 interface TableDataState {
     RFIDData: {
         data: Array<TableData>;
+        departmentList: [];
         total: number;
         loading: boolean;
         params: {
@@ -86,6 +91,7 @@ export default defineComponent({
         const state = reactive<TableDataState>({
             RFIDData: {
                 data: [],
+                departmentList: [],
                 total: 0,
                 loading: false,
                 params: {
@@ -113,7 +119,7 @@ export default defineComponent({
 
         // 打开弹窗
         const onOpenDialogRef = (type: string, value: any) => {
-            RFIDDialogRef.value.openRFIDDialog(type, value);
+            RFIDDialogRef.value.openRFIDDialog(type, value, state.departmentList);
         };
         // 删除
         const onDelProductionDevice = (row: any) => {
@@ -141,6 +147,18 @@ export default defineComponent({
                 .catch(() => {});
         };
 
+        const getDepartmentData = async () => {
+            let res = await departmentApi().getDepartmentList();
+            if (res.data.code === '200') {
+                state.departmentList = res.data.data;
+            } else {
+                ElMessage({
+                    type: 'warning',
+                    message: res.data.msg
+                });
+            }
+        };
+
         const handleSearch = () => {
             initRFIDTableData();
         };
@@ -157,6 +175,7 @@ export default defineComponent({
         // 页面加载时
         onMounted(() => {
             initRFIDTableData();
+            getDepartmentData();
         });
 
         return {

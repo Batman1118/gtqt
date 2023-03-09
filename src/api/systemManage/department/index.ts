@@ -32,6 +32,13 @@ export function departmentApi() {
                 method: 'post',
                 data: value
             });
+        },
+        getByDepId: (value: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/schedule/group/list`,
+                method: 'post',
+                data: value
+            });
         }
     };
 }

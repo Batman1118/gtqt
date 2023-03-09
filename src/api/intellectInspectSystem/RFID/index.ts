@@ -34,6 +34,15 @@ export function RFIDApi() {
                 data: data
             });
         },
+
+        // v1
+        getRFIDById: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/SafeCheckRfid/select/getRfidById`,
+                method: 'post',
+                data: data
+            });
+        },
         // v1
         getAllRFIDList: () => {
             return request({

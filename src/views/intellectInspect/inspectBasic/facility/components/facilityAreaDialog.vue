@@ -5,14 +5,19 @@
                 <el-row :gutter="35">
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                         <el-form-item label="设备区域名称" prop="region">
-                            <el-input class="input-length" v-model.trim="facilityAreaForm.region" placeholder="请输入设备区域名称" clearable></el-input>
+                            <el-input class="input-add" v-model.trim="facilityAreaForm.region" placeholder="请输入设备区域名称" clearable></el-input>
                         </el-form-item>
                     </el-col>
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
                         <el-form-item label="设备区域类型" prop="regionTypeId">
-                            <el-select class="input-length" v-model="facilityAreaForm.regionTypeId" placeholder="请选择设备区域类型" clearable filterable>
+                            <el-select class="input-add" v-model="facilityAreaForm.regionTypeId" placeholder="请选择设备区域类型" clearable filterable>
                                 <el-option v-for="item in facilityAreaTypeList" :key="item.id" :label="item.regionType" :value="item.id"></el-option>
                             </el-select>
+                        </el-form-item>
+                    </el-col>
+                    <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+                        <el-form-item label="所属部门" prop="regionDepartmentId">
+                            <el-cascader :options="departmentData" :props="{ emitPath: false, checkStrictly: true, value: 'depId', label: 'depName' }" placeholder="请输入RFID所属车间" clearable class="input-add" v-model="facilityAreaForm.regionDepartmentId"> </el-cascader>
                         </el-form-item>
                     </el-col>
                 </el-row>
@@ -28,14 +33,18 @@
 </template>
 
 <script lang="ts">
+import {departmentApi} from "/@/api/systemManage/department";
+
 interface stateType {
     isShowFacilityAreaDialog: Boolean;
     facilityAreaForm: {
         region: string;
         regionTypeId: number | null;
+        regionDepartmentId: number | null;
     };
     title: string;
     facilityAreaTypeList: Array<facilityAreaTypeState>;
+    departmentData: [];
     facilityAreaFormRules: {};
 }
 interface facilityAreaTypeState {
@@ -43,7 +52,7 @@ interface facilityAreaTypeState {
     id: number;
 }
 
-import { reactive, toRefs, ref } from 'vue';
+import {reactive, toRefs, ref, onMounted} from 'vue';
 import { facilityAreaApi } from '/@/api/intellectInspectSystem/facilityAreaManage';
 import { ElMessage } from 'element-plus';
 export default {
@@ -53,14 +62,17 @@ export default {
         const state = reactive<stateType>({
             title: '',
             facilityAreaTypeList: [],
+            departmentData: [],
             isShowFacilityAreaDialog: false,
             facilityAreaForm: {
                 region: '',
-                regionTypeId: null
+                regionTypeId: null,
+                regionDepartmentId: null
             },
             facilityAreaFormRules: {
                 region: [{ required: true, message: '请填写设备区域名称', trigger: 'blur' }],
-                regionTypeId: [{ required: true, message: '请选择设备区域类型', trigger: 'change' }]
+                regionTypeId: [{ required: true, message: '请选择设备区域类型', trigger: 'change' }],
+                regionDepartmentId: [{ required: true, message: '请选择所属部门', trigger: 'change' }]
             }
         });
 
@@ -75,7 +87,8 @@ export default {
                 state.title = '新增设备区域';
                 state.facilityAreaForm = {
                     region: '',
-                    regionTypeId: null
+                    regionTypeId: null,
+                    regionDepartmentId: null
                 };
             } else {
                 state.title = '修改设备区域';
@@ -85,9 +98,23 @@ export default {
                         if (res.data.code === '200') {
                             state.facilityAreaForm = JSON.parse(JSON.stringify(res.data.data));
                         } else {
-                        }
-                    })
-                    .catch((error) => {});
+                    }
+                })
+                .catch((error) => {
+
+                });
+            }
+        };
+
+        const getDepartmentData = async () => {
+            let res = await departmentApi().getDepartmentList();
+            if (res.data.code === '200') {
+                state.departmentData = res.data.data;
+            } else {
+                ElMessage({
+                    type: 'warning',
+                    message: res.data.msg
+                });
             }
         };
 
@@ -136,6 +163,9 @@ export default {
                 }
             });
         };
+        onMounted(() => {
+            getDepartmentData();
+        })
 
         return {
             ...toRefs(state),
