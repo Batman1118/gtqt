@@ -1,14 +1,25 @@
 <template>
-    <div class="home-container">
+    <div class="home-container" :class="isFull==true?'container':''" id="bigScreen">
       <div class="full">
-        全屏
+        <el-button v-if="isFull==false" type="text" style="height: 34px" @click="toFullscreen">
+          <el-icon style="vertical-align: middle">
+            <FullScreen />
+          </el-icon>
+          <span style="vertical-align: middle">全屏</span>
+        </el-button>
+        <el-button v-else type="text" style="height: 34px" @click="toFullscreen">
+          <el-icon style="vertical-align: middle">
+            <Close />
+          </el-icon>
+          <span style="vertical-align: middle">退出全屏</span>
+        </el-button>
       </div>
         <div class="topChart">
           <div class="chart-item">
             <div class="chart-tit">
               <span class="tit">八大作业各分类分布图</span>
               <div class="filter-part filter-part2">
-                <el-cascader v-model="chartSearch1.searchDep" :options="departmentList" :props="casProps" :show-all-levels="false" size="small"/>
+                <el-cascader :teleported="false" v-model="chartSearch1.searchDep" :options="departmentList" :props="casProps" :show-all-levels="false" size="small"/>
               </div>
             </div>
             <div class="chart" :id="zyfb"></div>
@@ -23,8 +34,8 @@
             <div class="chart-tit">
               <span class="tit">各事业部关联作业分析</span>
               <div class="filter-part">
-                <el-cascader v-model="chartSearch2.searchDep" :options="departmentList" :props="casProps" :show-all-levels="false" size="small"/>
-                <el-select v-model="chartSearch2.type" size="small">
+                <el-cascader :teleported="false" v-model="chartSearch2.searchDep" :options="departmentList" :props="casProps" :show-all-levels="false" size="small"/>
+                <el-select v-model="chartSearch2.type" size="small" :teleported="false">
                   <el-option
                       v-for="item in workType1"
                       :key="item.id"
@@ -42,7 +53,7 @@
             <div class="chart-tit">
               <span class="tit">关联作业趋势图</span>
               <div class="filter-part filter-part2">
-                <el-cascader v-model="chartSearch3.searchDep" :options="departmentList" :props="casProps" :show-all-levels="false" size="small"/>
+                <el-cascader :teleported="false" v-model="chartSearch3.searchDep" :options="departmentList" :props="casProps" :show-all-levels="false" size="small"/>
               </div>
             </div>
             <div class="chart" :id="zyqs"></div>
@@ -58,13 +69,13 @@
                     active-text="作业人"
                     inactive-text="监护人"
                 />
-                <el-select v-model="chartSearch4.period" size="small">
+                <el-select :teleported="false" v-model="chartSearch4.period" size="small">
                   <el-option label="近7天" value="week"/>
                   <el-option label="近30天" value="month"/>
                   <el-option label="近90天" value="season"/>
                   <el-option label="近1年" value="year"/>
                 </el-select>
-                <el-select v-model="chartSearch4.workType" size="small">
+                <el-select :teleported="false" v-model="chartSearch4.workType" size="small">
                   <el-option
                       v-for="item in workType1"
                       :key="item.id"
@@ -76,7 +87,7 @@
               </div>
             </div>
             <div class="chart">
-              <el-table ref="multipleTableRef" :data="warningData" style="width: 100%" :header-cell-style="{ background: '#fafafa' }">
+              <el-table ref="multipleTableRef" :data="warningData" style="width: 100%" :header-cell-style="isFull==true?{background: none}:{ background: '#fafafa' }">
                 <el-table-column property="name" label="姓名" width="180" align="center"/>
                 <el-table-column property="dep" label="所属部门" align="center"/>
                 <el-table-column property="warning" label="异常报警次数" align="center"/>
@@ -97,7 +108,7 @@
                   <el-col :span="5" style="display:flex;align-items: center">
                     <span style="white-space: nowrap">作业类型：</span>
                     <div class="grid-content topInfo">
-                      <el-select v-model="searchWord" size="small">
+                      <el-select :teleported="false" v-model="searchWord" size="small">
                         <el-option
                             v-for="item in workType"
                             :key="item.id"
@@ -110,7 +121,7 @@
                   <el-col :span="5" style="display:flex;align-items: center">
                     <span style="white-space: nowrap">作业状态：</span>
                     <div class="grid-content topInfo">
-                      <el-select v-model="searchStatus" size="small">
+                      <el-select :teleported="false" v-model="searchStatus" size="small">
                         <el-option
                             v-for="item in workStatus"
                             :key="item.value"
@@ -123,7 +134,7 @@
                   <el-col :span="5" style="display:flex;align-items: center">
                     <span style="white-space: nowrap">作业部门：</span>
                     <div class="grid-content topInfo">
-                      <el-cascader size="small" v-model="searchDep" :options="departmentList" :props="casProps" :show-all-levels="false"/>
+                      <el-cascader :teleported="false" size="small" v-model="searchDep" :options="departmentList" :props="casProps" :show-all-levels="false"/>
                     </div>
                   </el-col>
                   <el-col :span="6" style="display:flex;align-items: center;">
@@ -132,6 +143,7 @@
                       <el-date-picker
                           v-model="searchDate"
                           size="small"
+                          :teleported="false"
                           type="daterange"
                           unlink-panels
                           range-separator="至"
@@ -168,7 +180,7 @@
                         </el-col>
                     </el-row>
                     <el-table ref="multipleTableRef" :data="workData" style="width: 100%" :header-cell-style="{ background: '#fafafa' }">
-                        <el-table-column property="num" label="作业证编号" width="180" align="center"/>
+                        <el-table-column property="num" label="作业证编号" align="center"/>
                       <el-table-column property="dep" label="部门" align="center"/>
                         <el-table-column property="applyer" label="申请人" align="center"/>
                         <el-table-column property="worker" label="作业人" align="center"/>
@@ -190,7 +202,7 @@
                         </el-table-column>
                       <el-table-column property="message" label="报警信息" align="center">
                         <template #default="scope">
-                          <el-button type="text" size="small" v-if="scope.row.message == 1">查看报警信息</el-button>
+                          <el-button type="text" size="small" v-if="scope.row.message == 1">查看</el-button>
                           <span v-else>无</span>
                         </template>
                       </el-table-column>
@@ -254,6 +266,7 @@ import { Session } from '/@/utils/storage';
 import { useRouter } from 'vue-router';
 import { Edit, View, Plus, Delete, Refresh, Search, Finished, Download, FolderChecked } from '@element-plus/icons-vue';
 import { ElTable, ElMessage } from 'element-plus';
+import { specialIndexApi } from '/@/api/specialWorkSystem/specialIndex';
 import { workApplyApi } from '/@/api/specialWorkSystem/workApply';
 import type { TabsPaneContext } from 'element-plus';
 import type { FormInstance, FormRules } from 'element-plus'
@@ -261,6 +274,7 @@ import {teamManageApi} from "/@/api/systemManage/basicDateManage/personShiftMana
 import Cookies from 'js-cookie';
 import axios from 'axios';
 import * as echarts from "echarts";
+import screenfull from "screenfull";
 
 // 定义接口来定义对象的类型
 interface stateType {
@@ -294,6 +308,8 @@ interface stateType {
     reviewForm: object;
     reviewRules: object;
     warningData: Array<any>;
+    isFull:boolean;
+    themeColor:string
 }
 interface type {
     id: number;
@@ -345,6 +361,8 @@ export default defineComponent({
             searchStatus: null,
             chartSearch1: {
               searchDep: null,
+              startTime: '2023-03-08',
+              endTime: '2023-02-08',
               period: 'month'
             },
             chartSearch2: {
@@ -407,6 +425,8 @@ export default defineComponent({
                 message: 0
               }
             ],
+            isFull: false,
+            themeColor: '#333',
             workTimeList: [],
             multipleSelection: [],
             approveInfo: {
@@ -492,7 +512,35 @@ export default defineComponent({
         initSlfx()
         initZyqs()
       });
-
+      const toFullscreen =()=>{
+        state.isFull = !state.isFull
+        if(state.isFull == true){
+          state.themeColor = '#11FEEE'
+        }else{
+          state.themeColor = '#333'
+        }
+        initZyfb()
+        initSlfx()
+        initZyqs()
+        console.log(state.isFull,'quanp',state.themeColor)
+        const element = document.getElementById('bigScreen')
+        if (!screenfull.isEnabled) {
+          ElMessage.warning('暂不不支持全屏');
+          return false;
+        }
+        screenfull.toggle(element);
+      }
+      const getTypePie = async ()=>{
+        let res = await specialIndexApi().analyseType(state.chartSearch1.startTime,state.chartSearch1.endTime,state.chartSearch1.searchDep);
+        if (res.data.code === '200') {
+          console.log(res.data,'666666666')
+        } else {
+          ElMessage({
+            type: 'warning',
+            message: res.data.msg
+          });
+        }
+      }
       type EChartsOption = echarts.EChartsOption
       const initZyfb =()=>{
         let dom = document.getElementById(zyfb.value);
@@ -505,7 +553,15 @@ export default defineComponent({
           legend: {
             orient: 'vertical',
             left: 'left',
-            top: 'center'
+            top: 'center',
+            textStyle: {
+              // 设置默认的文字颜色
+              color: state.themeColor,
+              fontSize: 12
+            },
+            itemStyle: {
+              borderWidth: 0 // 设置图例边框宽度为0
+            }
           },
           series: [
             {
@@ -574,6 +630,9 @@ export default defineComponent({
               data: ['事业部1', '事业部2', '事业部3', '事业部4', '事业部5', '事业部6', '事业部7'],
               axisTick: {
                 alignWithLabel: true
+              },
+              axisLabel: {
+                color: state.themeColor
               }
             }
           ],
@@ -604,7 +663,10 @@ export default defineComponent({
         option = {
           xAxis: {
             type: 'category',
-            data: ['四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月', '一月', '二月', '三月']
+            data: ['四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月', '一月', '二月', '三月'],
+            axisLabel: {
+              color: state.themeColor
+            }
           },
           yAxis: {
             type: 'value'
@@ -797,6 +859,7 @@ export default defineComponent({
             zyfb,
             slfx,
             zyqs,
+            toFullscreen,
             handleReview,
             submitReview,
             reLoadData,
@@ -828,6 +891,15 @@ $homeNavLengh: 8;
     &::-webkit-scrollbar {
       display: none; /* Chrome Safari */
     }
+    .full{
+      position:fixed;
+      height: 34px;
+      line-height: 34px;
+      top: 80px;
+      right: 20px;
+      z-index: 99999;
+    }
+
     .demo-tabs {
         width: 100%;
         height: 100%;
@@ -1210,6 +1282,175 @@ $homeNavLengh: 8;
             }
         }
     }
+}
+
+.container{
+  padding: 20px;
+  background: url('../../../assets/spwbg.png') no-repeat center;
+
+  .full{
+    position:fixed;
+    background: #fff;
+    border-radius: 17px;
+    box-shadow: 3px 3px 12px rgba(0,0,0,.2);
+    height: 34px;
+    line-height: 34px;
+    top: 0;
+    right: 20px;
+    z-index: 99999;
+  }
+  .topChart{
+    .chart-item{
+      border-radius: 4px;
+      background: rgba(8, 109, 209, 0.2);
+      border: 1px solid rgba(54, 252, 252, .6);
+      backdrop-filter: blur(5px);
+      position: relative;
+      z-index: 2;
+      &:last-of-type{
+        position: relative;
+        z-index: 1;
+      }
+      .el-radio.is-bordered.is-checked{
+        border-color: #11FEEE !important;
+        :deep(.el-radio__inner){
+          border-color: #11FEEE !important;
+          background: #11FEEE !important;
+        }
+        :deep(.el-radio__label){
+          color: #11FEEE !important
+        }
+      }
+      .chart-tit{
+        .tit{
+          color: #11FEEE;
+        }
+        ::v-deep(.el-popper){
+          background-color: rgba(10,31,92,1);
+          border: 1px solid rgba(17,254,238,.4);
+          color: #11FEEE;
+          .el-cascader-node__label{
+            color: #11FEEE;
+          }
+          .el-icon{
+            color: #11FEEE;
+          }
+          .el-select-dropdown__item{
+            color: #11FEEE;
+          }
+          .el-select-dropdown__item.hover{
+            background: #0049af;
+          }
+        }
+        ::v-deep(.el-popper__arrow){
+          &::before{
+            background-color: rgba(10,31,92,.6) !important;
+            border: 1px solid rgba(17,254,238,.4);
+          }
+        }
+        ::v-deep(.el-input__wrapper){
+          box-shadow: none;
+          border: 1px solid rgba(17,254,238,.2);
+          background: rgba(10,31,92,.6) !important;
+          height: 1.5rem;
+          color: #11FEEE;
+
+          input{
+            font-size: 0.8rem;
+            color: #11FEEE;
+          }
+          .el-icon{
+            color: #11FEEE;
+          }
+        }
+      }
+      .chart{
+        .el-table {
+          color: #11FEEE !important;
+          background-color: rgba(0,0,0,0) !important;
+          :deep(thead){
+            color: #11FEEE !important;
+          }
+          :deep(tr){
+            background-color: rgba(0,0,0,0) !important;
+            .el-table__cell{
+              background-color: rgba(0,0,0,0) !important;
+            }
+          }
+        }
+      }
+    }
+  }
+  .homeCard{
+    border-radius: 4px;
+    background: rgba(8, 109, 209, 0.2);
+    border: 1px solid rgba(54, 252, 252, .6);
+    backdrop-filter: blur(5px);
+    position: relative;
+    z-index: 3;
+    .el-row{
+      &>div{
+        &>span{
+          color: #11FEEE;
+        }
+      }
+    }
+    .el-table {
+      color: #11FEEE !important;
+      background-color: rgba(0,0,0,0) !important;
+      :deep(thead){
+        color: #11FEEE !important;
+      }
+      :deep(tr){
+        background-color: rgba(0,0,0,0) !important;
+        .el-table__cell{
+          background-color: rgba(0,0,0,0) !important;
+        }
+        .el-table-fixed-column--right{
+          background-color: #092846 !important
+        }
+      }
+    }
+
+    ::v-deep(.el-popper){
+      background-color: rgba(10,31,92,1);
+      border: 1px solid rgba(17,254,238,.4);
+      color: #11FEEE;
+      .el-cascader-node__label{
+        color: #11FEEE;
+      }
+      .el-icon{
+        color: #11FEEE;
+      }
+      .el-select-dropdown__item{
+        color: #11FEEE;
+      }
+      .el-select-dropdown__item.hover{
+        background: #0049af;
+      }
+    }
+    ::v-deep(.el-popper__arrow){
+      &::before{
+        background-color: rgba(10,31,92,.6) !important;
+        border: 1px solid rgba(17,254,238,.4);
+      }
+    }
+    ::v-deep(.el-input__wrapper){
+      box-shadow: none;
+      border: 1px solid rgba(17,254,238,.2);
+      background: rgba(10,31,92,.6) !important;
+      height: 1.5rem;
+      color: #11FEEE;
+
+      input{
+        font-size: 0.8rem;
+        color: #11FEEE;
+      }
+      .el-icon{
+        color: #11FEEE;
+      }
+    }
+  }
 }
 .el-card {
     border: 0;
