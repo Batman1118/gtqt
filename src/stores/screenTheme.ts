@@ -10,12 +10,16 @@ import { screenThemeState } from './interface';
 export const useScreenTheme = defineStore('screenTheme', {
     state: (): screenThemeState => ({
         screenTheme:{
-            isDark: true
+            isDark: true,
+            depId: 1
         }
     }),
     actions: {
         async setScreenTheme(value: any) {
             this.screenTheme.isDark = value;
+        },
+        async setDepId(value: any) {
+            this.screenTheme.depId = value;
         }
     },
 });

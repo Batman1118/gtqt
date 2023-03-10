@@ -54,7 +54,8 @@ export interface loginInfoState {
 
 export interface screenThemeState {
     screenTheme: {
-        isDark: boolean
+        isDark: boolean,
+        depId: number
     }
 }
 

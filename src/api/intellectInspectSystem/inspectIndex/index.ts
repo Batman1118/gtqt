@@ -10,5 +10,32 @@ export function inspectIndexApi() {
                 data: data
             });
         },
+
+        //
+        falseAlarmStatus: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/SafeCheck/abnormalWorkOrder/update/falseAlarmStatusById`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        //
+        acceptedStatus: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/SafeCheck/abnormalWorkOrder/update/acceptedStatusById`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        //
+        getListImages: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/SafeCheck/abnormalWorkOrder/select/listImagesById`,
+                method: 'post',
+                data: data
+            });
+        },
     };
 }
