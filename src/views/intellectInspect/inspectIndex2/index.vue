@@ -183,6 +183,7 @@ import { Edit, View, Plus, Delete, Refresh, Search, Download } from '@element-pl
 import { ElTable } from 'element-plus';
 import { FormInstance, FormRules, ElMessage } from 'element-plus';
 import { inspectRecordApi } from '/@/api/intellectInspectSystem/inspectRecord';
+import { inspectIndexApi } from '/@/api/intellectInspectSystem/inspectIndex'
 import { useRouter } from 'vue-router';
 import * as echarts from 'echarts'
 import inspectRecordDialog from './components/inspectRecordDialog.vue';
@@ -323,6 +324,7 @@ export default {
         // 页面载入时执行方法
         onMounted(() => {
             getInspectRecord();
+            getListExcepOrder();
             getDayData();
             getDepartmentData();
             initXjLine()
@@ -509,7 +511,7 @@ export default {
             myChart.resize();
           });
         }
-        // 分页获取工作时段列表
+        // 分页获取
         const getInspectRecord = async () => {
             const data = { pageSize: state.pageSize, pageIndex: state.pageIndex };
             let res = await inspectRecordApi().getInspectRecordByIndex(data);
@@ -522,6 +524,19 @@ export default {
                     message: res.data.msg
                 });
             }
+        };
+        // 分页获取
+        const getListExcepOrder = async () => {
+          const data = { pageSize: state.pageSize, pageIndex: state.pageIndex };
+          let res = await inspectIndexApi().getListExcepOrderByPage(data);
+          if (res.data.code === '200') {
+            console.log(res.data,'res')
+          } else {
+            ElMessage({
+              type: 'warning',
+              message: res.data.msg
+            });
+          }
         };
         //获取部门
         const getDepartmentData = async () => {
@@ -872,7 +887,6 @@ $homeNavLengh: 8;
     line-height: 34px;
     top: 0;
     right: 20px;
-    z-index: 99999;
   }
   .topChart{
     .chart-item{
