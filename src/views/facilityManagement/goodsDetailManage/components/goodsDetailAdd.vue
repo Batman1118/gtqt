@@ -187,7 +187,8 @@ const openGoodsDetailAddDialog = async (title: string, value: GoodsDetailDataTyp
         endRfid:  null ,
         wareHousingCount:  null,
     };
-    goodsDetailAddState.classifyList = goodsDetailAddState.departmentList.find(item => item.depId === userInfo.userInfos.depId)?.classificationList as Array<ClassificationListType>
+    goodsDetailAddState.classifyList = goodsDetailAddState.departmentList.find(item => item.depId === userInfo.userInfos.depId)
+        ?.classificationList as Array<ClassificationListType>
 }
 
 // const changeDepartment = (value: number | null) => {

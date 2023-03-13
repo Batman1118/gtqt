@@ -106,12 +106,12 @@ export default {
             personType: null,
         });
 
-        const showApproveItemDialog = (type: string, value: {}, index: number, approveLevelForm: { type: number }, standardList: [], actionList: []) => {
+        const showApproveItemDialog = (type: string, value: {}, index: number, approveLevelForm: { personType: number }, standardList: [], actionList: []) => {
             data.approveItemDialog = true;
             data.standardList = standardList;
             data.actionList = actionList;
             data.order = index;
-            if (approveLevelForm.type === 3) {
+            if (approveLevelForm.personType === 3) {
                 data.personType = 3
                 data.typeList = [
                     { id: 1, name: '数值' },
