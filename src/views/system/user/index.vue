@@ -41,11 +41,11 @@
                         {{ parseNumber(scope.row.positionId) }}
                     </template>
                 </el-table-column>
-                <el-table-column prop="type" label="职务" show-overflow-tooltip>
-                    <template #default="scope">
-                        {{ `${userTypeList.find(item => item.id === scope.row.type)?.name}` }}
-                    </template>
-                </el-table-column>
+<!--                <el-table-column prop="type" label="职务" show-overflow-tooltip>-->
+<!--                    <template #default="scope">-->
+<!--                        {{ `${userTypeList.find(item => item.id === scope.row.type)?.name}` }}-->
+<!--                    </template>-->
+<!--                </el-table-column>-->
                 <el-table-column prop="department.depName" label="部门" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="phone" label="手机号" show-overflow-tooltip></el-table-column>
                 <el-table-column prop="email" label="邮箱" show-overflow-tooltip></el-table-column>
