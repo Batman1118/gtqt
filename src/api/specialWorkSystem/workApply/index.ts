@@ -20,10 +20,18 @@ export function workApplyApi() {
             });
         },
 
-        // 分页获取申请列表
+        // 获取所有用户
         getAllUsers: () => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/account/list`,
+                method: 'get'
+            });
+        },
+
+        // 获取所有设备
+        getAllDevices: () => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/sysAdmin/camera/find/byAll`,
                 method: 'get'
             });
         },

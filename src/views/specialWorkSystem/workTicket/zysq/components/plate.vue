@@ -74,6 +74,20 @@
 					</el-form-item>
 				</el-col>
 			</el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="关联设备" prop="cameraIds">
+              <el-select v-model="form.cameraIds" multiple>
+                <el-option
+                    v-for="item in deviceList"
+                    :key="item.id"
+                    :label="item.name"
+                    :value="item.id"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
 				<el-divider border-style="dashed"/>
 			<el-row>
 				<el-col :span="12">
@@ -247,7 +261,7 @@ import {toRefs, reactive, defineComponent, ref, defineAsyncComponent} from 'vue'
 		components: {
       materialDialog: defineAsyncComponent(() => import('/@/views/specialWorkSystem/workTicket/zysq/components/materialDialog.vue')),
     },
-		props:['workerList'],
+		props:['workerList','deviceList'],
 		setup(props: any, context: any) {
 			const userInfo = useUserInfo()
 			const { userInfos } = storeToRefs(userInfo);
@@ -261,6 +275,7 @@ import {toRefs, reactive, defineComponent, ref, defineAsyncComponent} from 'vue'
 					workLocation: '',
           maBaseId: null,
 					hazardIdentification: '',
+          cameraIds: [],
 					workDetail:{
 						bpCode: '',
 						mainMedia: '',
@@ -366,6 +381,7 @@ import {toRefs, reactive, defineComponent, ref, defineAsyncComponent} from 'vue'
 				workContent: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				workLocation: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				hazardIdentification: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+        cameraIds: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				workTimeLine: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				"workDetail.bpCode": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				"workDetail.mainMedia": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
