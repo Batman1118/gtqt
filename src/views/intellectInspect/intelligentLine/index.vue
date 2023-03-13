@@ -203,9 +203,10 @@ export default {
                     // 监听socket消息
                     state.socket.onmessage = (msg) => {
                       console.log(msg.data,'msg.data')
+                      console.log(msg.data.rfidInfos,'rfidInfos')
                         if (msg.data === '连接成功') return;
-                        userInfos.value.dataList = JSON.parse(msg.data.data.rfidInfos);
-                        state.excepOrder = JSON.parse(msg.data.data.excepOrder);
+                        userInfos.value.dataList = JSON.parse(msg.data.rfidInfos);
+                        state.excepOrder = JSON.parse(msg.data.excepOrder);
                     };
                 }
             } else {

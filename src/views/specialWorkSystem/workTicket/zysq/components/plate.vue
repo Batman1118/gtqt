@@ -76,7 +76,7 @@
 			</el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="关联设备" prop="cameraIds">
+            <el-form-item label="关联视频设备" prop="cameraIds">
               <el-select v-model="form.cameraIds" multiple>
                 <el-option
                     v-for="item in deviceList"
