@@ -136,7 +136,6 @@ export default {
                 };
             } else {
                 state.title = '修改RFID';
-                debugger
                 let res = await RFIDApi().getRFIDById({id:parseInt(value.id)})
                 state.RFIDForm = res.data.data
                 getUser()

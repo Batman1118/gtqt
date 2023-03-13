@@ -225,7 +225,7 @@ $homeNavLengh: 8;
         }
     }
     .left-info {
-        width: 70%;
+        width: 100%;
         display: flex;
         align-items: center;
         justify-content: left;
@@ -277,7 +277,7 @@ $homeNavLengh: 8;
         }
     }
     .left-info {
-        width: 70%;
+        width: 100%;
         display: flex;
         align-items: center;
         justify-content: left;
@@ -330,7 +330,7 @@ $homeNavLengh: 8;
         }
     }
     .left-info {
-        width: 70%;
+        width: 100%;
         display: flex;
         align-items: center;
         justify-content: left;
