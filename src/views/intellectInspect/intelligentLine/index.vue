@@ -168,7 +168,7 @@ export default {
             let curId = route.query.id
             state.id = curId.toString()
             getLine(state.id)
-            // getUrl(state.id)
+            getUrl(state.id)
         });
       onActivated(()=>{
         onScreenfullClick();
