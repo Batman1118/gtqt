@@ -1,31 +1,39 @@
 <template>
-    <el-dialog v-model="unusualListDialog" title="当前巡检任务" width="90%" center>
+    <el-dialog v-model="unusualListDialog" title="巡检异常清单" width="90%" center>
       <div class="main-card">
-          <el-table :data="tableData" style="width: 100%" stripe border :header-cell-style="{ background: '#fafafa' }">
-            <el-table-column label="工单编号" align="center"/>
-            <el-table-column label="异常巡检点" align="center"/>
-            <el-table-column label="巡检（发现）时间" align="center"/>
-            <el-table-column label="所属巡检任务" align="center"/>
-            <el-table-column label="设备/区域名称" align="center"/>
-            <el-table-column label="正常参考值" align="center"/>
-            <el-table-column label="实际巡检值" align="center"/>
-            <el-table-column label="隐患处置人" align="center"/>
-            <el-table-column label="电话" align="center"/>
-            <el-table-column prop="taskStatus" label="处置状态" align="center" width="180">
-              <template #default="scope">
-                <span :style="{color: scope.row.taskStatus == 1 ? '#999' : scope.row.taskStatus == 2 ? '#44b100' : scope.row.taskStatus == 3 ? '#409eff' : 'red'}">
-                  {{ scope.row.taskStatus == 1 ? '待巡检' : scope.row.taskStatus == 2 ? '巡检中' : scope.row.taskStatus == 3 ? '已巡检' : '超期未巡检' }}
-                </span>
-              </template>
-            </el-table-column>
-            <el-table-column label="处置描述反馈" align="center"/>
-            <el-table-column label="操作" align="center" width="190" fixed="right">
-              <template #default="scope">
-                <el-button type="text" size="small">验收</el-button>
-                <el-button type="text" size="small">查看现场照片</el-button>
-              </template>
-            </el-table-column>
-          </el-table>
+        <el-table :data="unusualData" stripe border :header-cell-style="{ background: '#fafafa' }">
+          <el-table-column prop="workOrderNum" label="工单编号" align="center"/>
+          <el-table-column prop="pointCode" label="异常巡检点" align="center"/>
+          <el-table-column prop="occurrenceTime" label="巡检（发现）时间" align="center"/>
+          <el-table-column prop="taskName" label="所属巡检任务" align="center"/>
+          <el-table-column prop="regionName" label="设备/区域名称" align="center"/>
+          <el-table-column prop="refer" label="正常参考值" align="center">
+            <template #default="scope">
+              <span>{{scope.row.dataReportType==1?(scope.row.firstReferenceValue==0?'正常':'异常'):scope.row.dataReportType==2?((scope.row.secondReferenceSignscope==1?'>':'>=') + scope.row.secondReferenceValue + ',' + (scope.row.thirdReferenceSign==3?'<':'<=') + scope.row.thirdReferenceValue): ((scope.row.firstReferenceValue==0?'正常':'异常') + ',' + ((scope.row.secondReferenceSignscope==1?'>':'>=') + scope.row.secondReferenceValue + ',' + (scope.row.thirdReferenceSign==3?'<':'<=') + scope.row.thirdReferenceValue))}}</span>
+            </template>
+          </el-table-column>
+          <el-table-column label="实际巡检值" align="center">
+            <template #default="scope">
+              <span>{{scope.row.dataReportType==1?(scope.row.firstReferenceResult==0?'正常':'异常'):scope.row.dataReportType==2?scope.row.secondReferenceResult:(scope.row.firstReferenceResult==0?'正常':'异常') + ',' + scope.row.secondReferenceResult}}</span>
+            </template>
+          </el-table-column>
+          <el-table-column prop="hiddenDangerHandlerName" label="隐患处置人" align="center"/>
+          <el-table-column prop="hiddenDangerHandlerPhone" label="电话" align="center"/>
+          <el-table-column prop="handlerStatus" label="处置状态" align="center">
+            <template #default="scope">
+              <el-tag size="small" :type="scope.row.handlerStatus == 2?'danger':(scope.row.handlerStatus == 1 || scope.row.handlerStatus == 3)?'':'success'">{{scope.row.handlerStatus == 1?'待响应':scope.row.handlerStatus == 2?'标记误报':scope.row.handlerStatus == 3?'自查处理中':scope.row.handlerStatus == 4?'已移交上报':scope.row.handlerStatus == 5?'待验收':'已完成'}}</el-tag>
+            </template>
+          </el-table-column>
+          <el-table-column prop="handlerDesc" label="处置描述反馈" align="center"/>
+          <el-table-column label="操作" align="center" width="180" fixed="right">
+            <template #default="scope">
+              <el-button v-if="scope.row.handlerStatus == 5" type="text" size="small" class="checkBtn" @click="acceptance(scope.row)">验收</el-button>
+              <el-button v-if="scope.row.handlerStatus !==1 && scope.row.handlerStatus !==2" type="text" size="small" class="reviewBtn" @click="openPhoto(scope.row)">查看现场照片</el-button>
+              <el-button v-if="scope.row.handlerStatus ==1" type="text" size="small" @click="remark(scope.row)">标记误报</el-button>
+              <span v-if="scope.row.handlerStatus == 2" style="color: red">标记误报</span>
+            </template>
+          </el-table-column>
+        </el-table>
       </div>
       <template #footer>
         <span class="dialog-footer" style="display: flex;justify-content: right">
@@ -33,6 +41,39 @@
         </span>
       </template>
         <inspect-record-dialog ref="inspectRecordDialogRef" @refreshInspectRecord="getInspectRecord"></inspect-record-dialog>
+      <el-dialog
+          v-model="dialogVisible"
+          :title= '"工单编号：" + workNum'
+          width="60%"
+          :before-close="handleClose"
+          center
+      >
+        <div style="margin-bottom: 20px">
+          <div style="margin-bottom: 10px">处置前：</div>
+          <div v-if="beImgs && beImgs.length>0">
+            <el-image v-for="(item,index) in beImgs" :key="index" style="width: 100px; height: 100px" :src="item" fit="fill" />
+          </div>
+          <div v-else>
+            无照片信息
+          </div>
+        </div>
+        <div>
+          <div style="margin-bottom: 10px">处置后</div>
+          <div v-if="afImgs && beImgs.length>0">
+            <el-image v-for="(item,index) in afImgs" :key="index" style="width: 100px; height: 100px" :src="item" fit="fill" />
+          </div>
+          <div v-else>
+            无照片信息
+          </div>
+        </div>
+        <template #footer>
+            <span class="dialog-footer">
+              <el-button type="primary" @click="dialogVisible = false">
+                确认
+              </el-button>
+            </span>
+        </template>
+      </el-dialog>
     </el-dialog>
 </template>
 
@@ -49,9 +90,11 @@ import { inspectRecordApi } from '/@/api/intellectInspectSystem/inspectRecord';
 import { useRouter } from 'vue-router';
 import inspectRecordDialog from './inspectRecordDialog.vue';
 import { departmentApi } from '/@/api/systemManage/department';
+import {inspectIndexApi} from "/@/api/intellectInspectSystem/inspectIndex";
+import {ElMessageBox} from "element-plus/es";
 // 定义接口来定义对象的类型
 interface stateType {
-    tableData: Array<string>;
+    unusualData: Array<any>;
     unchecked: null | number;
     unusual: null | number;
     uncheckedList: [];
@@ -64,7 +107,11 @@ interface stateType {
     quotaList: [];
     departmentList: [];
     inspectPointAllList: [];
-    unusualListDialog: boolean
+    unusualListDialog: boolean;
+    dialogVisible:boolean;
+    workNum: string;
+    beImgs: [];
+    afImgs: []
 }
 interface type {
     id: number;
@@ -77,14 +124,18 @@ interface classGroup {
 export default {
     name: 'inspectList',
     components: { inspectRecordDialog },
-    setup() {
+    setup(context) {
         const router = useRouter();
         const state = reactive<stateType>({
             unusualListDialog: false,
+          dialogVisible: false,
+          workNum: '',
+          beImgs: [],
+          afImgs: [],
             pageIndex: 1,
             pageSize: 10,
             totalSize: 0,
-            tableData: [],
+            unusualData: [],
             unchecked: null,
             unusual: null,
             departmentList: [],
@@ -118,10 +169,10 @@ export default {
         // 分页获取工作时段列表
         const getInspectRecord = async () => {
             const data = { pageSize: state.pageSize, pageIndex: state.pageIndex };
-            let res = await inspectRecordApi().getInspectRecordByIndex(data);
+            let res = await inspectIndexApi().getListExcepOrderByPage(data);
             if (res.data.code === '200') {
-                state.tableData = res.data.data.records;
-                state.totalSize = res.data.data.total;
+              state.unusualData = JSON.parse(JSON.stringify(res.data.data.records))
+              state.totalSize = res.data.data.total;
             } else {
                 ElMessage({
                     type: 'warning',
@@ -129,7 +180,88 @@ export default {
                 });
             }
         };
-
+      const acceptance =(row:object)=>{
+        ElMessageBox.confirm(
+            '确认完成验收并结束工单？',
+            '完成验收',
+            {
+              confirmButtonText: '确认',
+              cancelButtonText: '取消',
+              type: 'warning',
+              center: true
+            }
+        )
+            .then(async() => {
+              const res = await inspectIndexApi().acceptedStatus({id: row.id});
+              if (res.data.code === '200') {
+                getInspectRecord();
+                context.emit('refreshRecord');
+                ElMessage({
+                  type: 'success',
+                  message: '验收成功',
+                })
+              } else {
+                ElMessage({
+                  type: 'warning',
+                  message: '验收失败'
+                });
+              }
+            })
+            .catch(() => {
+              ElMessage({
+                type: 'info',
+                message: '取消验收',
+              })
+            })
+      }
+      const remark =(row:object)=>{
+        ElMessageBox.confirm(
+            '确认是否标记误报？',
+            '标记误报',
+            {
+              confirmButtonText: '确认',
+              cancelButtonText: '取消',
+              type: 'warning',
+              center: true
+            }
+        )
+            .then(async() => {
+              const res = await inspectIndexApi().falseAlarmStatus({id: row.id});
+              if (res.data.code === '200') {
+                getInspectRecord();
+                context.emit('refreshRecord');
+                ElMessage({
+                  type: 'success',
+                  message: '标记误报成功',
+                })
+              } else {
+                ElMessage({
+                  type: 'warning',
+                  message: '标记误报失败'
+                });
+              }
+            })
+            .catch(() => {
+              ElMessage({
+                type: 'info',
+                message: '取消标记',
+              })
+            })
+      }
+        const openPhoto = async(row)=>{
+          state.dialogVisible = true
+          state.workNum = row.workOrderNum
+          const res = await inspectIndexApi().getListImages({id: row.id});
+          if (res.data.code === '200') {
+            state.beImgs = res.data.data.beforeImages
+            state.afImgs = res.data.data.afterImages
+          } else {
+            ElMessage({
+              type: 'warning',
+              message: '图片获取失败'
+            });
+          }
+        }
         const handleSizeChange = (val: number) => {
             state.pageSize = val;
             getInspectRecord();
@@ -171,6 +303,9 @@ export default {
             Plus,
             router,
             inspectRecordDialogRef,
+            acceptance,
+          openPhoto,
+            remark,
             showUnusualList,
             toLine,
             toOverTime,

@@ -4,7 +4,7 @@
             <el-form :model="userForm" size="default" ref="userRef" :rules="userFormRules" label-width="90px">
                 <el-row :gutter="35">
                     <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20" v-if="disabled">
-                        <el-form-item label="用户名">
+                        <el-form-item label="用户名" prop="username">
                             <el-input v-model.trim="userForm.username" :disabled="disabled" placeholder="" clearable></el-input>
                         </el-form-item>
                     </el-col>
