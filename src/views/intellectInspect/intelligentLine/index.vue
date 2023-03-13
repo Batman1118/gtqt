@@ -205,8 +205,8 @@ export default {
                       console.log(msg.data,'msg.data')
                       console.log(msg.data.rfidInfos,'rfidInfos')
                         if (msg.data === '连接成功') return;
-                        userInfos.value.dataList = JSON.parse(msg.data.rfidInfos);
-                        state.excepOrder = JSON.parse(msg.data.excepOrder);
+                        userInfos.value.dataList = JSON.parse(msg.data).rfidInfos;
+                        state.excepOrder = JSON.parse(msg.data).excepOrder;
                     };
                 }
             } else {
