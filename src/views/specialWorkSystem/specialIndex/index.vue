@@ -970,7 +970,7 @@ $homeNavLengh: 8;
     line-height: 34px;
     top: 80px;
     right: 20px;
-    z-index: 99999;
+    z-index: 9;
   }
 
   .demo-tabs {
@@ -1424,7 +1424,6 @@ $homeNavLengh: 8;
     line-height: 34px;
     top: 0;
     right: 20px;
-    z-index: 99999;
   }
   .topChart{
     .chart-item{
