@@ -51,7 +51,7 @@
         <div style="margin-bottom: 20px">
           <div style="margin-bottom: 10px">处置前：</div>
           <div v-if="beImgs && beImgs.length>0">
-            <el-image v-for="(item,index) in beImgs" :key="index" style="width: 100px; height: 100px" :src="item" fit="fill" />
+            <el-image v-for="(item,index) in beImgs" :key="index" style="width: 200px; height: 200px;margin-right: 10px" :src="item.split('?')[0]" fit="fill" />
           </div>
           <div v-else>
             无照片信息
@@ -60,7 +60,7 @@
         <div>
           <div style="margin-bottom: 10px">处置后</div>
           <div v-if="afImgs && beImgs.length>0">
-            <el-image v-for="(item,index) in afImgs" :key="index" style="width: 100px; height: 100px" :src="item" fit="fill" />
+            <el-image v-for="(item,index) in afImgs" :key="index" style="width: 200px; height: 200px;margin-right: 10px" :src="item.split('?')[0]" fit="fill" />
           </div>
           <div v-else>
             无照片信息
