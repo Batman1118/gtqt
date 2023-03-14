@@ -107,7 +107,7 @@
                                             <!--                                            </div>-->
                                             <div class="text item" v-for="i in quotaList">
                                                 <div v-if="i.id == item.quotaId">
-                                                    巡检指标：<span>{{ i.type }}</span>
+                                                    巡检指标：<span>{{ i.quota }}</span>
                                                 </div>
                                             </div>
                                             <!--                                            <div class="text item">-->
@@ -159,7 +159,7 @@
                 </el-form-item>
                 <el-form-item label="选择巡检指标" prop="quotaId">
                     <el-select v-model="inspectPointForm.quotaId" @change="giveQuotaUnit" placeholder="请选择巡检指标" class="input-add">
-                        <el-option v-for="item in quotaList" :key="item.id" :value="item.id" :label="item.type"> </el-option>
+                        <el-option v-for="item in quotaList" :key="item.id" :value="item.id" :label="item.quota"> </el-option>
                     </el-select>
                 </el-form-item>
                 <el-form-item label="选择巡检指标单位" prop="quotaUnit">
@@ -575,7 +575,7 @@ export default {
         };
 
         const giveQuotaUnit = () => {
-            data.inspectPointForm.quotaUnit = data.quotaList.find((item) => item.id === data.inspectPointForm.quotaId)?.unit as string;
+            data.inspectPointForm.quotaUnit = data.quotaList.find((item) => item.id === data.inspectPointForm.quotaId)?.quotaUnit as string;
         };
 
         const submitInspectTask = () => {
