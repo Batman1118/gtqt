@@ -47,7 +47,7 @@
                                 <el-table-column prop="point" label="巡检点" show-overflow-tooltip align="center"></el-table-column>
                                 <el-table-column prop="region" label="所属设备" show-overflow-tooltip align="center"></el-table-column>
                                 <el-table-column prop="rfid" label="RFID" show-overflow-tooltip align="center"></el-table-column>
-                                <el-table-column prop="quotaContent" label="指标作业" show-overflow-tooltip align="center"></el-table-column>
+                                <el-table-column prop="quotaContent" label="指标名称" show-overflow-tooltip align="center"></el-table-column>
                                 <el-table-column prop="secondReferenceResult" label="记录值" show-overflow-tooltip align="center">
                                     <template #default="scope">
                                         <div :style="{ color: scope.row.reportResult == 1 ? '#ff0000' : '#409eff' }">
