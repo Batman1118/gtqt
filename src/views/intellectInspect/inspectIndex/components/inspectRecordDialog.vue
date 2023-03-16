@@ -44,10 +44,17 @@
                         <el-tab-pane label="巡检链" name="inspectChain">
                             <el-table :data="inspectTaskForm.points" fit style="width: 100%">
                                 <el-table-column type="index" label="序号" />
-                                <el-table-column prop="point" label="巡检点" show-overflow-tooltip align="center"></el-table-column>
-                                <el-table-column prop="region" label="所属设备" show-overflow-tooltip align="center"></el-table-column>
-                                <el-table-column prop="rfid" label="RFID" show-overflow-tooltip align="center"></el-table-column>
-                                <el-table-column prop="quotaContent" label="指标名称" show-overflow-tooltip align="center"></el-table-column>
+                                <el-table-column prop="point" label="巡检点" show-overflow-tooltip align="center"/>
+                                <el-table-column prop="region" label="所属设备" show-overflow-tooltip align="center"/>
+                                <el-table-column prop="rfid" label="RFID" show-overflow-tooltip align="center"/>
+                                <el-table-column prop="quotaContent" label="指标名称" show-overflow-tooltip align="center"/>
+                                <el-table-column prop="rfidPosition" label="定位状态" show-overflow-tooltip align="center">
+                                  <template #default="scope">
+                                    <div :style="{ color: scope.row.rfidPosition == 1 ? '#ff0000' : '#409eff' }">
+                                      {{ scope.row.rfidPosition == 1 ? '未定位' : scope.row.rfidPosition == 2 ? '已定位' : '--' }}
+                                    </div>
+                                  </template>
+                                </el-table-column>
                                 <el-table-column prop="secondReferenceResult" label="记录值" show-overflow-tooltip align="center">
                                     <template #default="scope">
                                         <div :style="{ color: scope.row.reportResult == 1 ? '#ff0000' : '#409eff' }">
@@ -55,7 +62,7 @@
                                         </div>
                                     </template>
                                 </el-table-column>
-                                <el-table-column prop="quotaUnit" label="指标单位" show-overflow-tooltip align="center"></el-table-column>
+                                <el-table-column prop="quotaUnit" label="指标单位" show-overflow-tooltip align="center"/>
                                 <el-table-column prop="reportResult" label="结果" show-overflow-tooltip align="center">
                                     <template #default="scope">
                                         <div :style="{ color: scope.row.reportResult == 1 ? '#ff0000' : '#409eff' }">

@@ -1460,7 +1460,7 @@ $homeNavLengh: 8;
   .topChart{
     .chart-item{
       border-radius: 4px;
-      background: rgba(8, 109, 209, 0.2);
+      background: rgba(0, 61, 121, 0.2);
       backdrop-filter: blur(5px);
       position: relative;
       z-index: 2;
@@ -1561,7 +1561,7 @@ $homeNavLengh: 8;
   }
   .homeCard{
     border-radius: 4px;
-    background: rgba(8, 109, 209, 0.2);
+    background: rgba(0, 61, 121, 0.2);
     backdrop-filter: blur(5px);
     position: relative;
     z-index: 3;
