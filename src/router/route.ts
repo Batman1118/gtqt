@@ -89,6 +89,14 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         }
     },
     {
+        path: '/inspectFullScreen',
+        name: 'inspectFullScreen',
+        component: () => import('/@/views/intellectInspect/inspectIndex/components/fullScreen.vue'),
+        meta: {
+            title: '巡检首页全屏'
+        }
+    },
+    {
         path: '/msgDetail',
         name: 'msgDetail',
         component: () => import('/@/views/riskWarningSys/warningBigScreen/indexs/msgDetail.vue'),
