@@ -1,6 +1,6 @@
 <template>
     <div class="home-container">
-        <div style="height: 100%">
+        <div style="height: 100%;display: flex;flex-direction: column;align-items: stretch;">
             <el-row class="homeCard">
                 <el-col :span="5" style="display:flex;align-items: center">
                     <span style="white-space: nowrap">作业类型：</span>
@@ -867,12 +867,14 @@ $homeNavLengh: 8;
     height: calc(100vh - 144px);
     box-sizing: border-box;
     overflow: hidden;
+  position: relative;
     .homeCard {
         width: 100%;
         padding: 20px;
         box-sizing: border-box;
         background: #fff;
         border-radius: 4px;
+      flex: 0 auto;
 
         .main-card {
             width: 100%;
@@ -887,10 +889,18 @@ $homeNavLengh: 8;
                 }
             }
             .pageBtn {
-                height: 60px;
-                display: flex;
-                align-items: center;
-                justify-content: right;
+              position: absolute;
+              width: 100%;
+              z-index: 99;
+              bottom: 0;
+              right: 0;
+              height: 60px;
+              border-radius: 0 0 4px 4px;
+              padding-right: 20px;
+              background: #fff;
+              display: flex;
+              align-items: center;
+              justify-content: right;
 
                 .demo-pagination-block + .demo-pagination-block {
                     margin-top: 10px;
@@ -901,7 +911,7 @@ $homeNavLengh: 8;
             }
         }
         &:last-of-type {
-            height: calc(100% - 100px);
+          flex: 1;
         }
     }
     .el-row {
