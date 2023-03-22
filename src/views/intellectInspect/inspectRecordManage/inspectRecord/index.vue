@@ -451,6 +451,7 @@ $homeNavLengh: 8;
                 bottom: 0;
                 right: 0;
                 height: 60px;
+                border-radius: 0 0 4px 4px;
                 padding-right: 20px;
                 background: #fff;
                 display: flex;
