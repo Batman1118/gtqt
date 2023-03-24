@@ -796,9 +796,8 @@ $homeNavLengh: 8;
             display: flex;
             align-items: center;
             justify-content: right;
-            .el-select{
-              width: 50% !important;
-              margin-left: 10px;
+            :deep(.el-cascader){
+              width: 100% !important;
             }
             .el-switch{
               width: 100% !important;
@@ -806,6 +805,7 @@ $homeNavLengh: 8;
                 width: 100% !important;
               }
             }
+
           }
           .filter-part2{
             display: flex;

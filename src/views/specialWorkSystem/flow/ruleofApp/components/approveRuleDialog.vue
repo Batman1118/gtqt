@@ -44,10 +44,30 @@
                                             <!--                                            <div class="text item">-->
                                             <!--                                                所属设备区域：<span>{{ item.regionId }}</span>-->
                                             <!--                                            </div>-->
+<!--                                            <div class="text item" v-for="i in typeList">-->
+<!--                                                <div v-if="i.id === item.type">-->
+<!--                                                    审批层级：<span>{{ i.name }}</span>-->
+<!--                                                </div>-->
+<!--                                            </div>-->
                                             <div class="text item" v-for="i in typeList">
-                                                <div v-if="i.id === item.type">
-                                                    审批层级：<span>{{ i.name }}</span>
-                                                </div>
+                                              <div v-if="i.id === item.approvalType">
+                                                层级类型：<span>{{ i.name }}</span>
+                                              </div>
+                                            </div>
+                                            <div class="text item" v-for="i in auditTypeList">
+                                              <div v-if="i.id === item.auditType">
+                                                审批类型：<span>{{ i.name }}</span>
+                                              </div>
+                                            </div>
+                                            <div class="text item" v-for="i in personTypeList">
+                                              <div v-if="i.id === item.personType">
+                                                人员类型：<span>{{ i.name }}</span>
+                                              </div>
+                                            </div>
+                                            <div class="text item" v-for="i in contentTypeList">
+                                              <div v-if="i.id === item.contentType">
+                                                内容类型：<span>{{ i.name }}</span>
+                                              </div>
                                             </div>
                                             <!--                                            <div class="text item">-->
                                             <!--                                                关联RFID：<span>{{ item.rfidId }}</span>-->
@@ -73,7 +93,7 @@
                                             <!--                                            <div class="text item">-->
                                             <!--                                                数据填报类型：<span>{{ item.dataReportType }}</span>-->
                                             <!--                                            </div>-->
-                                            <div class="text item">
+                                            <div class="text item" v-if="item.contentType == 1">
                                                 审批项：<span>{{
                                                     item.itemList
                                                         .map((item) => {
@@ -131,7 +151,10 @@ interface dataState {
     workTypeList: Array<type>;
     timeList: Array<type>;
     typeList: Array<type>;
+    auditTypeList: Array<type>;
     workLevelList: Array<type>;
+    personTypeList: Array<type>;
+    contentTypeList: Array<type>;
 }
 
 interface type {
@@ -186,9 +209,22 @@ export default {
             departmentList: [],
             userList: [],
             typeList: [
-                { id: 1, name: '单人' },
-                { id: 2, name: '多人' },
-                { id: 3, name: '分析人' }
+              { id: 1, name: '单人审批' },
+              { id: 2, name: '多人审批' },
+              // { id: 3, name: '分析人' }
+            ],
+            auditTypeList: [
+              { id: 1, name: '并行单审' },
+              { id: 2, name: '并行会审' },
+            ],
+            personTypeList: [
+              { id: 1, name: '普通人员审批' },
+              { id: 2, name: '监护人员元审批' },
+              { id: 3, name: '分析人员审批' }
+            ],
+            contentTypeList: [
+              { id: 1, name: '审批项审批' },
+              { id: 2, name: '简单审批' },
             ],
             timeList: [
                 { id: 1, name: '日' },

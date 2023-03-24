@@ -113,11 +113,17 @@
                                     <div class="text">
                                         审批结果：<span>{{ item.approvalResultDesc }}</span>
                                     </div>
-                                    <div class="text">
-                                        审批层级：<span>{{ item.typeDesc }}</span>
+                                    <div class="text" v-if="item.approvalTypeDesc">
+                                        层级类型：<span>{{ item.approvalTypeDesc }}</span>
                                     </div>
                                     <div class="text" v-if="item.auditTypeDesc">
                                         审批类型：<span>{{ item.auditTypeDesc }}</span>
+                                    </div>
+                                    <div class="text" v-if="item.personTypeDesc">
+                                        人员类型：<span>{{ item.personTypeDesc }}</span>
+                                    </div>
+                                    <div class="text" v-if="item.contentTypeDesc">
+                                        内容类型：<span>{{ item.contentTypeDesc }}</span>
                                     </div>
                                     <div class="text" v-show="item.startApprovalTime != null">
                                         开始时间：<span>{{ item.startApprovalTime }}</span>
@@ -129,7 +135,7 @@
                                             ><span>{{ i.resultDesc }}</span>
                                         </div>
                                     </div>
-                                    <div class="approveItem">
+                                    <div class="approveItem" v-if="item.contentType==1">
                                         <div class="item-tit">
                                             <span>审批项目</span>
 <!--                                            <span>类型</span>-->
