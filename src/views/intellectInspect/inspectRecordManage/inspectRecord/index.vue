@@ -52,13 +52,7 @@
                                 </span>
                             </template>
                         </el-table-column>
-                        <el-table-column property="execClassgroupId" label="巡检班组">
-                            <template #default="scope">
-                                <span>
-                                    {{ parseNumber(scope.row.execClassgroupId, '巡检班组') }}
-                                </span>
-                            </template>
-                        </el-table-column>
+                        <el-table-column property="execClassgroupName" label="巡检班组"/>
                         <el-table-column property="frequency" label="检查频次">
                             <template #default="scope">
                                 <span>

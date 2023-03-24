@@ -3,6 +3,15 @@ import request from '/@/utils/request';
 export function inspectIndexApi() {
     return {
         //
+        getCountExcepOrder: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/SafeCheckSmartScreen/select/countExcepOrderByLineChart`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        //
         getListExcepOrderByPage: (data: object) => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/SafeCheck/abnormalWorkOrder/select/listExcepOrderByPage`,
