@@ -323,7 +323,7 @@ export default {
         // 页面载入时执行方法
         onMounted(() => {
             getDepartmentData();
-            getCountExcepOrder();
+            // getCountExcepOrder();
             getInspectRecord();
             getListExcepOrder();
             getDayData();
