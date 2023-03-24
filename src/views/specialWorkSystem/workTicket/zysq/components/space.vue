@@ -114,7 +114,7 @@
 				<el-col :span="12">
 					<el-form-item label="关联作业" prop="workDetail.otherSpecialWork">
 						<el-select v-model="form.workDetail.otherSpecialWork" multiple>
-							<el-option v-for="item in otherWorkList" :key="item.value" :label="item.label" :value="item.value" />
+							<el-option v-for="item in otherWorkList" :key="item.value" :label="item.label" :value="item.label" />
 						</el-select>
 					</el-form-item>
 				</el-col>

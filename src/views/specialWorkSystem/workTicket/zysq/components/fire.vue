@@ -107,7 +107,7 @@
 									v-for="item in otherWorkList"
 									:key="item.value"
 									:label="item.label"
-									:value="item.value"
+									:value="item.label"
 							/>
 						</el-select>
 					</el-form-item>
