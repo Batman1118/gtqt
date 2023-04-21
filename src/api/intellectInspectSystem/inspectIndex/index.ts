@@ -11,6 +11,14 @@ export function inspectIndexApi() {
             });
         },
 
+        getPieCountExcepOrder: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/SafeCheckSmartScreen/select/countExcepOrderByPieChart`,
+                method: 'post',
+                data: data
+            });
+        },
+
         //
         getListExcepOrderByPage: (data: object) => {
             return request({
