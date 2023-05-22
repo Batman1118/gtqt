@@ -111,5 +111,21 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         meta: {
             title: '安全物资与设备'
         }
+    },
+    {
+        path: '/zysq',
+        name: 'zysq',
+        component: () => import('/@/views/newSpecialWorkSystem/workTicket/zysq/index.vue'),
+        meta: {
+            title: '作业申请'
+        }
+    },
+    {
+        path: '/saftyManage',
+        name: 'saftyManage',
+        component: () => import('/@/views/system/saftyManage/index.vue'),
+        meta: {
+            title: '安全措施管理'
+        }
     }
 ];

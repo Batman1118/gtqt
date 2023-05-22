@@ -127,7 +127,7 @@
 			onMounted(() => {
 				getAll();
 				getAllDepartment();
-        getAllDevice()
+        getAllDevice();
 			});
 
 			return {

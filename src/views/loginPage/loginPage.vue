@@ -112,6 +112,7 @@ export default defineComponent({
     align-items: center;
     justify-content: center;
     background: url('../../assets/loginPage/login-bg.jpg') no-repeat center;
+    background-size: 100% 100%;
     /*background-image: radial-gradient(at center, #0075c3, #000b61);*/
 
     canvas {
