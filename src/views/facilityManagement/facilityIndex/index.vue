@@ -1091,6 +1091,7 @@ $homeNavLengh: 8;
 .container{
   padding: 20px;
   background: url('../../../assets/spwbg.png') no-repeat center;
+  background-size: 100% 100%;
 
   .full{
     position:fixed;

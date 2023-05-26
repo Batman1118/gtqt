@@ -113,19 +113,27 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         }
     },
     {
-        path: '/zysq',
-        name: 'zysq',
+        path: '/dhzy',
+        name: 'dhzy',
         component: () => import('/@/views/newSpecialWorkSystem/workTicket/zysq/index.vue'),
         meta: {
             title: '作业申请'
         }
     },
     {
-        path: '/saftyManage',
-        name: 'saftyManage',
-        component: () => import('/@/views/system/saftyManage/index.vue'),
+        path: '/wdsq1',
+        name: 'wdsq1',
+        component: () => import('/@/views/newSpecialWorkSystem/workTicket/wdsq/index.vue'),
         meta: {
-            title: '安全措施管理'
+            title: '我的申请'
         }
-    }
+    },
+    {
+        path: '/sqjl1',
+        name: 'sqjl1',
+        component: () => import('/@/views/newSpecialWorkSystem/workTicket/sqjl/index.vue'),
+        meta: {
+            title: '申请记录'
+        }
+    },
 ];

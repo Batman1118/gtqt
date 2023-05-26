@@ -108,7 +108,6 @@ export default defineComponent({
         });
         // 初始化表格数据
         const initFacilityAreaTableData = async () => {
-            debugger
             let res = await facilityAreaApi().getFacilityAreaList(state.facilityAreaData.params);
             if (res.data.code === '200') {
                 state.facilityAreaData.data = res.data.data.records;

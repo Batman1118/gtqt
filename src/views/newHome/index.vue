@@ -582,6 +582,7 @@ export default defineComponent({
         display: grid;
         grid-gap: 15px;
         grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(5, 120px);
         grid-auto-flow: row;
         justify-content: center;
 
@@ -674,6 +675,7 @@ export default defineComponent({
         display: grid;
         grid-gap: 10px;
         grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(5, 96px);
         grid-auto-flow: row;
         justify-content: center;
 

@@ -11,6 +11,90 @@ export function workApplyApi() {
             });
         },
 
+        // 新分页获取申请列表
+        getNewApplyListPage: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/applyUser/list/page`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // 新获取所有申请
+        getAllNewApplyListPage: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/all/list/page`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // 获取基础数据
+        getFormData: (type: number) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/getFormData/${type}`,
+                method: 'get'
+            });
+        },
+
+        // 新提交接口
+        submitFireApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/hot`,
+                method: 'post',
+                data: data
+            });
+        },
+        submitSpaceApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/confinedspace`,
+                method: 'post',
+                data: data
+            });
+        },
+        submitHoistApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/hoisting`,
+                method: 'post',
+                data: data
+            });
+        },
+        submitGroundApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/groundBreaking`,
+                method: 'post',
+                data: data
+            });
+        },
+        submitBrokenApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/brokenCircuit`,
+                method: 'post',
+                data: data
+            });
+        },
+        submitHeightApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/hight`,
+                method: 'post',
+                data: data
+            });
+        },
+        submitPowerApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/temporaryPower`,
+                method: 'post',
+                data: data
+            });
+        },
+        submitPlateApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/blindPlatePlugging`,
+                method: 'post',
+                data: data
+            });
+        },
+
         // 所有记录列表
         getApplyList: (data: object) => {
             return request({
@@ -151,6 +235,15 @@ export function workApplyApi() {
         getUploadUrl: (name: string) => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/specialWork/file/getPresignUrl`,
+                method: 'post',
+                data: { prefixName: name.split('.')[0], suffixName: name.split('.')[1] }
+            });
+        },
+
+        // 获取图片上传路径
+        getUpload9Url: (name: string) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/file/getPresignUrl`,
                 method: 'post',
                 data: { prefixName: name.split('.')[0], suffixName: name.split('.')[1] }
             });
