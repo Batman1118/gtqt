@@ -64,8 +64,10 @@ service.interceptors.response.use(
                     window.location.href = '/';
                 });
         } else if (response.data.code && response.data.code === 'A0215') {
-            ElMessage.error('token失效');
+            ElMessage.error('token失效，请尝试重新登录');
             // logOut;
+            // console.log(response,'res111')
+            // debugger
             useLoginApi()
                 .signOut()
                 .then(() => {
@@ -104,10 +106,10 @@ service.interceptors.response.use(
             }, 1000);
         } else if (error.message == 'Network Error') {
             ElMessage.error('网络连接错误');
-            setTimeout(() => {
-                Session.clear();
-                window.location.href = '/';
-            }, 1000);
+            // setTimeout(() => {
+            //     Session.clear();
+            //     window.location.href = '/';
+            // }, 1000);
         } else {
             if (error.response.data) ElMessage.error(error.response.data.error);
             else ElMessage.error('接口路径找不到');

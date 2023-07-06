@@ -136,4 +136,20 @@ export const staticRoutes: Array<RouteRecordRaw> = [
             title: '申请记录'
         }
     },
+    {
+        path: '/sbtj',
+        name: 'sbtj',
+        component: () => import('/@/views/newSpecialWorkSystem/workTicket/sbtj/index.vue'),
+        meta: {
+            title: '申报统计'
+        }
+    },
+    {
+        path: '/aqy',
+        name: 'aqy',
+        component: () => import('/@/views/newSpecialWorkSystem/workerManage/aqyBase/index.vue'),
+        meta: {
+            title: '安全员管理'
+        }
+    }
 ];
