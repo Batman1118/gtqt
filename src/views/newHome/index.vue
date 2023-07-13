@@ -383,6 +383,7 @@ export default defineComponent({
 
         //调用菜单方法
         const renderMenu = throttle(() => {
+          // debugger
             renderFun();
         }, 2000);
 

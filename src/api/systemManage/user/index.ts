@@ -41,11 +41,55 @@ export function userApi() {
                 method: 'get'
             });
         },
+
         getAllUser: () => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/account/list`,
                 method: 'get'
             });
-        }
+        },
+
+        // 获取图片上传路径
+        getPresignUrl: (name: string) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/account/file/getPresignUrl`,
+                method: 'post',
+                data: { prefixName: name.split('.')[0], suffixName: name.split('.')[1] }
+            });
+        },
+
+        // 根据uid获取用户证书
+        getCtf: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/account/cert/list`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        addCtf: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/account/cert/add`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // v1
+        modCtf: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/account/cert/update`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        delCtf: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/account/cert/delete`,
+                method: 'post',
+                data: data
+            });
+        },
     };
 }

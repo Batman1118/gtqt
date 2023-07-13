@@ -111,45 +111,5 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         meta: {
             title: '安全物资与设备'
         }
-    },
-    {
-        path: '/dhzy',
-        name: 'dhzy',
-        component: () => import('/@/views/newSpecialWorkSystem/workTicket/zysq/index.vue'),
-        meta: {
-            title: '作业申请'
-        }
-    },
-    {
-        path: '/wdsq1',
-        name: 'wdsq1',
-        component: () => import('/@/views/newSpecialWorkSystem/workTicket/wdsq/index.vue'),
-        meta: {
-            title: '我的申请'
-        }
-    },
-    {
-        path: '/sqjl1',
-        name: 'sqjl1',
-        component: () => import('/@/views/newSpecialWorkSystem/workTicket/sqjl/index.vue'),
-        meta: {
-            title: '申请记录'
-        }
-    },
-    {
-        path: '/sbtj',
-        name: 'sbtj',
-        component: () => import('/@/views/newSpecialWorkSystem/workTicket/sbtj/index.vue'),
-        meta: {
-            title: '申报统计'
-        }
-    },
-    {
-        path: '/aqy',
-        name: 'aqy',
-        component: () => import('/@/views/newSpecialWorkSystem/workerManage/aqyBase/index.vue'),
-        meta: {
-            title: '安全员管理'
-        }
     }
 ];

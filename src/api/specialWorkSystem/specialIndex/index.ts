@@ -24,7 +24,14 @@ export function specialIndexApi() {
         },
         getMydepList: (data: object) => {
             return request({
-                url: import.meta.env.VITE_API_URL + `/work/page/my-dep/list`,
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/working/page/my-dep/list`,
+                method: 'post',
+                data: data
+            });
+        },
+        getWorkRecord: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/log`,
                 method: 'post',
                 data: data
             });

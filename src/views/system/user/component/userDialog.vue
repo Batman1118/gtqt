@@ -240,7 +240,8 @@ export default defineComponent({
                             });
                         }
                     } else {
-                        let res = await userApi().modUser(state.userForm);
+                      const { roles, positions, ...data} = state.userForm
+                        let res = await userApi().modUser(data);
                         if (res.data.code === '200') {
                             ElMessage({
                                 type: 'success',

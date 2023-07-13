@@ -29,6 +29,42 @@ export function workApplyApi() {
             });
         },
 
+        // 上传研判报告
+        uploadJsaReport: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/risk/assessment`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // 查看研判报告
+        viewJsaReport: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/risk/assessment/record`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // 新正式办票
+        checkTicket: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/ticket/processing`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // 新作废办票
+        abolishTicket: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/abolish`,
+                method: 'post',
+                data: data
+            });
+        },
+
         // 获取基础数据
         getFormData: (type: number) => {
             return request({
@@ -213,6 +249,24 @@ export function workApplyApi() {
             });
         },
 
+        // 获取八种作业
+        getOtherWork: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/involve/other/work/list`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // 查看作业票
+        viewTicket: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/view`,
+                method: 'post',
+                data: data
+            });
+        },
+
         // 查询进度
         getStatus: (data: object) => {
             return request({
@@ -226,6 +280,15 @@ export function workApplyApi() {
         getAllStatus: (data: object) => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/work/apply/others/view`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        // 作业验收
+        acceptWork: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/working/accept`,
                 method: 'post',
                 data: data
             });
@@ -286,6 +349,22 @@ export function workApplyApi() {
                 method: 'post',
                 data: data
             });
-        }
+        },
+        // 申报统计饼图
+        getSbtjPie: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/statistic/workType`,
+                method: 'post',
+                data: data
+            });
+        },
+        // 申报统计饼图
+        getSbtjTable: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/statistic/dep`,
+                method: 'post',
+                data: data
+            });
+        },
     };
 }

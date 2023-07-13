@@ -182,18 +182,18 @@
 				deleteId: null,
 				deleteArr: [],
 				workTypeList: [
-					{ id: '1', name: '动火作业' },
-					{ id: '2', name: '受限空间作业' },
-					{ id: '3', name: '吊装作业' },
-					{ id: '4', name: '动土作业' },
-					{ id: '5', name: '断路作业' },
-					{ id: '6', name: '高处作业' },
-					{ id: '7', name: '临时用电作业' },
-					{ id: '8', name: '盲板抽堵作业' }
+					{ id: 1, name: '动火作业' },
+					{ id: 2, name: '受限空间作业' },
+					{ id: 3, name: '吊装作业' },
+					{ id: 4, name: '动土作业' },
+					{ id: 5, name: '断路作业' },
+					{ id: 6, name: '高处作业' },
+					{ id: 7, name: '临时用电作业' },
+					{ id: 8, name: '盲板抽堵作业' }
 				],
 				alertTypeList: [
-					{ id: '1', name: '检查' },
-					{ id: '2', name: '检测' }
+					{ id: 1, name: '检查' },
+					{ id: 2, name: '检测' }
 				]
 			});
 
@@ -202,7 +202,7 @@
 				getListByPage();
 			});
 
-			// 分页获取班组管理列表
+			// 分页获取预警列表
 			const getListByPage = async () => {
 				const data = { pageSize: state.pageSize, pageIndex: state.pageIndex, searchParams: { workType: state.searchType, workPermitNo: state.searchWord,warningType: state.warningType } };
 				let res = await workProcessApi().postAlertList(data);

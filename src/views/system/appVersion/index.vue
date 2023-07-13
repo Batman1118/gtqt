@@ -110,7 +110,7 @@
                     <el-input v-model="addRecord.name"/>
                 </el-form-item>
                 <el-form-item v-if="chosenIndex == null" label="上传文件" prop="objectName">
-                    <el-upload :on-exceed="showTip" :on-preview="handlePictureCardPreview" :limit='fileLimit' v-model:file-list="fileList" :http-request="upload" :action="uploadUrl" :on-remove="handleRemove" :before-remove="beforeRemove" :before-upload="getUploadUrl">
+                    <el-upload :on-exceed="showTip" :on-preview="handlePictureCardPreview" :limit='fileLimit' v-model:file-list="fileList" :http-request="upload" :action="uploadUrl" :before-remove="beforeRemove" :before-upload="getUploadUrl">
                         <el-button type="primary" plain>选择文件</el-button>
                         <template #tip>
                             <div class="el-upload__tip">上传APP源文件</div>
@@ -118,7 +118,7 @@
                     </el-upload>
                 </el-form-item>
                 <el-form-item v-else label="上传文件">
-                    <el-upload :on-exceed="showTip" :on-preview="handlePictureCardPreview" :limit='fileLimit' v-model:file-list="fileList" :http-request="upload" :action="uploadUrl" :on-remove="handleRemove" :before-remove="beforeRemove" :before-upload="getUploadUrl">
+                    <el-upload :on-exceed="showTip" :on-preview="handlePictureCardPreview" :limit='fileLimit' v-model:file-list="fileList" :http-request="upload" :action="uploadUrl" :before-remove="beforeRemove" :before-upload="getUploadUrl">
                         <el-button type="primary" plain>选择文件</el-button>
                         <template #tip>
                             <div class="el-upload__tip">上传新版APP源文件(不上传则默认使用原版本)</div>

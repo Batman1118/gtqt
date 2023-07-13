@@ -14,7 +14,7 @@ export function workProcessApi() {
         // 分页获取检查列表
         getCheckListPage: (data: object) => {
             return request({
-                url: import.meta.env.VITE_API_URL + `/work/process/check/page/list`,
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/process/check/page/list`,
                 method: 'post',
                 data: data
             });
@@ -32,7 +32,7 @@ export function workProcessApi() {
         // 检查上报
         postCheckReport: (data: object) => {
             return request({
-                url: import.meta.env.VITE_API_URL + `/work/process/check/report`,
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/process/check/report`,
                 method: 'post',
                 data: data
             });
@@ -41,7 +41,7 @@ export function workProcessApi() {
         // 获取可上报作业列表
         postReportList: (data: object) => {
             return request({
-                url: import.meta.env.VITE_API_URL + `/work/process/workApply/list`,
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/process/workApply/list`,
                 method: 'post',
                 data: data
             });
@@ -50,7 +50,7 @@ export function workProcessApi() {
         // 获取预警记录
         postAlertList: (data: object) => {
             return request({
-                url: import.meta.env.VITE_API_URL + `/work/process/warning/page/list`,
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/process/warning/page/list`,
                 method: 'post',
                 data: data
             });
