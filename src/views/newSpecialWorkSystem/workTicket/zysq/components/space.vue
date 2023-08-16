@@ -44,11 +44,11 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="作业人" prop="operatorUids">
-            <el-select v-model="form.operatorUids" multiple clearable>
+            <el-select v-model="form.operatorUids" filterable multiple clearable>
               <el-option
-                  v-for="item in workerList"
+                  v-for="item in spList.opList"
                   :key="item.uid"
-                  :label="item.username"
+                  :label="item.realName"
                   :value="item.uid"
               />
             </el-select>
@@ -75,7 +75,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="作业负责人" prop="headUids">
-            <el-select v-model="form.headUids" multiple @change="getStartEndIds" clearable>
+            <el-select v-model="form.headUids" multiple filterable @change="getStartEndIds" clearable>
               <el-option
                   v-for="item in workerList"
                   :key="item.uid"
@@ -89,7 +89,7 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="分析人" prop="analystUids">
-            <el-select v-model="form.analystUids" multiple clearable>
+            <el-select v-model="form.analystUids" filterable multiple clearable>
               <el-option
                   v-for="item in workerList"
                   :key="item.uid"
@@ -100,7 +100,7 @@
           </el-form-item>
         </el-col>
         <el-col :span="12" class="valueSelect">
-          <el-form-item label="关联其他特殊作业" prop="involveOtherWork">
+          <el-form-item label="关联其他特殊作业">
             <el-select v-model="form.involveOtherWork" multiple clearable :teleported="false" @click="openWorkSelect">
               <el-option v-for="item in otherWorks" :key="item.workApplyId" :label="item.workContent" :value="item.workApplyId">
               </el-option>
@@ -111,11 +111,11 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="监护人" prop="guardianUids">
-            <el-select v-model="form.guardianUids" multiple @change="getSafetyIds" clearable>
+            <el-select v-model="form.guardianUids" multiple filterable @change="getSafetyIds" clearable>
               <el-option
-                  v-for="item in workerList"
+                  v-for="item in spList.jhList"
                   :key="item.uid"
-                  :label="item.username"
+                  :label="item.realName"
                   :value="item.uid"
               />
             </el-select>
@@ -202,7 +202,7 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="安全措施确认人" prop="safetyMeasureUids">
-              <el-select v-model="form.safetyMeasureUids" multiple clearable>
+              <el-select v-model="form.safetyMeasureUids" filterable multiple clearable>
                 <el-option
                     v-for="item in workerList"
                     :key="item.uid"
@@ -229,7 +229,7 @@
             </el-table-column>
             <el-table-column prop="approvalUids" label="审批人" align="center">
               <template #default="scope">
-                <el-select v-model="scope.row.approvalUids" multiple :disabled="isFirstRow(scope.$index)" clearable>
+                <el-select v-model="scope.row.approvalUids" filterable multiple :disabled="isFirstRow(scope.$index)" clearable>
                   <el-option
                       v-for="item in workerList"
                       :key="item.uid"
@@ -244,7 +244,7 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="完工验收" prop="acceptUid">
-              <el-select v-model="form.acceptUid" clearable>
+              <el-select v-model="form.acceptUid" filterable clearable>
                 <el-option
                     v-for="item in workerList"
                     :key="item.uid"
@@ -256,7 +256,7 @@
           </el-col>
           <el-col :span="12">
             <el-form-item label="现场开始结束确认人" prop="startOrEndUids">
-              <el-select v-model="form.startOrEndUids" multiple clearable>
+              <el-select v-model="form.startOrEndUids" filterable multiple clearable>
                 <el-option
                     v-for="item in workerList"
                     :key="item.uid"
@@ -297,7 +297,7 @@ import {toRefs, reactive, defineComponent, ref, defineAsyncComponent, onMounted,
 	export default defineComponent({
 		name: 'spaceForm',
 		components: {workSelect},
-		props:['departList','departList2','workerList','deviceList', 'otherWorks'],
+		props:['departList','departList2','workerList','deviceList', 'otherWorks','spList'],
 		setup(props: any, context: any) {
 			const userInfo = useUserInfo()
 			const { userInfos } = storeToRefs(userInfo);
@@ -354,7 +354,6 @@ import {toRefs, reactive, defineComponent, ref, defineAsyncComponent, onMounted,
         workDepId: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         headUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         analystUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
-        involveOtherWork: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         guardianUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         riskIdentification: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         cameraIds: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
