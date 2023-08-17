@@ -12,13 +12,7 @@
     >
       <el-table-column type="index" label="序号" width="80"/>
       <el-table-column property="id" label="证件Id"/>
-      <el-table-column property="roleId" label="相关角色">
-        <template #default="scope">
-          {{ roleList.find(i=>i.roleId == scope.row.roleId)?.roleName }}
-        </template>
-      </el-table-column>
-      <el-table-column property="workTypeDesc" label="作业类型"/>
-      <el-table-column property="roleCode" label="角色编号"/>
+      <el-table-column property="certTypeName" label="证书类型"/>
       <el-table-column property="certNo" label="证件编号"/>
       <el-table-column fixed="right" label="操作" align="center" width="250">
         <template #default="scope">
