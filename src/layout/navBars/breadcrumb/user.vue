@@ -1,7 +1,7 @@
 <template>
     <div class="layout-navbars-breadcrumb-user pr15" :style="{ flex: layoutUserFlexNum }">
         <div class="logo">
-            <img @click="toHome" src="../../../assets/menu/companyLogo.png" />
+            <img src="../../../assets/menu/companyLogo.png" />
             <span>{{ systemName }}</span>
         </div>
         <div style="display: flex; align-items: center; padding-right: 5px">
@@ -268,9 +268,9 @@ export default defineComponent({
                 console.log(routeList);
             });
         };
-        const toHome = () => {
-            router.push({ path: 'newMenu' });
-        };
+        // const toHome = () => {
+        //     router.push({ path: 'newMenu' });
+        // };
         // 页面加载时
         onMounted(() => {
             if (Local.get('themeConfig')) {
@@ -282,7 +282,6 @@ export default defineComponent({
         return {
             userInfos,
             backToMenu,
-            toHome,
             onLayoutSetingClick,
             onHandleCommandClick,
             onScreenfullClick,
@@ -302,7 +301,6 @@ export default defineComponent({
         .logo{
             img {
                 height: 100%;
-                cursor: pointer;
             }
             span{
                 font-size: 32px;
@@ -327,7 +325,6 @@ export default defineComponent({
         .logo{
             img {
                 height: 90%;
-                cursor: pointer;
             }
             span{
                 font-size: 28px;
@@ -353,7 +350,6 @@ export default defineComponent({
             img {
                 width: 60%;
                 height: auto;
-                cursor: pointer;
             }
             span{
                 font-size: 22px;

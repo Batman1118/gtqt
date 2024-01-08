@@ -93,6 +93,7 @@
 import { reactive, toRefs, onMounted, defineComponent, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import { userApi } from '/@/api/systemManage/user';
+import {verifyPwd} from "/@/utils/toolsValidate";
 
 // 定义接口来定义对象的类型
 interface DeptData {}
@@ -133,6 +134,17 @@ export default defineComponent({
     name: 'user',
     setup(props, context) {
         const userRef = ref()
+        let validatePwd = (rule: any, value: any, callback: any)=>{
+          if(value === ''){
+            callback(new Error('请输入密码'))
+          }else{
+            if(!verifyPwd(value)){
+              callback(new Error('密码须包含字母、数字、特殊字符，长度在6-16之间'))
+            }else{
+              callback()
+            }
+          }
+        }
         const state = reactive<UserState>({
             title: '',
             disabled: false,
@@ -161,7 +173,7 @@ export default defineComponent({
                 phone: [{ required: true, message: '请填写手机号', trigger: 'blur' }],
                 type: [{ required: true, message: '请填写用户类型', trigger: 'blur' }],
                 gender: [{ required: true, message: '请选择性别', trigger: 'change' }],
-                password: [{ required: true, message: '请输入账户密码', trigger: 'blur' }],
+                password: [{ required: true, validator: validatePwd, trigger: 'blur' }],
             },
             departmentData: [], // 部门数据
             roleData: [], //角色数据
@@ -176,6 +188,7 @@ export default defineComponent({
                 { id: 3, name: '普通员工' }
             ],
         });
+
         // 打开弹窗
         const openDialog = (type: string, value: any, departmentList: [], roleList: [], dutyList:[]) => {
             state.isShowUserDialog = true;
