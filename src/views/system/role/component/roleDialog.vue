@@ -46,9 +46,11 @@ interface RoleState {
     buttonName: string;
     isShowRoleDialog: boolean;
     roleForm: {
+      defaultFlag: number | null
         roleName: string;
         roleCode: string;
         roleInfo: string;
+      specialWorkFlag: number | null
     };
     menuData: Array<MenuDataTree>;
     menuProps: {
@@ -65,9 +67,11 @@ export default defineComponent({
             title: '',
             buttonName: '',
             roleForm: {
+                defaultFlag: 0,
                 roleName: '', // 角色名称
                 roleCode: '', // 角色标识
-                roleInfo: '' // 排序
+                roleInfo: '', // 排序
+              specialWorkFlag: 0
             },
             menuData: [],
             menuProps: {
@@ -82,14 +86,22 @@ export default defineComponent({
                 state.title = '新增角色';
                 state.buttonName = '新增';
                 state.roleForm = {
+                  defaultFlag: 0,
                     roleName: '',
                     roleCode: '',
-                    roleInfo: ''
+                    roleInfo: '',
+                  specialWorkFlag: 0
                 };
             } else {
                 state.title = '修改角色';
                 state.buttonName = '修改';
                 state.roleForm = JSON.parse(JSON.stringify(value));
+                if(!state.roleForm.defaultFlag){
+                  state.roleForm.defaultFlag = 0
+                }
+              if(!state.roleForm.specialWorkFlag){
+                state.roleForm.specialWorkFlag = 0
+              }
             }
         };
         // 新增

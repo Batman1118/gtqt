@@ -311,7 +311,6 @@ export default defineComponent({
             onSignIn,
             identify,
             confirmIdentity,
-            validatePass,
             validatePass2,
             ...toRefs(state)
         };

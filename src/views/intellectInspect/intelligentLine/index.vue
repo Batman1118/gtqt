@@ -147,6 +147,7 @@ interface stateType {
     initialY:number|null
     xOffset:number|null
     yOffset:number|null
+    timer: null | any
 }
 export default {
     name: 'intelligentLine',
@@ -168,11 +169,12 @@ export default {
             initialX: 0,
             initialY: 0,
             xOffset: 0,
-            yOffset: 0
+            yOffset: 0,
+            timer: null
         });
 
         onMounted(() => {
-            setInterval(() => {
+            state.timer = setInterval(() => {
                 state.present = new Date().toLocaleString();
             }, 1000);
             let curId = route.query.id
@@ -294,6 +296,7 @@ export default {
                     console.log('socket已经关闭');
                 };
             })
+            clearInterval(state.timer)
           draggableElement.value.removeEventListener('mousedown', handleMouseDown);
           draggableElement.value.removeEventListener('mousemove', handleMouseMove);
           draggableElement.value.removeEventListener('mouseup', handleMouseUp);

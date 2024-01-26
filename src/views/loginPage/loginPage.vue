@@ -7,7 +7,7 @@
             <el-col :md="12">
                 <div class="loginContL">
                     <div class="apTitleT">新疆国泰新华</div>
-                    <div class="apTitleB">安全风险预警监测系统（试运行）</div>
+                    <div class="apTitleB">安全风险预警监测系统</div>
                     <span></span>
                 </div>
             </el-col>

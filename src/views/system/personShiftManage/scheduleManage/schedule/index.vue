@@ -160,7 +160,6 @@ export default {
             departmentList: [],
             workerList: [],
             casProps: {
-                expandTrigger: 'hover',
                 emitPath: false,
                 value: 'depId',
                 label: 'depName'

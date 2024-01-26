@@ -91,5 +91,19 @@ export function userApi() {
                 data: data
             });
         },
+        pwdMod: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/auth/pwd-change`,
+                method: 'post',
+                data: data
+            });
+        },
+        pwdModSelf: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/auth/pwd-change/self`,
+                method: 'post',
+                data: data
+            });
+        },
     };
 }

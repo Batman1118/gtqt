@@ -1,0 +1,199 @@
+<template>
+  <div class="system-add-user-container">
+    <el-dialog :title="title" v-model="isShowDialog" width="50%">
+      <el-form :model="form" size="default" ref="formRef" :rules="rules" label-width="120px">
+        <el-row :gutter="35">
+          <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+            <el-form-item label="报告名称" prop="name">
+              <el-input v-model.trim="form.name" placeholder="报告名称" clearable></el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+            <el-form-item label="备注" prop="remarks">
+              <el-input v-model.trim="form.remarks" :autosize="{ minRows: 1 }" type="textarea" placeholder="备注" clearable></el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+            <el-form-item label="评价时间" prop="evaluateTime">
+              <el-date-picker v-model="form.evaluateTime" value-format="YYYY-MM-DD HH:mm:ss" type="datetime" placeholder="选择评价时间" style="width: 100%" />
+            </el-form-item>
+          </el-col>
+          <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+            <el-form-item label="附件">
+              <el-upload accept=".pdf" :action="uploadUrl" :headers="header" method="post" :on-exceed="showTip" :on-success="handleAvatarSuccess" :limit='1' v-model:file-list="fileList" :before-upload="picSize" :on-remove="handleRemove" :before-remove="beforeRemove">
+                <el-button type="primary">点击上传</el-button>
+                <template #tip>
+                  <div class="el-upload__tip">仅支持上传pdf文件，尺寸小于2M,最多可上传1张</div>
+                </template>
+              </el-upload>
+            </el-form-item>
+          </el-col>
+        </el-row>
+      </el-form>
+      <template #footer>
+        <span class="dialog-footer">
+            <el-button @click="isShowDialog = !isShowDialog" size="default">取 消</el-button>
+            <el-button type="primary" v-throttle @click="onSubmit" size="default">确 定</el-button>
+        </span>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script lang="ts">
+import { reactive, toRefs, onMounted, defineComponent, ref } from 'vue';
+import { ElMessageBox, ElMessage } from 'element-plus';
+import axios from "axios";
+import {workApplyApi} from "/@/api/specialWorkSystem/workApply";
+import {userApi} from '/@/api/systemManage/user'
+import Cookies from "js-cookie";
+import {judgeReportApi} from "/@/api/dataUpload/saftyBaseInfo/judgeReport";
+
+// 定义接口来定义对象的类型
+interface DataState {
+  title: string;
+  isShowDialog: boolean;
+  form: {
+    uuid: string
+    name: string
+    remarks: string
+    evaluateTime: string
+    files: string
+  }
+  rules:{},
+  fileList: [],
+  uploadUrl: string,
+  header: {}
+}
+
+export default defineComponent({
+  name: 'reportDialog',
+  setup(props, context) {
+    const formRef = ref()
+    const state = reactive<DataState>({
+      title: '',
+      isShowDialog: false,
+      form: {
+        uuid: '',
+        name: '',
+        remarks: '',
+        evaluateTime: '',
+        files: ''
+      },
+      rules:{
+        name: [{ required: true, message: '请填写报告名称', trigger: 'blur'}],
+        remarks: [{ required: true, message: '请填写备注', trigger: 'blur'}],
+        evaluateTime: [{ required: true, message: '请选择评价时间', trigger: 'blur'}]
+      },
+      fileList: [],
+      uploadUrl: import.meta.env.VITE_API_URL + '/account/file/upload',
+      header: {
+        uid: Cookies.get('uid'),
+        Authorization: Cookies.get('token')
+      }
+    })
+
+    // 页面加载时
+    onMounted(() => {
+
+    })
+    // 打开弹窗
+    const open = (type: string, data: object) => {
+      state.isShowDialog = true;
+      if (type === 'add') {
+        state.title = '新增上报';
+        state.form = {
+          uuid: '',
+          name: '',
+          remarks: '',
+          evaluateTime: '',
+          files: ''
+        }
+      }else{
+        state.title = '重新上报';
+        state.form = {
+          uuid: data.uuid,
+          name: '',
+          remarks: '',
+          evaluateTime: '',
+          files: ''
+        }
+      }
+      state.fileList = []
+    };
+
+    // 图片上传
+    const showTip =()=>{
+      ElMessage({
+        type: 'warning',
+        message: '超出文件上传数量'
+      });
+    }
+
+    const picSize = async(rawFile: any) => {
+      if(rawFile.size / 1024 / 1024 > 2){
+        ElMessage({
+          type: 'warning',
+          message: '文件大小不能超过2M'
+        });
+        return false
+      }
+    }
+
+    const handleAvatarSuccess = (res:any, uploadFile: any) => {
+      if(res){
+          uploadFile.name = res
+          state.form.files = res
+      }else{
+        ElMessage({
+          type: 'warning',
+          message: '文件上传失败'
+        })
+      }
+    }
+
+    const handleRemove = (file, uploadFiles,type) => {
+      state.form.files = ''
+    }
+
+    // 新增修改
+    const onSubmit = async () => {
+      formRef.value.validate(async (valid:Boolean) => {
+        if(valid){
+            const res = await judgeReportApi().addJudge([state.form])
+            if(res.data.code == '200'){
+              ElMessage({
+                type:'success',
+                message:'数据上报成功'
+              })
+              state.isShowDialog = false
+              state.fileList = []
+            }else{
+              ElMessage({
+                type:'warning',
+                message:res.data.msg
+              })
+            }
+            context.emit('refresh');
+        }else{
+          ElMessage({
+            type:'warning',
+            message:'请完善基本信息'
+          })
+        }
+      })
+    }
+
+    return {
+      formRef,
+      showTip,
+      picSize,
+      handleAvatarSuccess,
+      handleRemove,
+      open,
+      onSubmit,
+      ...toRefs(state)
+    };
+  }
+});
+</script>

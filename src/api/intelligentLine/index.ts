@@ -17,6 +17,50 @@ export function lineApi() {
                 url: import.meta.env.VITE_API_URL_SOCKET + `/ws/namesrv/get/one?srv=safeplatform-websocket`,
                 method: 'get'
             });
-        }
+        },
+
+        uploadMission: (data: object) => {
+            return request({
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                },
+                url: import.meta.env.VITE_API_URL + `/SafeCheckTaskUnit/import`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        uploadRfid: (data: object) => {
+            return request({
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                },
+                url: import.meta.env.VITE_API_URL + `/SafeCheckRfid/import`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        uploadRegion: (data: object) => {
+            return request({
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                },
+                url: import.meta.env.VITE_API_URL + `/safeCheckRegion/import`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        uploadPoint: (data: object) => {
+            return request({
+                headers: {
+                    "Content-Type": "multipart/form-data",
+                },
+                url: import.meta.env.VITE_API_URL + `/safeCheckPoint/import`,
+                method: 'post',
+                data: data
+            });
+        },
     };
 }

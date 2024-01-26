@@ -99,7 +99,7 @@
                                             <!--                                            </div>-->
                                             <div class="text item" v-for="i in RFIDList">
                                                 <div v-if="i.id == item.rfidId">
-                                                    关联RFID：<span>{{ i.rfidName }}</span>
+                                                    关联RFID：<span>{{ i.rfid }}</span>
                                                 </div>
                                             </div>
                                             <!--                                            <div class="text item">-->
@@ -151,11 +151,11 @@
                         <el-option v-for="item in inspectPointAllList" :key="item.id" :value="item.id" :label="item.code"></el-option>
                     </el-select>
                 </el-form-item>
-                <el-form-item label="所属设备区域" prop="regionId">
-                    <el-input v-model="inspectPointForm.regionId" class="input-add" readonly />
+                <el-form-item label="所属设备区域" prop="region">
+                    <el-input v-model="inspectPointForm.region" class="input-add" readonly />
                 </el-form-item>
-                <el-form-item label="关联RFID" prop="rfidId">
-                    <el-input v-model="inspectPointForm.rfidId" class="input-add" readonly />
+                <el-form-item label="关联RFID" prop="rfid">
+                    <el-input v-model="inspectPointForm.rfid" class="input-add" readonly />
                 </el-form-item>
                 <el-form-item label="选择巡检指标" prop="quotaId">
                     <el-select v-model="inspectPointForm.quotaId" @change="giveQuotaUnit" placeholder="请选择巡检指标" class="input-add">
@@ -253,7 +253,7 @@ interface inspectPointAllState {
     code: string;
     regionId: number;
     rfidId: number;
-    rfidName: string;
+    rfid: string;
     region: string;
 }
 interface classGroup {
@@ -275,8 +275,10 @@ interface inspectPointForm {
     pointId: number | null;
     pointUuid: string | null;
     regionId: number | null;
+    region: string
     regionUuid: string | null;
     rfidId: number | null;
+    rfid: string
     quotaId: number | null;
     quotaUnit: string | null;
     execSequence: number | null;
@@ -305,8 +307,10 @@ export default {
                 pointId: null,
                 pointUuid: null,
                 regionId: null,
+                region: '',
                 regionUuid: null,
                 rfidId: null,
+                rfid: '',
                 quotaId: null,
                 quotaUnit: null,
                 execSequence: null,
@@ -395,8 +399,10 @@ export default {
                     pointId: null,
                     pointUuid: null,
                     regionId: null,
+                    region: '',
                     regionUuid: null,
                     rfidId: null,
+                    rfid: '',
                     quotaId: null,
                     quotaUnit: null,
                     execSequence: null,
@@ -566,7 +572,9 @@ export default {
 
         const giveRegionAndRFID = () => {
             data.inspectPointForm.regionId = data.inspectPointAllList.find((item) => item.id === data.inspectPointForm.pointId)?.regionId as number;
+            data.inspectPointForm.region = data.inspectPointAllList.find((item) => item.id === data.inspectPointForm.pointId)?.region as string;
             data.inspectPointForm.rfidId = data.inspectPointAllList.find((item) => item.id === data.inspectPointForm.pointId)?.rfidId as number;
+          data.inspectPointForm.rfid = data.inspectPointAllList.find((item) => item.id === data.inspectPointForm.pointId)?.rfid as string;
         };
 
         const giveClassGroup = () => {
