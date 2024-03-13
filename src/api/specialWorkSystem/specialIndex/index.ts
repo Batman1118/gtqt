@@ -11,14 +11,14 @@ export function specialIndexApi() {
         },
         analyseAllWork: (data: object) => {
             return request({
-                url: import.meta.env.VITE_API_URL + `/specialWork/analyse/allWork/dep`,
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/statistic/allWork/dep`,
                 method: 'post',
                 data: data
             });
         },
         analyseDepMonth: (data: number) => {
             return request({
-                url: import.meta.env.VITE_API_URL + `/specialWork/analyse/12month/dep?depId=${data}`,
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/statistic/12month/dep?depId=${data}`,
                 method: 'get'
             });
         },
