@@ -93,7 +93,8 @@
           departList2: [],
           deviceList: [],
           otherWorks: [],
-          spList: []
+          spList: [],
+          riskList: []
         },
         activeName: 'fire',
 				allWorkers: [],
@@ -139,11 +140,12 @@
 
       // 页面载入时执行方法
       onMounted(() => {
-        getAll();
-        getAllDepartment();
-        getAllDevice();
-        getOtherWork();
+        getAll()
+        getAllDepartment()
+        getAllDevice()
+        getOtherWork()
         spWorker()
+        getAllRisks()
       });
 
 			// 获取用户列表
@@ -232,6 +234,20 @@
         if (res.data.code === '200') {
           state.allDevices = JSON.parse(JSON.stringify(res.data.data))
           state.lists.deviceList = JSON.parse(JSON.stringify(res.data.data))
+        } else {
+          ElMessage({
+            type: 'warning',
+            message: res.data.msg
+          });
+        }
+      };
+
+      // 获取设备列表
+      const getAllRisks = async ()=>{
+        const res = await workApplyApi().getAllRiskIdentity()
+        if (res.data.code === '200') {
+          // state.allDevices = JSON.parse(JSON.stringify(res.data.data))
+          state.lists.riskList = JSON.parse(JSON.stringify(res.data.data))
         } else {
           ElMessage({
             type: 'warning',

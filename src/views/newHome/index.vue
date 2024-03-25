@@ -362,6 +362,7 @@ export default defineComponent({
             // router.push({
             //     name: "warningScreen"
             // });
+
             window.open('http://39.104.85.193:8585/');
         };
 

@@ -14,7 +14,7 @@
                       </el-form-item>
                     </el-col>
                     <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-                      <el-form-item label="风险研判报告记录附件" prop="judgePicturePath">
+                      <el-form-item label="风险研判报告记录附件">
                         <el-upload accept="image/*" :auto-upload="true" :on-exceed="showTip" :on-preview="handlePictureCardPreview" :limit='imgLimit' v-model:file-list="fileList" :http-request="upload" :action="uploadUrl" list-type="picture-card" :before-remove="beforeRemove" :before-upload="getUploadUrl">
                           <el-icon><Plus /></el-icon>
                           <template #tip>
@@ -96,8 +96,7 @@ export default {
               judgePicturePath: []
             },
             jsaFormRules: {
-              judgeRecord: [{ required: true, message: '请填写jsa风险研判结论', trigger: 'blur' }],
-              judgePicturePath: [{ required: true, message: '请上传风险研判报告附件', trigger: 'blur' }]
+              judgeRecord: [{ required: true, message: '请填写jsa风险研判结论', trigger: 'blur' }]
             },
             fileList: [],
             imgLimit: 3,

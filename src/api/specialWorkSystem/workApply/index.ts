@@ -81,9 +81,23 @@ export function workApplyApi() {
                 data: data
             });
         },
+        modFireApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/mod/hot`,
+                method: 'post',
+                data: data
+            });
+        },
         submitSpaceApply: (data: object) => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/confinedspace`,
+                method: 'post',
+                data: data
+            });
+        },
+        modSpaceApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/mod/confinedspace`,
                 method: 'post',
                 data: data
             });
@@ -95,9 +109,23 @@ export function workApplyApi() {
                 data: data
             });
         },
+        modHoistApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/mod/hoisting`,
+                method: 'post',
+                data: data
+            });
+        },
         submitGroundApply: (data: object) => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/groundBreaking`,
+                method: 'post',
+                data: data
+            });
+        },
+        modGroundApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/mod/groundBreaking`,
                 method: 'post',
                 data: data
             });
@@ -109,9 +137,23 @@ export function workApplyApi() {
                 data: data
             });
         },
+        modBrokenApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/mod/brokenCircuit`,
+                method: 'post',
+                data: data
+            });
+        },
         submitHeightApply: (data: object) => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/hight`,
+                method: 'post',
+                data: data
+            });
+        },
+        modHeightApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/mod/hight`,
                 method: 'post',
                 data: data
             });
@@ -123,6 +165,13 @@ export function workApplyApi() {
                 data: data
             });
         },
+        modPowerApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/mod/temporaryPower`,
+                method: 'post',
+                data: data
+            });
+        },
         submitPlateApply: (data: object) => {
             return request({
                 url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/blindPlatePlugging`,
@@ -130,7 +179,14 @@ export function workApplyApi() {
                 data: data
             });
         },
-
+        modPlateApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/mod/blindPlatePlugging`,
+                method: 'post',
+                data: data
+            });
+        },
+        
         // 所有记录列表
         getApplyList: (data: object) => {
             return request({
@@ -153,6 +209,15 @@ export function workApplyApi() {
             return request({
                 url: import.meta.env.VITE_API_URL + `/sysAdmin/camera/find/byAll`,
                 method: 'get'
+            });
+        },
+
+        // 获取所有风险辨识
+        getAllRiskIdentity: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/risk/manage/select`,
+                method: 'post',
+                data: data,
             });
         },
 
