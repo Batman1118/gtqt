@@ -181,25 +181,41 @@ export default defineComponent({
           reactionType: '',
           keyMonitorUnit: ''
         }
+        state.fileList=[]
       }else{
         state.title = '重新上报'
-        state.form = {
-          uuid: data.uuid,
-          craftName: '',
-          craftContent: '',
-          mainProdEquip: '',
-          keyParts: '',
-          hazardCode: '',
-          msds: '',
-          hazardCharacter: '',
-          parameterIndex: '',
-          controlMean: '',
-          craftDraw: '',
-          reactionType: '',
-          keyMonitorUnit: ''
+        Object.keys(state.form).forEach(key => {
+          if (Object.prototype.hasOwnProperty.call(data,key)) {
+            state.form[key] = JSON.parse(JSON.stringify(data))[key];
+          }
+        })
+        if(data.craftDraw !== ''){
+          state.fileList = data.craftDraw.split(',').map((i,index) => {
+            return {
+              url:  i,
+              name: i
+            }
+          })
+        }else{
+          state.fileList=[]
         }
+
+        // state.form = {
+        //   uuid: data.uuid,
+        //   craftName: '',
+        //   craftContent: '',
+        //   mainProdEquip: '',
+        //   keyParts: '',
+        //   hazardCode: '',
+        //   msds: '',
+        //   hazardCharacter: '',
+        //   parameterIndex: '',
+        //   controlMean: '',
+        //   craftDraw: '',
+        //   reactionType: '',
+        //   keyMonitorUnit: ''
+        // }
       }
-      state.fileList=[]
     };
 
     // 新增修改

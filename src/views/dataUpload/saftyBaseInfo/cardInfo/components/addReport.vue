@@ -119,17 +119,22 @@ export default defineComponent({
           notifyUser: ''
         }
       }else{
-        state.title = '重新上报';
-        state.form = {
-          uuid: data.uuid,
-          name: '',
-          cateName: '',
-          orgName: '',
-          pusTime: '',
-          effectiveTime: '',
-          dueTime: '',
-          notifyUser: ''
-        }
+        state.title = '重新上报'
+        Object.keys(state.form).forEach(key => {
+          if (Object.prototype.hasOwnProperty.call(data,key)) {
+            state.form[key] = JSON.parse(JSON.stringify(data))[key];
+          }
+        })
+        // state.form = {
+        //   uuid: data.uuid,
+        //   name: '',
+        //   cateName: '',
+        //   orgName: '',
+        //   pusTime: '',
+        //   effectiveTime: '',
+        //   dueTime: '',
+        //   notifyUser: ''
+        // }
       }
     };
 

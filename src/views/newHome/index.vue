@@ -367,7 +367,7 @@ export default defineComponent({
         };
 
         const toDoublePrevent = () => {
-           window.open('http://121.239.169.27:6801');
+           window.open('http://124.88.37.66:6801');
         };
         const toSmartFactory = () =>{
           window.open('http://10.211.134.139:5522/#/login');
