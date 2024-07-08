@@ -22,26 +22,6 @@
           </el-form-item>
         </el-col>
         <el-col :span="12">
-          <el-form-item label="作业人" prop="operatorUids">
-            <el-select v-model="form.operatorUids" multiple clearable>
-              <el-option
-                  v-for="item in lists.spList.opList"
-                  :key="item.uid"
-                  :label="item.realName"
-                  :value="item.uid"
-              />
-            </el-select>
-<!--            <el-cascader style="width: 100%" v-model="form.operatorUids" :options="lists.spList.opList" :props="cas2Props" @change="singleSelect($event,'作业人')" filterable :show-all-levels="false"/>-->
-          </el-form-item>
-        </el-col>
-      </el-row>
-			<el-row>
-        <el-col :span="12">
-          <el-form-item label="作业单位" prop="workDepId">
-            <el-cascader style="width: 100%" v-model="form.workDepId" :props="depProps" :options="lists.departList" :show-all-levels="false"/>
-          </el-form-item>
-        </el-col>
-        <el-col :span="12">
           <el-form-item label="作业负责人" prop="headUids">
             <el-select v-model="form.headUids" multiple filterable @change="getStartEndIds" clearable>
               <el-option
@@ -51,7 +31,27 @@
                   :value="item.uid"
               />
             </el-select>
-<!--            <el-cascader style="width: 100%" v-model="form.headUids" :options="lists.workerList" :props="casProps" @change="getStartEndIds" filterable :show-all-levels="false"/>-->
+            <!--            <el-cascader style="width: 100%" v-model="form.headUids" :options="lists.workerList" :props="casProps" @change="getStartEndIds" filterable :show-all-levels="false"/>-->
+          </el-form-item>
+        </el-col>
+      </el-row>
+			<el-row>
+        <el-col :span="12">
+          <el-form-item label="作业单位" prop="workDepIds">
+            <el-cascader style="width: 100%" v-model="form.workDepIds" :props="depProps" @change="getWorkerList" :options="lists.departList" :show-all-levels="false"/>
+          </el-form-item>
+        </el-col>
+        <el-col :span="12">
+          <el-form-item label="作业人" prop="operatorUids">
+            <el-select v-model="form.operatorUids" multiple clearable>
+              <el-option
+                  v-for="item in zyList"
+                  :key="item.uid"
+                  :label="item.realName"
+                  :value="item.uid"
+              />
+            </el-select>
+            <!--            <el-cascader style="width: 100%" v-model="form.operatorUids" :options="lists.spList.opList" :props="cas2Props" @change="singleSelect($event,'作业人')" filterable :show-all-levels="false"/>-->
           </el-form-item>
         </el-col>
 			</el-row>
@@ -360,6 +360,7 @@
     props1:{},
     depProps:{},
     safetyMeasureBasicList: [],
+    zyList: []
     fileList: Array<file>,
     uploadUrl: string,
     dialogVisible: Boolean,
@@ -382,6 +383,7 @@
         showDialog: false,
 				equipmentDialog: false,
         safetyMeasureBasicList: [],
+        zyList: [],
 				form: {
           id: null,
           workType: 4,
@@ -393,7 +395,7 @@
           operatorUids: [],
           headUids: [],
           guardianUids: [],
-          workDepId: null,
+          workDepIds: [],
           workContent: '',
           workLocation: '',
           riskIdentification: [],
@@ -421,6 +423,7 @@
           expandTrigger: 'hover',
           label: 'depName',
           value: 'depId',
+          multiple: true,
           checkStrictly: true,
           emitPath: false
         },
@@ -437,7 +440,7 @@
         workContent: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				workLocation: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         operatorUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
-        workDepId: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+        workDepIds: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         headUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         guardianUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         riskIdentification: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
@@ -455,17 +458,27 @@
       const workSelectRef = ref()
 			// 页面载入时执行方法
 			onMounted(() => {
-        getBasicData()
+        // getBasicData()
       });
       const openWorkSelect = ()=>{
         workSelectRef.value.openDialog(state.form.involveOtherWork)
       }
-
+      const getWorkerList = ()=>{
+        const filteredList = props.lists.spList.opList.filter(i => state.form.workDepIds.includes(i.depId));
+        if(filteredList && filteredList.length>0){
+          state.zyList = filteredList
+        }else{
+          state.zyList = props.lists.spList.opList
+        }
+      }
       const getSelected = ()=>{
         state.form.involveOtherWork = workSelectRef.value.selected
       }
 
       const openDialog = (row)=>{
+        clearFile()
+        state.zyList = props.lists.spList.opList
+        getBasicData()
         Object.keys(state.form).forEach(key => {
           if (row.hasOwnProperty(key)) {
             state.form[key] = JSON.parse(JSON.stringify(row))[key];
@@ -495,6 +508,12 @@
           }
         })
         state.form.workDetail.gbPath = row.workDetail.gbPath.split(',').map(item => item.match(/specialWork9step\/(.*?)\?/)[1])
+        if(row.workDepList && row.workDepList.length>0){
+          state.form.workDepIds = row.workDepList.map(i=>i.workDepId)
+        }else{
+          state.form.workDepIds.push(row.workDepId)
+        }
+        getWorkerList()
         state.showDialog = true
       }
 
@@ -510,7 +529,7 @@
           operatorUids: [],
           headUids: [],
           guardianUids: [],
-          workDepId: null,
+          workDepIds: [],
           workContent: '',
           workLocation: '',
           riskIdentification: [],
@@ -562,16 +581,16 @@
         const res = await workApplyApi().getFormData(4)
         if (res.data.code === '200') {
           state.safetyMeasureBasicList = JSON.parse(JSON.stringify(res.data.data.safetyMeasureBasicList))
-          if(res.data.data.approvalDepBasicList && res.data.data.approvalDepBasicList.length>0){
-            state.form.approvalDepBasicList = res.data.data.approvalDepBasicList.map(({id,content})=>({
-              content,
-              approvalDepBasicId: id,
-              approvalUids: [],
-              approvalType: null
-            }))
-          }else{
-            state.form.approvalDepBasicList = []
-          }
+          // if(res.data.data.approvalDepBasicList && res.data.data.approvalDepBasicList.length>0){
+          //   state.form.approvalDepBasicList = res.data.data.approvalDepBasicList.map(({id,content})=>({
+          //     content,
+          //     approvalDepBasicId: id,
+          //     approvalUids: [],
+          //     approvalType: null
+          //   }))
+          // }else{
+          //   state.form.approvalDepBasicList = []
+          // }
         } else {
           ElMessage({
             type: 'warning',
@@ -829,6 +848,7 @@
 			return {
 				renderMenu,
         getBasicData,
+        getWorkerList,
         getStartEndIds,
         getSafetyIds,
         isFirstRow,

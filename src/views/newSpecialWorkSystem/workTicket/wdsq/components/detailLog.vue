@@ -119,12 +119,14 @@
         <div class="d-tit">作业地址</div><div class="d-cont">{{details.workLocation}}</div>
       </div>
       <div class="d-row">
-        <div class="d-tit">作业单位</div><div class="d-cont">{{details.workDepName}}</div>
+        <div class="d-tit">作业单位</div>
+        <div class="d-cont" v-if="details.workDepList && details.workDepList.length>0">{{details.workDepList.map(i=>i.workDepName).join(',')}}</div>
+        <div class="d-cont" v-else>{{details.workDepName}}</div>
       </div>
       <div class="d-row">
         <div class="d-tit">作业人</div><div class="d-cont">{{details.operatorList.map(i=>{return i.userName + '(' + i.phone+ ')' }).join('、')}}</div>
       </div>
-      <div class="d-row">
+      <div class="d-row" v-if="details.involveOtherWork && details.involveOtherWork !== ''">
         <div class="d-tit">关联其他作业</div><div class="d-cont">{{details.involveOtherWork}}</div>
       </div>
 

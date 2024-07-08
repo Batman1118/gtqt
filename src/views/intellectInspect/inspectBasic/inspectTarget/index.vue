@@ -65,12 +65,12 @@ interface TableData {
 interface TableDataState {
     inspectTargetData: {
         data: Array<TableData>;
-        total: number;
-        loading: boolean;
+        total: number
+        loading: boolean
         params: {
-            pageIndex: number;
-            pageSize: number;
-            quotaName: string;
+            pageIndex: number
+            pageSize: number
+            quotaName: string
         };
     };
     quotaTypeList: [];
