@@ -9,7 +9,7 @@ import { Session } from '/@/utils/storage';
 // 配置新建一个 axios 实例
 const service = axios.create({
     // baseURL: import.meta.env.VITE_API_URL as any,
-    timeout: 500000,
+    timeout: 10000,
     headers: { 'Content-Type': 'application/json' }
 });
 

@@ -21,10 +21,10 @@
         <div>操作内容：{{item.content}}</div>
         <div>操作意见：{{item.approvalOpinions}}</div>
         <div v-if="item.fileUrl" style="display: flex;align-items: flex-start">附件内容：
-          <el-image style="width: 150px; height: 150px;margin-right: 50px;margin-bottom: 20px" :src="item.fileUrl" fit="cover" />
+          <el-image v-for="(i,index) in item.fileUrl.split(',')" :key="index" style="width: 150px; height: 150px;margin-right: 50px;margin-bottom: 20px" :src="i" fit="cover" />
         </div>
         <div v-if="item.signUrl" style="display: flex;align-items: flex-start">签字图片：
-          <el-image style="width: 150px; height: 150px;margin-right: 50px;margin-bottom: 20px" :src="item.signUrl" fit="cover" />
+          <el-image v-for="(i,index) in item.signUrl.split(',')" :key="index" style="width: 150px; height: 150px;margin-right: 50px;margin-bottom: 20px" :src="i" fit="cover" />
         </div>
       </div>
     </div>

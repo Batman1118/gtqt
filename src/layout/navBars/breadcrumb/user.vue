@@ -346,8 +346,7 @@ export default defineComponent({
             if (!Cookies.get('token')) return false;
             const res = await menuApi.getMenuAdmin(Cookies.get('projectId') === null ? '' : Cookies.get('projectId'));
             if (res.data.code === '200') {
-                state.systemName = res.data.data[1].project.projectName;
-                console.log(state.systemName);
+                state.systemName = res.data.data[0].project.projectName;
             } else {
                 console.log('有问题');
             }

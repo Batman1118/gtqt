@@ -164,16 +164,16 @@
                     </div>
                     <img class="bgImg" src="../../assets/newMenu/card-6.png" />
                 </div>
-                <div class="grid-content cont-bg-2" v-throttle @click="toSmartFactory">
-                  <div class="toplayer">
-                    <img class="iconImg" src="../../assets/newMenu/icon13.png" />
-                    <div>
-                      <div class="itemTit">智能工厂系统</div>
-                      <div class="enTit">Intelligent Factory System</div>
-                    </div>
-                  </div>
-                  <img class="bgImg" src="../../assets/newMenu/card-13.png" />
-                </div>
+<!--                <div class="grid-content cont-bg-2" v-throttle @click="toSmartFactory">-->
+<!--                  <div class="toplayer">-->
+<!--                    <img class="iconImg" src="../../assets/newMenu/icon13.png" />-->
+<!--                    <div>-->
+<!--                      <div class="itemTit">智能工厂系统</div>-->
+<!--                      <div class="enTit">Intelligent Factory System</div>-->
+<!--                    </div>-->
+<!--                  </div>-->
+<!--                  <img class="bgImg" src="../../assets/newMenu/card-13.png" />-->
+<!--                </div>-->
                 <div class="grid-content cont-bg-2" @click="render('1')">
                     <div class="toplayer">
                         <img class="iconImg" src="../../assets/newMenu/icon11.png" />
@@ -413,8 +413,8 @@ export default defineComponent({
             userInfos.value.projectId = state.projectId;
             await initBackEndControlRoutes().then(() => {
                 let linkToMenu = [...routesList.value];
-                if (linkToMenu && linkToMenu.length > 1) {
-                    router.push(linkToFirstMenu(JSON.parse(JSON.stringify(linkToMenu))[1]));
+                if (linkToMenu && linkToMenu.length > 0) {
+                    router.push(linkToFirstMenu(JSON.parse(JSON.stringify(linkToMenu))[0]));
                 } else {
                     ElMessage({ type: 'warning', message: '你没有该子系统的权限' });
                 }
@@ -432,7 +432,7 @@ export default defineComponent({
 
         const renderToNew = () => {
             // window.open('http://222.92.213.22:18001/smartlab/', '_blank');
-          window.open('http://106.15.95.149:8005/nanoweb/foreground/', '_blank');
+          window.open('http://47.108.222.15:8000/', '_blank');
         };
         // //点击进入特殊作业
         // const toSpecialWorkSys = () => {

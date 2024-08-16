@@ -186,6 +186,20 @@ export function workApplyApi() {
                 data: data
             });
         },
+        submitOpenApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/apply/openJob`,
+                method: 'post',
+                data: data
+            });
+        },
+        modOpenApply: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/mod/openJob`,
+                method: 'post',
+                data: data
+            });
+        },
         
         // 所有记录列表
         getApplyList: (data: object) => {

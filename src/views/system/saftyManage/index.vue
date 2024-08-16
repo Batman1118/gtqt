@@ -154,6 +154,10 @@ export default defineComponent({
               {
                 label: "盲板抽堵作业",
                 value: 8
+              },
+              {
+                label: "打开作业",
+                value: 9
               }
             ]
         });

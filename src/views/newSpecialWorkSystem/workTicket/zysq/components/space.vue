@@ -44,7 +44,7 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="作业负责人" prop="headUids">
-            <el-select v-model="form.headUids" multiple filterable @change="getStartEndIds" clearable>
+            <el-select v-model="form.headUids" multiple :multiple-limit="1" filterable @change="getStartEndIds" clearable>
               <el-option
                   v-for="item in lists.workerList"
                   :key="item.uid"
@@ -250,8 +250,8 @@
         </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="完工验收" prop="acceptUid">
-              <el-select v-model="form.acceptUid" filterable clearable>
+            <el-form-item label="完工验收" prop="acceptUids">
+              <el-select v-model="form.acceptUids" filterable multiple clearable>
                 <el-option
                     v-for="item in lists.workerList"
                     :key="item.uid"
@@ -276,21 +276,21 @@
             </el-form-item>
           </el-col>
         </el-row>
-        <el-row>
-          <el-col :span="12">
-            <el-form-item label="最终审批人" prop="lastApprover">
-              <el-select v-model="form.lastApprover" filterable clearable>
-                <el-option
-                    v-for="item in lists.workerList"
-                    :key="item.uid"
-                    :label="item.username"
-                    :value="item.uid"
-                />
-              </el-select>
+<!--        <el-row>-->
+<!--          <el-col :span="12">-->
+<!--            <el-form-item label="最终审批人" prop="lastApprover">-->
+<!--              <el-select v-model="form.lastApprover" filterable clearable>-->
+<!--                <el-option-->
+<!--                    v-for="item in lists.workerList"-->
+<!--                    :key="item.uid"-->
+<!--                    :label="item.username"-->
+<!--                    :value="item.uid"-->
+<!--                />-->
+<!--              </el-select>-->
 <!--              <el-cascader style="width: 100%" v-model="form.lastApprover" :options="lists.workerList" :props="cas4Props" filterable :show-all-levels="false"/>-->
-            </el-form-item>
-          </el-col>
-        </el-row>
+<!--            </el-form-item>-->
+<!--          </el-col>-->
+<!--        </el-row>-->
 			</div>
 		</el-form>
 		<div class="applyBtn">
@@ -356,7 +356,7 @@ import {userApi} from "/@/api/systemManage/user";
           involveOtherWork: [],
           safetyMeasureUids: [],
           approvalDepBasicList: [],
-          acceptUid: null,
+          acceptUids: [],
           lastApprover: null,
           startOrEndUids: [],
           cameraIds: [],
@@ -515,7 +515,7 @@ import {userApi} from "/@/api/systemManage/user";
         expStartTime: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         expEndTime: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         safetyMeasureUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
-        acceptUid: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+        acceptUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         lastApprover: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         startOrEndUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				"workDetail.csName": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
@@ -676,7 +676,7 @@ import {userApi} from "/@/api/systemManage/user";
             data.guardianUids = transform2Arr(data.guardianUids)
             data.safetyMeasureUids = transform2Arr(data.safetyMeasureUids)
             data.startOrEndUids = transform2Arr(data.startOrEndUids)
-            data.acceptUid = transform2Obj(data.acceptUid)
+            data.acceptUids = transform2Arr(data.acceptUids)
             data.lastApprover = transform2Obj(data.lastApprover)
             const res = await workApplyApi().submitSpaceApply(data)
             if (res.data.code === '200') {

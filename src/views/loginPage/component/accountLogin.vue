@@ -244,6 +244,7 @@ export default defineComponent({
         // 登录成功后的跳转
         const signInSuccess = async () => {
             // 初始化登录成功时间问候语
+            console.log('登录>>>')
             let currentTimeInfo = currentTime.value;
             // 登录成功，跳到转首页
             // 如果是复制粘贴的路径，非首页/登录页，那么登录成功后重定向到对应的路径中

@@ -741,7 +741,7 @@ $homeNavLengh: 8;
             }
         }
         &:last-of-type {
-            height: calc(100% - 100px);
+            height: calc(100% - 130px);
         }
     }
     .stepItem {

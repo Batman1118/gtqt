@@ -145,7 +145,8 @@ export default {
                 { id: 5, name: '断路作业' },
                 { id: 6, name: '高处作业' },
                 { id: 7, name: '临时用电作业' },
-                { id: 8, name: '盲板抽堵作业' }
+                { id: 8, name: '盲板抽堵作业' },
+                { id: 9, name: '打开作业' }
             ],
             workLevelList: [
                 { id: 3, name: '特级动火作业' },

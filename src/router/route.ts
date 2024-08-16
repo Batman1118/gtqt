@@ -5,14 +5,14 @@ export const dynamicRoutes: Array<RouteRecordRaw> = [
         path: '/',
         name: '/',
         component: () => import('/@/layout/index.vue'),
-        redirect: '/home',
+        redirect: '/newMenu',
         meta: {
             isKeepAlive: false
         },
         children: [
             {
-                path: '/home',
-                name: 'home',
+                path: '/newMenu',
+                name: 'newMenu',
                 component: () => import('/@/views/newHome/index.vue'),
                 meta: {
                     title: '首页',
@@ -85,7 +85,16 @@ export const staticRoutes: Array<RouteRecordRaw> = [
         name: 'warningScreen',
         component: () => import('/@/views/riskWarningSys/warningBigScreen/index.vue'),
         meta: {
-            title: '预警预报'
+            title: '预警预报',
+        }
+    },
+    {
+        path: '/screenPage',
+        name: 'screenPage',
+        component: () => import('/@/views/riskWarningSys/warningBigScreen/indexs/index.vue'),
+        meta: {
+            title: '预警详情',
+            isKeepAlive: false
         }
     },
     {
