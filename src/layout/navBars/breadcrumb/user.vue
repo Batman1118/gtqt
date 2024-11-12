@@ -346,7 +346,11 @@ export default defineComponent({
             if (!Cookies.get('token')) return false;
             const res = await menuApi.getMenuAdmin(Cookies.get('projectId') === null ? '' : Cookies.get('projectId'));
             if (res.data.code === '200') {
+              if(res.data.data && res.data.data[0]){
                 state.systemName = res.data.data[0].project.projectName;
+              }else{
+                state.systemName = ''
+              }
             } else {
                 console.log('有问题');
             }
@@ -354,7 +358,6 @@ export default defineComponent({
         const backToMenu = () => {
             router.push({ path: 'newMenu' }).then(()=>{
                 routeList.routesList.value = []
-                console.log(routeList);
             });
         };
         // const toHome = () => {

@@ -83,7 +83,10 @@ router.beforeEach(async (to, from, next) => {
         } else if (token && to.path === '/newMenu') {
             next();
             NProgress.done();
-        } else {
+        } else if (token && (to.path === '/warningScreen' || to.path === '/screenPage')) {
+            next();
+            NProgress.done();
+        }else {
             const storesRoutesList = useRoutesList(pinia);
             const { routesList } = storeToRefs(storesRoutesList);
             if (routesList.value.length === 0) {

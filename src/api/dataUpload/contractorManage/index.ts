@@ -64,6 +64,69 @@ export function contractorApi() {
                 method: 'post',
                 data: data
             });
+        },
+        getProjectInfoList: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/contractor/project/list`,
+                method: 'post',
+                data: data
+            });
+        },
+        addProjectInfo: (data: Array<any>) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/contractor/project`,
+                method: 'post',
+                data: data
+            });
+        },
+        delProjectInfo: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/contractor/project/del`,
+                method: 'post',
+                data: data
+            });
+        },
+        getKeyUserInfoList: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/contractor/key/personnel/list`,
+                method: 'post',
+                data: data
+            });
+        },
+        addKeyUserInfo: (data: Array<any>) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/contractor/key/personnel`,
+                method: 'post',
+                data: data
+            });
+        },
+        delKeyUserInfo: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/contractor/key/personnel/del`,
+                method: 'post',
+                data: data
+            });
+        },
+        getUserCertInfoList: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/contractor/key/personnel/cert/list`,
+                method: 'post',
+                data: data
+            });
+        },
+        addUserCertInfo: (data: Array<any>) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/contractor/key/personnel/cert`,
+                method: 'post',
+                data: data
+            });
+        },
+        delUserCertInfo: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/contractor/key/personnel/cert/del`,
+                method: 'post',
+                data: data
+            });
         }
     };
 }

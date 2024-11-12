@@ -48,8 +48,8 @@
 							</template>
 						</el-table-column>
 						<el-table-column property="info" label="描述" show-overflow-tooltip width="200" align="center"/>
-						<el-table-column property="operatorUname" label="分析人" align="center"/>
-						<el-table-column property="operationTime" label="分析时间" width="180" align="center"/>
+						<el-table-column property="operatorUname" label="检查人" align="center"/>
+						<el-table-column property="operationTime" label="登记时间" width="180" align="center"/>
 <!--            <el-table-column property="mcResultName" label="物资检查" width="180" align="center">-->
 <!--              <template #default="scope">-->
 <!--                <span :class="scope.row.mcResultName == '不合格' ? 'red': ''">{{ scope.row.mcResultName== null?'-':scope.row.mcResultName}}</span>-->

@@ -4,7 +4,7 @@ export function specialIndexApi() {
     return {
         analyseType: (data: object) => {
             return request({
-                url: import.meta.env.VITE_API_URL + `/specialWork/analyse/everyType/dep`,
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/statistic/everyType/dep`,
                 method: 'post',
                 data: data
             });

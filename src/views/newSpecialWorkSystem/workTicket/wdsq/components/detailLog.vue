@@ -158,7 +158,10 @@
         <div class="d-cont" v-else>{{details.workDepName}}</div>
       </div>
       <div class="d-row">
-        <div class="d-tit">作业人</div><div class="d-cont">{{details.operatorList.map(i=>{return i.userName + '(' + i.phone+ ')' }).join('、')}}</div>
+        <div class="d-tit">作业人</div>
+        <div class="d-cont">
+          {{details.operatorList.map(i=>{return i.userName + '(' + i.phone + (i.certificate ? `,证书编号:${i.certificate}`:'')  + ')'}).join('、')}}
+        </div>
       </div>
       <div class="d-row" v-if="details.involveOtherWork && details.involveOtherWork !== ''">
         <div class="d-tit">关联其他作业</div><div class="d-cont">{{details.involveOtherWork}}</div>

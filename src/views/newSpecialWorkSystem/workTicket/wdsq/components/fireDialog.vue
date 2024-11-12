@@ -1,7 +1,7 @@
 <template>
-	<div class="home-container">
-    <el-dialog v-model="showDialog" title="修改申报" @close="clearFile()" width="80%" :close-on-click-modal="false">
-		<el-form :model="form" label-width="180px" :rules="applyRules" ref="ruleFormRef">
+<!--	<div class="home-container">-->
+    <el-dialog v-model="showDialog" :title="title" @close="clearFile()" width="80%" :close-on-click-modal="false">
+		<el-form :model="form" label-width="180px" :disabled="isDisabled" :rules="applyRules" ref="ruleFormRef">
 			<div class="homeCard">
       <el-row>
         <el-col :span="12">
@@ -97,15 +97,15 @@
         </el-col>
         <el-col :span="12">
           <el-form-item label="作业人" prop="operatorUids">
-            <el-select v-model="form.operatorUids" filterable multiple clearable>
-              <el-option
-                  v-for="item in zyList"
-                  :key="item.uid"
-                  :label="item.realName"
-                  :value="item.uid"
-              />
-            </el-select>
-            <!--            <el-cascader style="width: 100%" v-model="form.operatorUids" :options="lists.spList.opList" :props="cas2Props" @change="singleSelect($event,'作业人')" filterable :show-all-levels="false"/>-->
+<!--            <el-select v-model="form.operatorUids" filterable multiple clearable>-->
+<!--              <el-option-->
+<!--                  v-for="item in zyList"-->
+<!--                  :key="item.uid"-->
+<!--                  :label="item.realName"-->
+<!--                  :value="item.uid"-->
+<!--              />-->
+<!--            </el-select>-->
+            <el-cascader style="width: 100%" v-model="form.operatorUids" :options="zyList?zyList:lists.spList.opList" :props="cas2Props" @change="singleSelect($event,'作业人')" filterable :show-all-levels="false"/>
           </el-form-item>
         </el-col>
 			</el-row>
@@ -344,11 +344,12 @@
 			</div>
 		</el-form>
 		<div class="applyBtn">
-			<el-button type="primary" size="large" plain v-throttle @click="submitForm(ruleFormRef)">提交修改</el-button>
+			<el-button v-if="title == '修改'" type="primary" size="large" plain v-throttle @click="submitForm(ruleFormRef)">提交修改</el-button>
+      <el-button v-if="title == '续票'" type="primary" size="large" plain v-throttle @click="submitForm(ruleFormRef)">一键续票</el-button>
 		</div>
     <work-select ref="workSelectRef" @refreshWorks="getSelected()"></work-select>
     </el-dialog>
-	</div>
+<!--	</div>-->
 </template>
 
 <script lang="ts">
@@ -365,6 +366,8 @@
   import {userApi} from "/@/api/systemManage/user";
 	interface stateType {
 		form: Object,
+    isDisabled: boolean
+    title: string
 		workLevelList: Array<any>,
     fireWorkList: Array<any>,
 		equipmentDialog: boolean,
@@ -373,6 +376,7 @@
     zyList: []
     props1:{}
     depProps:{}
+    cas2Props: {}
     safetyMeasureBasicList: []
 	}
 	export default defineComponent({
@@ -388,6 +392,8 @@
 				equipmentDialog: false,
         safetyMeasureBasicList: [],
         zyList: [],
+        isDisabled: false,
+        title: '修改',
 				form: {
           id: null,
           workType: 1,
@@ -484,6 +490,13 @@
           value: 'depId',
           emitPath: false
         },
+        cas2Props: {
+          value: 'uid',
+          label: 'realName',
+          multiple: true,
+          checkStrictly: true,
+          children: 'certList'
+        },
         depProps:{
           expandTrigger: 'hover',
           label: 'depName',
@@ -526,14 +539,45 @@
         console.log('false loading')
       })
       const getWorkerList = ()=>{
-        const filteredList = props.lists.spList.opList.filter(i => state.form.workDepIds.includes(i.depId));
+        let idList:Array<any> = []
+        for(let i of state.form.workDepIds){
+          idList = idList.concat(getListFromDep(getIdListsFormDepId(props.lists.departList,i)))
+        }
+        const depLists = [...new Set(idList)]
+        const filteredList = props.lists.spList.opList.filter(i => depLists.includes(i.depId));
         if(filteredList && filteredList.length>0){
           state.zyList = filteredList
         }else{
           state.zyList = props.lists.spList.opList
         }
       }
-      const openDialog = (row)=>{
+
+      const getListFromDep = (dep) =>{
+        let depIds = []
+        depIds.push(dep.depId)
+        if (Array.isArray(dep.children)) {
+          for (let child of dep.children) {
+            depIds = depIds.concat(getListFromDep(child));
+          }
+        }
+        return depIds;
+      }
+
+      const getIdListsFormDepId=(DepList:Array<any>,id:number)=>{
+        for(const i of DepList){
+          if(i.depId === id){
+            return i
+          }
+          if(Array.isArray(i.children)){
+            const node:any = getIdListsFormDepId(i.children,id)
+            if(node){
+              return node
+            }
+          }
+        }
+        return null
+      }
+      const openDialog = (row,type)=>{
         clearFile()
         state.zyList = props.lists.spList.opList
         getBasicData()
@@ -542,7 +586,13 @@
             state.form[key] = JSON.parse(JSON.stringify(row))[key]
           }
         })
-        state.form.operatorUids = row.operatorList.map(i=>i.userId)
+        state.form.operatorUids = row.operatorList.map(i=>{
+          if(i.certExpiredAt && i.certExpiredAt !==''){
+            return [i.userId,i.certificate + ',' + i.certExpiredAt]
+          }else{
+            return [i.userId]
+          }
+        })
         state.form.headUids = row.headList.map(i=>i.userId)
         state.form.analystUids = row.analystList.map(i=>i.userId)
         state.form.guardianUids = row.guardianList.map(i=>i.userId)
@@ -570,6 +620,16 @@
             state.form.workDetail.other = state.form.workDetail.methodList[i]
             state.form.workDetail.methodList[i] = '其他'
           }
+        }
+        if(type == 'edit'){
+          state.isDisabled = false
+          state.title = '修改'
+        }else{
+          if(!state.form.id){
+            state.form.id = row.workApplyId
+          }
+          state.isDisabled = true
+          state.title = '续票'
         }
         getWorkerList()
         state.showDialog = true
@@ -621,6 +681,26 @@
         // state.form.applyDepId = state.form.depIdList[state.form.depIdList.length - 1]
         // state.form.seDepId = state.form.depIdList[0]
         state.form.seDepId = findTopLevelId(props.lists.departList2,state.form.applyDepId)
+      }
+
+      const singleSelect=(value,type)=>{
+        let selected = value
+        if(selected.length>1){
+          const temp = []
+          for(let i of selected){
+            const index = temp.findIndex(item => item[0] === i[0]);
+            if (index !== -1) {
+              temp[index] = i
+            }else{
+              temp.push(i)
+            }
+          }
+          if(type == '作业人'){state.form.operatorUids = JSON.parse(JSON.stringify(temp))}
+          // if(type == '分析人'){state.form.analystUids = temp}
+          if(type == '监护人'){state.form.guardianUids = temp}
+          if(type == '确认人'){state.form.safetyMeasureUids = temp}
+          if(type == '结束人'){state.form.startOrEndUids = temp}
+        }
       }
 
       // 获取基础数据
@@ -680,9 +760,9 @@
         return arr.map((i)=>{
           return {
             uid: i[0],
-            certificate: i[1].split(',')[0],
-            certExpiredAt: i[1].split(',')[1],
-            certTypeName: i[1].split(',')[2]
+            certificate: i[1]?i[1].split(',')[0]:'',
+            certExpiredAt: i[1]?i[1].split(',')[1]:'',
+            certTypeName: ''
           }
         })
       }
@@ -731,7 +811,8 @@
               return item
             })
             data.workDetail.workMethod = data.workDetail.methodList.join(',')
-            data.operatorUids = transform2Arr(data.operatorUids)
+            // data.operatorUids = transform2Arr(data.operatorUids)
+            data.operatorUids = transformArr(data.operatorUids)
             data.headUids = transform2Arr(data.headUids)
             // data.analystUids = transformArr(data.analystUids)
             data.guardianUids = transform2Arr(data.guardianUids)
@@ -739,25 +820,46 @@
             data.startOrEndUids = transform2Arr(data.startOrEndUids)
             data.acceptUids = transform2Arr(data.acceptUids)
             data.lastApprover = transform2EObj(data.lastApprover)
-            const res = await workApplyApi().modFireApply(data)
-            if (res.data.code === '200') {
-              ElMessage({
-                type: 'success',
-                message: '提交成功！'
-              });
-              formEl.resetFields()
-              state.form.guardianUids = []
-              state.form.involveOtherWork = []
-              getBasicData()
-              clearFile()
-              context.emit('refresh')
-            } else {
-              ElMessage({
-                type: 'warning',
-                message: res.data.msg
-              })
-              // state.form.involveOtherWork = state.form.involveOtherWork.split(',')
-              state.form.riskIdentification = state.form.riskIdentification.split(',')
+            if(state.title == '修改'){
+              const res = await workApplyApi().modFireApply(data)
+              if (res.data.code === '200') {
+                ElMessage({
+                  type: 'success',
+                  message: '提交成功！'
+                });
+                formEl.resetFields()
+                state.form.guardianUids = []
+                state.form.involveOtherWork = []
+                getBasicData()
+                clearFile()
+                context.emit('refresh')
+              } else {
+                ElMessage({
+                  type: 'warning',
+                  message: res.data.msg
+                })
+                state.form.riskIdentification = state.form.riskIdentification.split(',')
+              }
+            }else{
+              const res = await workApplyApi().renewalHot(data)
+              if (res.data.code === '200') {
+                ElMessage({
+                  type: 'success',
+                  message: '续票成功！'
+                });
+                formEl.resetFields()
+                state.form.guardianUids = []
+                state.form.involveOtherWork = []
+                getBasicData()
+                clearFile()
+                context.emit('refresh')
+              } else {
+                ElMessage({
+                  type: 'warning',
+                  message: res.data.msg
+                })
+                state.form.riskIdentification = state.form.riskIdentification.split(',')
+              }
             }
           } else {
             console.log('error submit!', fields)
@@ -806,6 +908,7 @@
         submitForm,
         findParent,
         openWorkSelect,
+        singleSelect,
         getSelected,
         openDialog,
         workSelectRef,
@@ -822,7 +925,6 @@
 <style scoped lang="scss">
 	.home-container {
 		width: 100%;
-    height: 100vh;
 		overflow: hidden;
     overflow-y: scroll;
     &::-webkit-scrollbar{

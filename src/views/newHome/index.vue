@@ -368,13 +368,12 @@ export default defineComponent({
           const resolvedRoute = router.resolve(routePath);
           const fullPath = resolvedRoute.href
           window.open(fullPath, '_blank');
-          // window.open(fullPath, '_blank');
 
             // window.open('http://39.104.85.193:8585/');
         };
 
         const toDoublePrevent = () => {
-           window.open('http://117.190.40.54:6801/login');
+           window.open('http://8.137.115.153:6801/login');
         };
         const toSmartFactory = () =>{
           window.open('http://117.190.40.54:5522/#/login');

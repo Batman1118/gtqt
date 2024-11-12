@@ -200,7 +200,74 @@ export function workApplyApi() {
                 data: data
             });
         },
-        
+
+        renewalHot: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/renewal/hot`,
+                method: 'post',
+                data: data
+            });
+        },
+        renewalConfinedspace: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/renewal/confinedspace`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        renewalHoisting: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/renewal/hoisting`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        renewalGroundBreaking: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/renewal/groundBreaking`,
+                method: 'post',
+                data: data
+            });
+        },
+        renewalBrokenCircuit: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/renewal/brokenCircuit`,
+                method: 'post',
+                data: data
+            });
+        },
+        renewalHight: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/renewal/hight`,
+                method: 'post',
+                data: data
+            });
+        },
+
+        renewalTemporaryPower: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/renewal/temporaryPower`,
+                method: 'post',
+                data: data
+            });
+        },
+        renewalBlindPlatePlugging: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/renewal/blindPlatePlugging`,
+                method: 'post',
+                data: data
+            });
+        },
+        renewalOpenJob: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/specialwork9step/work/renewal/openJob`,
+                method: 'post',
+                data: data
+            });
+        },
+
         // 所有记录列表
         getApplyList: (data: object) => {
             return request({
@@ -262,6 +329,14 @@ export function workApplyApi() {
                 url: import.meta.env.VITE_API_URL + `/account/special/list`,
                 method: 'post',
                 data: data
+            });
+        },
+
+        // 查询特殊作业人员
+        getOpList: () => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/account/special/operator/list`,
+                method: 'get'
             });
         },
 

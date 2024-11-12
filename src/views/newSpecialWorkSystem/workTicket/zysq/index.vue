@@ -150,6 +150,7 @@
         getAllDevice()
         getOtherWork()
         spWorker()
+        getOpList()
         getAllRisks()
       });
 
@@ -168,18 +169,18 @@
 			};
 
       const spWorker = async ()=>{
-        for(let id of ['17','18','19']){
+        for(let id of ['18','19']){
           const res = await workApplyApi().getSpList({roleId: id})
-          if(id == '17'){
-            if (res.data.code === '200') {
-              state.lists.spList.opList = JSON.parse(JSON.stringify(res.data.data))
-            } else {
-              ElMessage({
-                type: 'warning',
-                message: res.data.msg
-              });
-            }
-          }
+          // if(id == '17'){
+          //   if (res.data.code === '200') {
+          //     state.lists.spList.opList = JSON.parse(JSON.stringify(res.data.data))
+          //   } else {
+          //     ElMessage({
+          //       type: 'warning',
+          //       message: res.data.msg
+          //     });
+          //   }
+          // }
           if(id == '18'){
             if (res.data.code === '200') {
               state.lists.spList.jhList = JSON.parse(JSON.stringify(res.data.data))
@@ -203,6 +204,29 @@
         }
       }
 
+      const getOpList = async()=>{
+        const res = await workApplyApi().getOpList()
+        if(res.data.code == '200'){
+          if(res.data.data && res.data.data.length>0){
+            state.lists.spList.opList = JSON.parse(JSON.stringify(res.data.data)).map(i=>{
+              if(i.certList && i.certList.length>0){
+                i.certList = i.certList.map(item=>{
+                  item['realName'] = i.realName + '(' + item.certTypeName +'：'+ item.certExpiredAt + ')'
+                  item['uid'] = item.certNo + ',' + item.certExpiredAt
+                  return item
+                })
+              }
+              return i
+            })
+          }
+        }else{
+          ElMessage({
+            type: 'warning',
+            message: res.data.msg
+          })
+        }
+      }
+
 			// 获取部门列表
 			const getAllDepartment = async () => {
 				let res = await teamManageApi().getAllDepartment();
@@ -221,7 +245,7 @@
 
       // 获取相关作业列表
       const getOtherWork = async () => {
-        let res = await workApplyApi().getOtherWork({workPermitNo: '',workType: null});
+        let res = await workApplyApi().getOtherWork({pageSize: 999, pageIndex: 1, searchParams: {workPermitNo: '', workType: null}})
         if (res.data.code === '200') {
           state.otherWorks = JSON.parse(JSON.stringify(res.data.data))
           state.lists.otherWorks = JSON.parse(JSON.stringify(res.data.data))

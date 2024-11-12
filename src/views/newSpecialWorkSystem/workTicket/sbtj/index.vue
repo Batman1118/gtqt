@@ -136,10 +136,10 @@ export default defineComponent({
           startTime: state.startTime1,
           endTime:state.endTime
         }
-        let res = await workApplyApi().getSbtjPie(data);
+        let res = await workApplyApi().getSbtjPie(data)
         if (res.data.code === '200') {
           if(res.data.data && res.data.data.length>0){
-            const pieData = res.data.data.map(({workTypeDesc,count})=>({ name: workTypeDesc,value: count}))
+            const pieData = res.data.data.map(({workTypeDesc,count})=>({ name: workTypeDesc,value: count})).filter(i=>i.name !== '未知')
             initZyfb(pieData)
           }
           else{

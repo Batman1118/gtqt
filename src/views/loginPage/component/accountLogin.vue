@@ -200,7 +200,9 @@ export default defineComponent({
         const onSignIn = async () => {
             state.loading.signIn = true;
             // 存储 token 到浏览器缓存
-            let res = await useLoginApi().signIn(state.ruleForm);
+            const data = JSON.parse(JSON.stringify(state.ruleForm))
+            data.password = Base64.encode(data.password)
+            let res = await useLoginApi().signIn(data);
             if (res.data.code === '200') {
                 await userInfo.setUserInfos(res.data.data);
                 Cookies.set('token', res.data.data.accessToken);
@@ -210,6 +212,7 @@ export default defineComponent({
                 // Session.set('token', res.data.data.accessToken);
                 // Session.set('projectId', '');
                 // Session.set('uid', res.data.data.uid);
+              console.log(state.ruleForm,'form')
                 if (state.saveCode) {
                     localStorage.setItem('userCode', state.ruleForm.username)
                     localStorage.setItem('userPassword', Base64.encode(state.ruleForm.password),)
