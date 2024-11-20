@@ -79,15 +79,15 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="作业负责人" prop="headUids">
-            <el-select v-model="form.headUids" multiple :multiple-limit="1" filterable @change="getStartEndIds" clearable>
-              <el-option
-                  v-for="item in lists.workerList"
-                  :key="item.uid"
-                  :label="item.username"
-                  :value="item.uid"
-              />
-            </el-select>
-            <!--            <el-cascader style="width: 100%" v-model="form.headUids" :options="lists.workerList" :props="casProps" @change="getStartEndIds" filterable :show-all-levels="false"/>-->
+<!--            <el-select v-model="form.headUids" multiple :multiple-limit="1" filterable @change="getStartEndIds" clearable>-->
+<!--              <el-option-->
+<!--                  v-for="item in lists.workerList"-->
+<!--                  :key="item.uid"-->
+<!--                  :label="item.username"-->
+<!--                  :value="item.uid"-->
+<!--              />-->
+<!--            </el-select>-->
+            <el-cascader style="width: 100%" v-model="form.headUids" :options="lists.workerList" :props="cas3Props" @change="singleSelect($event,'负责人')" filterable :show-all-levels="false"/>
           </el-form-item>
         </el-col>
       </el-row>
@@ -479,10 +479,9 @@
           children: 'certList'
         },
         cas3Props: {
-          expandTrigger: 'hover',
           value: 'uid',
           label: 'realName',
-          multiple: true,
+          checkStrictly: true,
           lazy: true,
           async lazyLoad(node, resolve){
             const { value, level } = node
@@ -501,7 +500,7 @@
               }
             }
             nodes=nodes.map(item => ({
-              uid: item.certNo +','+ item.certExpiredAt+','+item.certTypeName,
+              uid: item.certNo +','+ item.certExpiredAt,
               realName: node.label + '(' +item.certTypeName +' ' + item.certExpiredAt + ')',
               leaf: level >= 1
             }))
@@ -671,15 +670,24 @@
         return index === 0;
       }
 
-      const transformArr = (arr: Array<any>)=>{
-        return arr.map((i)=>{
-          return {
-            uid: i[0],
-            certificate: i[1]?i[1].split(',')[0]:'',
-            certExpiredAt: i[1]?i[1].split(',')[1]:'',
-            certTypeName: ''
-          }
-        })
+      const transformArr = (arr: Array<any>,type: string)=>{
+        if(type == '作业人'){
+          return arr.map((i)=>{
+            return {
+              uid: i[0],
+              certificate: i[1]?i[1].split(',')[0]:'',
+              certExpiredAt: i[1]?i[1].split(',')[1]:'',
+              certTypeName: ''
+            }
+          })
+        }else{
+          return [{
+              uid: arr[0],
+              certificate: arr[1]?arr[1].split(',')[0]:'',
+              certExpiredAt: arr[1]?arr[1].split(',')[1]:'',
+              certTypeName: ''
+          }]
+        }
       }
 
       const transform2Arr = (arr: Array<any>)=>{
@@ -715,10 +723,20 @@
             }
           }
           if(type == '作业人'){state.form.operatorUids = temp}
-          // if(type == '分析人'){state.form.analystUids = temp}
+          if(type == '负责人'){
+            state.form.headUids = temp
+            state.form.startOrEndUids = [state.form.headUids[0]]
+            state.form.approvalDepBasicList[0].approvalUids = [state.form.headUids[0]]
+          }
           if(type == '监护人'){state.form.guardianUids = temp}
           if(type == '确认人'){state.form.safetyMeasureUids = temp}
           if(type == '结束人'){state.form.startOrEndUids = temp}
+        }else{
+          if(type == '负责人'){
+            state.form.headUids = selected
+            state.form.startOrEndUids = state.form.headUids
+            state.form.approvalDepBasicList[0].approvalUids = state.form.headUids
+          }
         }
       }
 
@@ -741,8 +759,8 @@
             state.form.workDetail.electricityUids = state.form.workDetail.electricityUids.join(',')
             state.form.riskIdentification = state.form.riskIdentification.join(',')
             const {depIdList,...data} = state.form
-            data.operatorUids = transformArr(data.operatorUids)
-            data.headUids = transform2Arr(data.headUids)
+            data.operatorUids = transformArr(data.operatorUids,'作业人')
+            data.headUids = transformArr(data.headUids,'负责人')
             // data.analystUids = transformArr(data.analystUids)
             data.guardianUids = transform2Arr(data.guardianUids)
             data.safetyMeasureUids = transform2Arr(data.safetyMeasureUids)
@@ -758,6 +776,7 @@
               formEl.resetFields()
               state.form.guardianUids = []
               state.form.involveOtherWork = []
+              state.form.headUids = []
               getBasicData()
             } else {
               ElMessage({
