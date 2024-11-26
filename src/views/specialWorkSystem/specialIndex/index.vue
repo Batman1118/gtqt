@@ -94,6 +94,22 @@
               />
             </div>
           </el-col>
+          <el-col :span="6" style="display:flex;align-items: center;">
+            <span style="white-space: nowrap">开始时间：</span>
+            <div class="grid-content topInfo">
+              <el-date-picker
+                  v-model="searchDate2"
+                  size="small"
+                  :teleported="false"
+                  type="daterange"
+                  unlink-panels
+                  range-separator="至"
+                  start-placeholder="开始日期"
+                  end-placeholder="结束日期"
+                  format="YYYY-MM-DD" value-format="YYYY-MM-DD HH:mm:ss"
+              />
+            </div>
+          </el-col>
           <el-col :span="4" style="display:flex;align-items: center">
             <span style="white-space: nowrap">作业票编号：</span>
             <div class="grid-content topInfo">
@@ -313,6 +329,7 @@ interface stateType {
   searchDep2: number | null;
   searchDep: number | null;
   searchDate: Array<any>,
+  searchDate2: Array<any>,
   totalSize: number;
   details: {};
   workType1: Array<type>;
@@ -383,6 +400,8 @@ export default defineComponent({
         workPermitNo: '',
         startTime: '',
         endTime: '',
+        workStartTime: '',
+        workEndTime: '',
         workAllStatus: null,
         seDepId: null
       },
@@ -413,6 +432,7 @@ export default defineComponent({
       searchDep2: null,
       searchDep: null,
       searchDate: [],
+      searchDate2: [],
       workData: [],
       isFull: false,
       themeColor: '#333',
@@ -661,6 +681,7 @@ export default defineComponent({
     }
     const getMydepList = async()=>{
       const dateRange = JSON.parse(JSON.stringify(state.searchDate))
+      const dateRange2 = JSON.parse(JSON.stringify(state.searchDate2))
       if(dateRange[1]){
         dateRange[1] = dateRange[1].replace('00:00:00','23:59:59')
         state.searchParams.startTime = dateRange[0]
@@ -668,6 +689,14 @@ export default defineComponent({
       }else{
         state.searchParams.startTime = ''
         state.searchParams.endTime = ''
+      }
+      if(dateRange2[1]){
+        dateRange2[1] = dateRange2[1].replace('00:00:00','23:59:59')
+        state.searchParams.workStartTime = dateRange2[0]
+        state.searchParams.workEndTime = dateRange2[1]
+      }else{
+        state.searchParams.workStartTime = ''
+        state.searchParams.workEndTime = ''
       }
       let res = await specialIndexApi().getMydepList({pageIndex: state.pageIndex,pageSize: state.pageSize,searchParams: state.searchParams})
       if (res.data.code === '200') {
@@ -872,6 +901,7 @@ export default defineComponent({
             seDepId: null
       }
       state.searchDate = []
+      state.searchDate2 = []
       state.pageIndex = 1
       getMydepList()
     };

@@ -34,6 +34,8 @@
               </el-table-column>
               <el-table-column prop="registerTable" label="注册等级表" show-overflow-tooltip></el-table-column>
               <el-table-column prop="checkStatus" label="检验状态" show-overflow-tooltip></el-table-column>
+              <el-table-column prop="designUseYears" label="设备使用年限" show-overflow-tooltip></el-table-column>
+              <el-table-column prop="firstUseDate" label="首次使用日期" show-overflow-tooltip></el-table-column>
               <el-table-column prop="nextCheckTime" label="下次检验时间" show-overflow-tooltip></el-table-column>
               <el-table-column prop="lastCheckTime" label="上次校验时间" show-overflow-tooltip></el-table-column>
               <el-table-column label="操作" width="140">

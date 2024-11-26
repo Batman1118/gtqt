@@ -52,10 +52,20 @@
           <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
             <el-form-item label="设备状况" prop="status">
               <el-select v-model="form.status" placeholder="请选择设备状况">
-                <el-option :key="1" label="1" :value="1"/>
-                <el-option :key="2" label="2" :value="2"/>
-                <el-option :key="3" label="3" :value="3"/>
+                <el-option :key="1" label="在用" :value="1"/>
+                <el-option :key="2" label="停用" :value="2"/>
+                <el-option :key="3" label="报废" :value="3"/>
               </el-select>
+            </el-form-item>
+          </el-col>
+          <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+            <el-form-item label="设备使用年限" prop="designUseYears">
+              <el-input v-model.trim="form.designUseYears" type="number" placeholder="设备使用年限/年" clearable></el-input>
+            </el-form-item>
+          </el-col>
+          <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+            <el-form-item label="首次使用日期" prop="firstUseDate">
+              <el-date-picker v-model="form.firstUseDate" value-format="YYYY-MM-DD" type="date" placeholder="选择首次使用日期" style="width: 100%" />
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
@@ -66,9 +76,9 @@
           <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
             <el-form-item label="检验状态">
               <el-select v-model="form.checkStatus" placeholder="请选择检验状态">
-                <el-option :key="1" label="1" :value="1"/>
-                <el-option :key="2" label="2" :value="2"/>
-                <el-option :key="3" label="3" :value="3"/>
+                <el-option :key="1" label="待检验" :value="1"/>
+                <el-option :key="2" label="已检验" :value="2"/>
+                <el-option :key="3" label="超期待检验" :value="3"/>
               </el-select>
             </el-form-item>
           </el-col>
@@ -95,8 +105,8 @@
           <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20" v-if="title == '新增上报'? false : true">
             <el-form-item label="删除状态" prop="deleted">
               <el-radio-group v-model="form.deleted">
-                <el-radio label="0">未删除</el-radio>
-                <el-radio label="1">已删除</el-radio>
+                <el-radio :label="0">未删除</el-radio>
+                <el-radio :label="1">已删除</el-radio>
               </el-radio-group>
             </el-form-item>
           </el-col>
@@ -139,8 +149,10 @@ interface DataState {
     checkStatus: number | null
     nextCheckTime: string
     lastCheckTime: string
-    files: string,
-    deleted: string
+    files: string
+    deleted: number | null
+    designUseYears: number | null
+    firstUseDate: string
   }
   rules:{}
   fileList: [],
@@ -171,7 +183,9 @@ export default defineComponent({
         nextCheckTime: '',
         lastCheckTime: '',
         files: '',
-        deleted: '0'
+        firstUseDate: '',
+        designUseYears: null,
+        deleted: 0
       },
       rules:{
         no: [{ required: true, message: '请填写编号', trigger: 'blur' }],
@@ -180,7 +194,9 @@ export default defineComponent({
         cateName: [{ required: true, message: '请填写分类名称', trigger: 'blur' }],
         model: [{ required: true, message: '请填写型号', trigger: 'blur' }],
         registerNo: [{ required: true, message: '请填写注册登记编号', trigger: 'blur' }],
-        productionTime: [{ required: true, message: '请选择出场时间', trigger: 'blur' }]
+        productionTime: [{ required: true, message: '请选择出场时间', trigger: 'blur' }],
+        designUseYears: [{ required: true, message: '请填写设备使用年限', trigger: 'blur' }],
+        firstUseDate: [{ required: true, message: '请选择首次使用日期', trigger: 'blur' }]
       },
       fileList: [],
       uploadUrl: import.meta.env.VITE_API_URL + '/account/file/upload',
@@ -215,7 +231,9 @@ export default defineComponent({
           nextCheckTime: '',
           lastCheckTime: '',
           files: '',
-          deleted: '0'
+          firstUseDate: '',
+          designUseYears: null,
+          deleted: 1
         }
         state.fileList = []
       }else{
