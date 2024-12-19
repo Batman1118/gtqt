@@ -43,6 +43,27 @@ export function educateTrainApi() {
                 method: 'post',
                 data: data
             });
+        },
+        getTrainPlanList: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/train/plan/list`,
+                method: 'post',
+                data: data
+            });
+        },
+        addTrainPlan: (data: Array<any>) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/train/plan`,
+                method: 'post',
+                data: data
+            });
+        },
+        delTrainPlan: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/train/plan/del`,
+                method: 'post',
+                data: data
+            });
         }
     };
 }

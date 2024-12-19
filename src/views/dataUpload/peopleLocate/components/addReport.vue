@@ -167,7 +167,7 @@ export default defineComponent({
         floorNo: '',
         handleTime: '',
         handleInfo: '',
-        thirdAddress: 'http://124.88.37.66:8081/location_system_5.4.9/map3d/index.html'
+        thirdAddress: 'http://117.190.40.54:8081/location_system_5.4.9/login/login.html?company=GUOTAI&version=5.4.9'
       },
       rules:{
         serialNumber: [{ required: true, message: '请填写序号', trigger: 'blur' }],
@@ -218,7 +218,7 @@ export default defineComponent({
           floorNo: '',
           handleTime: '',
           handleInfo: '',
-          thirdAddress: 'http://124.88.37.66:8081/location_system_5.4.9/map3d/index.html'
+          thirdAddress: 'http://117.190.40.54:8081/location_system_5.4.9/login/login.html?company=GUOTAI&version=5.4.9'
         }
       }else{
         state.title = '重新上报';
@@ -237,7 +237,7 @@ export default defineComponent({
           floorNo: '',
           handleTime: '',
           handleInfo: '',
-          thirdAddress: 'http://124.88.37.66:8081/location_system_5.4.9/map3d/index.html'
+          thirdAddress: 'http://117.190.40.54:8081/location_system_5.4.9/login/login.html?company=GUOTAI&version=5.4.9'
         }
       }
     };

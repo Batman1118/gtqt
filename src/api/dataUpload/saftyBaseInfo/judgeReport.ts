@@ -148,6 +148,48 @@ export function judgeReportApi() {
                 method: 'post',
                 data: data
             });
+        },
+        getCapacityList: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/craft/capacity/manage/list`,
+                method: 'post',
+                data: data
+            });
+        },
+        addCapacity: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/craft/capacity/manage`,
+                method: 'post',
+                data: data
+            });
+        },
+        delCapacity: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/craft/capacity/manage/del`,
+                method: 'post',
+                data: data
+            });
+        },
+        getSafeFileList: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/safe/manage/file/list`,
+                method: 'post',
+                data: data
+            });
+        },
+        addSafeFile: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/safe/manage/file`,
+                method: 'post',
+                data: data
+            });
+        },
+        delSafeFile: (data: object) => {
+            return request({
+                url: import.meta.env.VITE_API_URL + `/report/assemble/safe/manage/file/del`,
+                method: 'post',
+                data: data
+            });
         }
     };
 }
