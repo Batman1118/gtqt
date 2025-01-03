@@ -221,24 +221,29 @@ export default defineComponent({
           thirdAddress: 'http://117.190.40.54:8081/location_system_5.4.9/login/login.html?company=GUOTAI&version=5.4.9'
         }
       }else{
-        state.title = '重新上报';
-        state.form = {
-          uuid: data.uuid,
-          serialNumber: '',
-          cardNo: '',
-          realName: '',
-          alarmStatus: '',
-          alarmTime: '',
-          alarmInfo: '',
-          alarmType: '',
-          alarmLocation: '',
-          longitude: '',
-          latitude: '',
-          floorNo: '',
-          handleTime: '',
-          handleInfo: '',
-          thirdAddress: 'http://117.190.40.54:8081/location_system_5.4.9/login/login.html?company=GUOTAI&version=5.4.9'
-        }
+        state.title = '重新上报'
+        Object.keys(state.form).forEach(key => {
+          if (Object.prototype.hasOwnProperty.call(data,key)) {
+            state.form[key] = JSON.parse(JSON.stringify(data))[key];
+          }
+        })
+        // state.form = {
+        //   uuid: data.uuid,
+        //   serialNumber: '',
+        //   cardNo: '',
+        //   realName: '',
+        //   alarmStatus: '',
+        //   alarmTime: '',
+        //   alarmInfo: '',
+        //   alarmType: '',
+        //   alarmLocation: '',
+        //   longitude: '',
+        //   latitude: '',
+        //   floorNo: '',
+        //   handleTime: '',
+        //   handleInfo: '',
+        //   thirdAddress: 'http://117.190.40.54:8081/location_system_5.4.9/login/login.html?company=GUOTAI&version=5.4.9'
+        // }
       }
     };
 
