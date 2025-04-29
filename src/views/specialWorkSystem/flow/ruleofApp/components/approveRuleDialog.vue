@@ -314,7 +314,7 @@ export default {
             } else if (data.approveRuleForm.workType === 6) {
                 data.approveRuleForm.workLevel = null;
                 data.workLevelList = [
-                    { id: 7, name: '特级高处作业' },
+                    { id: 7, name: '四级高处作业' },
                     { id: 4, name: '一级高处作业' },
                     { id: 5, name: '二级高处作业' },
                     { id: 6, name: '三级高处作业' },

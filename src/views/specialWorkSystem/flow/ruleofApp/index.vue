@@ -152,7 +152,7 @@ export default {
                 { id: 3, name: '特级动火作业' },
                 { id: 1, name: '一级动火作业' },
                 { id: 2, name: '二级动火作业' },
-                { id: 7, name: '特级高处作业' },
+                { id: 7, name: '四级高处作业' },
                 { id: 4, name: '一级高处作业' },
                 { id: 5, name: '二级高处作业' },
                 { id: 6, name: '三级高处作业' },
