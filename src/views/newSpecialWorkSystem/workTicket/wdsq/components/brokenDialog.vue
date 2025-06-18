@@ -370,6 +370,7 @@
   import {userApi} from "/@/api/systemManage/user";
 	interface stateType {
 		form: Object,
+    filterId: number | null
     isDisabled: boolean
     title: string
 		equipmentDialog: boolean,
@@ -405,6 +406,7 @@
         zyList: [],
         isDisabled: false,
         title: '修改',
+        filterId: null,
 				form: {
           id: null,
           workType: 5,
@@ -549,6 +551,7 @@
       }
       const openDialog = (row,type)=>{
         clearFile()
+        state.filterId = row.id
         state.zyList = props.lists.spList.opList
         getBasicData()
         Object.keys(state.form).forEach(key => {
@@ -556,7 +559,6 @@
             state.form[key] = JSON.parse(JSON.stringify(row))[key];
           }
         })
-        console.log(row.operatorList,'list')
         state.form.operatorUids = row.operatorList.map(i=>{
           if(i.certExpiredAt && i.certExpiredAt !==''){
             return [i.userId,i.certificate + ',' + i.certExpiredAt]
@@ -564,11 +566,10 @@
             return [i.userId]
           }
         })
-        console.log(state.form.operatorUids,'id')
         state.form.headUids = row.headList.map(i=>i.userId)
         state.form.analystUids = row.analystList.map(i=>i.userId)
         state.form.guardianUids = row.guardianList.map(i=>i.userId)
-        state.form.involveOtherWork = row.otherWorkList.map(i=>i.otherWorkApplyId)
+        state.form.involveOtherWork = row.otherWorkIds?.filter(i=>i!==state.filterId)
         state.form.cameraIds = row.workApprovalDeviceList.map(i=>i.deviceId)
         state.form.safetyMeasureUids = row.safetyMeasureList.map(i=>i.userId)
         state.form.riskIdentification = row.riskIdentification.split(',')
@@ -641,6 +642,7 @@
           },
           remark: ''
         }
+        state.filterId = null
         state.showDialog = false
       }
 
@@ -789,6 +791,7 @@
             // if(Array.isArray(state.form.involveOtherWork)){
             //   state.form.involveOtherWork = state.form.involveOtherWork.join(',')
             // }
+            state.form.involveOtherWork = state.form.involveOtherWork.filter(i=>i !== state.filterId)
             state.form.workDetail.involvedDepIds = state.form.workDetail.involvedDepIds.join(',')
             state.form.workDetail.bcPath = state.form.workDetail.bcPath.join(',')
             state.form.riskIdentification = state.form.riskIdentification.join(',')

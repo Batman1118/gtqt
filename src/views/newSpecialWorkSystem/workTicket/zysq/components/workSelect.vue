@@ -174,7 +174,6 @@ export default defineComponent({
       }
 
       const onSubmit = ()=>{
-        console.log(state.selected,'sel')
         context.emit('refreshWorks')
         state.selected = []
         clearSearch()

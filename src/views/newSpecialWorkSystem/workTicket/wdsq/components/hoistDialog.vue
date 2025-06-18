@@ -362,6 +362,7 @@
   import {userApi} from "/@/api/systemManage/user";
 	interface stateType {
 		form: Object,
+    filterId: number | null
     isDisabled: boolean
     title: string
 		workLevelList: Array<any>
@@ -389,6 +390,7 @@
         zyList: [],
         isDisabled: false,
         title: '修改',
+        filterId: null,
 				form: {
           id: null,
           workType: 3,
@@ -530,6 +532,7 @@
       }
       const openDialog = (row,type)=>{
         clearFile()
+        state.filterId = row.id
         state.zyList = props.lists.spList.opList
         getBasicData()
         Object.keys(state.form).forEach(key => {
@@ -547,7 +550,8 @@
         state.form.headUids = row.headList.map(i=>i.userId)
         state.form.analystUids = row.analystList.map(i=>i.userId)
         state.form.guardianUids = row.guardianList.map(i=>i.userId)
-        state.form.involveOtherWork = row.otherWorkList.map(i=>i.otherWorkApplyId)
+        state.form.involveOtherWork = row.otherWorkIds?.filter(i=>i!==state.filterId)
+        console.log(state.form.involveOtherWork,row.otherWorkList.map(i=>i.otherWorkApplyId),999)
         state.form.cameraIds = row.workApprovalDeviceList.map(i=>i.deviceId)
         state.form.safetyMeasureUids = row.safetyMeasureList.map(i=>i.userId)
         state.form.riskIdentification = row.riskIdentification.split(',')
@@ -611,6 +615,7 @@
           },
           remark:''
         }
+        state.filterId = null
         state.showDialog = false
       }
 
@@ -761,6 +766,7 @@
             // }
             state.form.workDetail.solicitorUids = state.form.workDetail.solicitorUids.join(',')
             state.form.riskIdentification = state.form.riskIdentification.join(',')
+            state.form.involveOtherWork = state.form.involveOtherWork.filter(i=>i !== state.filterId)
             const {...data} = state.form
             data.operatorUids = transformArr(data.operatorUids)
             data.headUids = transform2Arr(data.headUids)

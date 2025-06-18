@@ -105,7 +105,7 @@
         </el-col>
         <el-col :span="12" class="valueSelect">
           <el-form-item label="关联其他特殊作业">
-            <el-select v-model="form.involveOtherWork" multiple clearable :teleported="false" @click="openWorkSelect">
+            <el-select v-model="form.involveOtherWork" :disabled="isDisabled" multiple clearable :teleported="false" @click="openWorkSelect">
               <el-option v-for="item in lists.otherWorks" :key="item.workApplyId" :label="item.workContent" :value="item.workApplyId">
               </el-option>
             </el-select>
@@ -316,6 +316,7 @@ import {toRefs, reactive, defineComponent, ref, defineAsyncComponent, onMounted,
 import {userApi} from "/@/api/systemManage/user";
 	interface stateType {
 		form: Object,
+    filterId: number | null
     isDisabled: boolean
     title: string
 		equipmentDialog: boolean,
@@ -342,6 +343,7 @@ import {userApi} from "/@/api/systemManage/user";
         zyList: [],
         isDisabled: false,
         title: '修改',
+        filterId: null,
 				form: {
           id: null,
           workType: 2,
@@ -469,6 +471,7 @@ import {userApi} from "/@/api/systemManage/user";
 
       const openDialog = (row,type)=>{
         clearFile()
+        state.filterId = row.id
         state.zyList = props.lists.spList.opList
         getBasicData()
         Object.keys(state.form).forEach(key => {
@@ -486,7 +489,7 @@ import {userApi} from "/@/api/systemManage/user";
         state.form.headUids = row.headList.map(i=>i.userId)
         state.form.analystUids = row.analystList.map(i=>i.userId)
         state.form.guardianUids = row.guardianList.map(i=>i.userId)
-        state.form.involveOtherWork = row.otherWorkList.map(i=>i.otherWorkApplyId)
+        state.form.involveOtherWork = row.otherWorkIds?.filter(i=>i!==state.filterId)
         state.form.cameraIds = row.workApprovalDeviceList.map(i=>i.deviceId)
         state.form.safetyMeasureUids = row.safetyMeasureList.map(i=>i.userId)
         state.form.riskIdentification = row.riskIdentification.split(',')
@@ -548,6 +551,7 @@ import {userApi} from "/@/api/systemManage/user";
           },
           remark: ''
         }
+        state.filterId = null
         state.showDialog = false
       }
 
@@ -682,6 +686,7 @@ import {userApi} from "/@/api/systemManage/user";
             //   state.form.involveOtherWork = state.form.involveOtherWork.join('，')
             // }
             state.form.riskIdentification = state.form.riskIdentification.join('，')
+            state.form.involveOtherWork = state.form.involveOtherWork.filter(i=>i !== state.filterId)
             const {...data} = state.form
             data.operatorUids = transformArr(data.operatorUids)
             data.headUids = transform2Arr(data.headUids)

@@ -378,6 +378,7 @@
 	interface stateType {
     showDialog: boolean
 		form: Object,
+    filterId: number | null
     isDisabled: boolean
     title: string
     qpForm: Object,
@@ -415,6 +416,7 @@
         zyList: [],
         isDisabled: false,
         title: '修改',
+        filterId: null,
 				form: {
           id: null,
           workType: 9,
@@ -557,8 +559,10 @@
       });
 
       const openDialog = (row,type)=>{
+        clearFile()
         state.zyList = props.lists.spList.opList
         getBasicData()
+        state.filterId = row.id
         Object.keys(state.form).forEach(key => {
           if (row.hasOwnProperty(key)) {
             state.form[key] = JSON.parse(JSON.stringify(row))[key]
@@ -574,7 +578,7 @@
         state.form.headUids = row.headList.map(i=>i.userId)
         state.form.analystUids = row.analystList.map(i=>i.userId)
         state.form.guardianUids = row.guardianList.map(i=>i.userId)
-        state.form.involveOtherWork = row.otherWorkList.map(i=>i.otherWorkApplyId)
+        state.form.involveOtherWork = row.otherWorkIds?.filter(i=>i!==state.filterId)
         state.form.riskIdentification = row.riskIdentification.split(',')
         state.form.cameraIds = row.workApprovalDeviceList.map(i=>i.deviceId)
         state.form.safetyMeasureUids = row.safetyMeasureList.map(i=>i.userId)
@@ -653,6 +657,7 @@
           },
           remark: ''
         }
+        state.filterId = null
         state.showDialog = false
       }
 
@@ -855,6 +860,7 @@
             }
             state.form.workDetail.sketchMapPath = state.form.workDetail.sketchMapPath.join(',')
             state.form.riskIdentification = state.form.riskIdentification.join(',')
+            state.form.involveOtherWork = state.form.involveOtherWork.filter(i=>i !== state.filterId)
             const {depIdList,...data} = state.form
             data.operatorUids = transformArr(data.operatorUids)
             data.headUids = transform2Arr(data.headUids)
