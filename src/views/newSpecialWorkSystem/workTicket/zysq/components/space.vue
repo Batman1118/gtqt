@@ -55,6 +55,20 @@
             <!--            <el-cascader style="width: 100%" v-model="form.headUids" :options="lists.workerList" :props="casProps" @change="getStartEndIds" filterable :show-all-levels="false"/>-->
           </el-form-item>
         </el-col>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="作业交底人" prop="discloseUid">
+              <el-select v-model="form.discloseUid" filterable clearable>
+                <el-option
+                    v-for="item in lists.workerList"
+                    :key="item.uid"
+                    :label="item.username"
+                    :value="item.uid"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
       </el-row>
         <el-row>
           <el-col :span="12">
@@ -345,6 +359,7 @@ import {userApi} from "/@/api/systemManage/user";
           seDepId: null,
           expStartTime: '',
           expEndTime: '',
+          discloseUid: null,
           operatorUids: [],
           headUids: [],
           analystUids: [],
@@ -492,6 +507,7 @@ import {userApi} from "/@/api/systemManage/user";
         expEndTime: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         safetyMeasureUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         acceptUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+        discloseUid: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         lastApprover: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         startOrEndUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				"workDetail.csName": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],

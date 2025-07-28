@@ -77,6 +77,20 @@
           </el-form-item>
         </el-col>
       </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="作业交底人" prop="discloseUid">
+              <el-select v-model="form.discloseUid" filterable clearable>
+                <el-option
+                    v-for="item in lists.workerList"
+                    :key="item.uid"
+                    :label="item.username"
+                    :value="item.uid"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
       <el-row v-if="form.workDetail.methodList.find(i=>i == '其他')">
         <el-col :span="12">
           <el-form-item label="其他方式" prop="workDetail.other">
@@ -411,6 +425,7 @@
           workDepIds: [],
           workContent: '',
           workLocation: '',
+          discloseUid: null,
           riskIdentification: [],
           involveOtherWork: [],
           safetyMeasureUids: [],
@@ -522,6 +537,7 @@
         riskIdentification: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         cameraIds: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         expStartTime: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+        discloseUid: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         expEndTime: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         safetyMeasureUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         acceptUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
@@ -651,6 +667,7 @@
           operatorUids: [],
           headUids: [],
           analystUids: [],
+          discloseUid: null,
           guardianUids: [],
           workDepIds: [],
           workContent: '',

@@ -91,6 +91,18 @@
               <el-cascader style="width: 100%" v-model="form.headUids" :options="lists.workerList" :props="cas3Props" @change="singleSelect($event,'负责人')" filterable :show-all-levels="false"/>
             </el-form-item>
           </el-col>
+          <el-col :span="12">
+            <el-form-item label="作业交底人" prop="discloseUid">
+              <el-select v-model="form.discloseUid" filterable clearable>
+                <el-option
+                    v-for="item in lists.workerList"
+                    :key="item.uid"
+                    :label="item.username"
+                    :value="item.uid"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
         </el-row>
 			<el-row>
         <el-col :span="12">
@@ -417,6 +429,7 @@
           operatorUids: [],
           headUids: [],
           analystUids: [],
+          discloseUid: null,
           guardianUids: [],
           workDepIds: [],
           workContent: '',
@@ -499,6 +512,7 @@
         headUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         analystUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         guardianUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+        discloseUid: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         riskIdentification: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         cameraIds: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         expStartTime: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
@@ -581,14 +595,10 @@
         })
 
         // 证书懒加载负责人一栏没办法回填
-        // state.form.headUids = row.headList.map(i=>{
-        //   if(i.certExpiredAt && i.certExpiredAt !==''){
-        //     return [i.userId,i.certificate + ',' + i.certExpiredAt]
-        //   }else{
-        //     return [i.userId]
-        //   }
-        // })
-        // state.form.headUids = row.headList.map(i=>i.userId)
+        state.form.headUids[0] = row.headList[0].userId
+        if(row.headList[0].certificate){
+          state.form.headUids[1] = row.headList[0].certificate + ','+row.headList[0].certExpiredAt
+        }
         state.form.analystUids = row.analystList.map(i=>i.userId)
         state.form.guardianUids = row.guardianList.map(i=>i.userId)
         state.form.involveOtherWork = row.otherWorkIds?.filter(i=>i!==state.filterId)
@@ -639,6 +649,7 @@
           guardianUids: [],
           workDepIds: [],
           workContent: '',
+          discloseUid: null,
           workLocation: '',
           riskIdentification: [],
           involveOtherWork: [],

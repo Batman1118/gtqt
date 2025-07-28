@@ -138,7 +138,7 @@
 <!--                    <height v-else-if="dialogType == 6" :details = details></height>-->
 <!--                    <power v-else-if="dialogType == 7" :details = details></power>-->
 <!--                    <plate v-else :details = details></plate>-->
-                  <detail-log :type=dialogType :statusList=statusList :details = details></detail-log>
+                  <detail-log :type=dialogType :statusList=statusList :lists="lists" :details = details></detail-log>
                     <template #footer>
                       <span class="dialog-footer">
                         <el-button type="primary" @click="dialogDetails = false">确认</el-button>

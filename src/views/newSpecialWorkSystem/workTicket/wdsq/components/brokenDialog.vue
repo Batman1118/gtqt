@@ -97,6 +97,20 @@
           </el-form-item>
         </el-col>
       </el-row>
+        <el-row>
+          <el-col :span="12">
+            <el-form-item label="作业交底人" prop="discloseUid">
+              <el-select v-model="form.discloseUid" filterable clearable>
+                <el-option
+                    v-for="item in lists.workerList"
+                    :key="item.uid"
+                    :label="item.username"
+                    :value="item.uid"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
+        </el-row>
       <el-row>
         <el-col :span="12" class="valueSelect">
           <el-form-item label="关联其他特殊作业">
@@ -413,6 +427,7 @@
           workLevel: 0,
           applyDepId: null,
           seDepId: null,
+          discloseUid: null,
           expStartTime: '',
           expEndTime: '',
           operatorUids: [],
@@ -493,6 +508,7 @@
         acceptUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         lastApprover: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         startOrEndUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+        discloseUid: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				"workDetail.involvedDepIds": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         "workDetail.bcReason": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         "workDetail.bcExplain": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
@@ -623,6 +639,7 @@
           analystUids: [],
           guardianUids: [],
           workDepIds: [],
+          discloseUid: null,
           workContent: '',
           workLocation: '',
           riskIdentification: [],
