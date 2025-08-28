@@ -1,0 +1,141 @@
+<template>
+  <div class="app-container">
+    <div style="display: flex;justify-content: space-between;margin-bottom: 10px">
+      <el-form :inline="true" style="display: flex;align-items: center;flex-wrap: wrap;" >
+        <el-form-item>
+          <el-button
+              type="primary"
+              style="width: 80px;"
+              size="default"
+              @click="openDialog('add',{})"
+          >新增</el-button>
+        </el-form-item>
+      </el-form>
+    </div>
+    <!-- 表格数据 -->
+    <el-table v-loading="loading" :data="dataList" :border="true">
+      <el-table-column label="序号" type="index" align="center" width="80"/>
+      <el-table-column label="工具类型名称" prop="toolTypeName" align="center"/>
+      <el-table-column label="操作" align="center" class-name="small-padding fixed-width" >
+        <template #default="scope">
+          <el-button link type="primary" @click="openDialog('edit',scope.row)">编辑</el-button>
+          <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
+        </template>
+      </el-table-column>
+    </el-table>
+    <div class="pageBtn">
+      <el-pagination
+          v-show="total>0"
+          @size-change="onHandleSizeChange"
+          @current-change="onHandleCurrentChange"
+          class="page-position"
+          :pager-count="5"
+          :page-sizes="[10, 20, 30]"
+          v-model:current-page="data.queryParams.pageIndex"
+          background
+          v-model:page-size="data.queryParams.pageSize"
+          layout="total, sizes, prev, pager, next, jumper"
+          :total="total">
+      </el-pagination>
+    </div>
+
+    <edit-dialog ref="dialogRef" @getList=getList></edit-dialog>
+  </div>
+</template>
+
+<script setup>
+import {getCurrentInstance, onMounted, onUnmounted, reactive, ref, toRefs} from "vue";
+import {ElMessage, ElMessageBox} from "element-plus";
+import Cookies from "js-cookie";
+
+import editDialog from './components/editDialog.vue'
+import {contractTypeApi} from "/@/api/contractorManagement/basicInfo/contractorType";
+import {personTypeApi} from "/@/api/contractorManagement/basicInfo/peopleType";
+import {toolTypeApi} from "/@/api/contractorManagement/basicInfo/toolType";
+const { proxy } = getCurrentInstance();
+const loading = ref(false);
+const dialogRef = ref();
+const data = reactive({
+  queryParams: {
+    pageIndex: 1,
+    pageSize: 10,
+  },
+  total: 0,
+  dataList: [],
+  companyList: [],
+  isAdmin: false
+});
+
+const { queryParams, total, dataList, isAdmin } = toRefs(data);
+const userInfo = ref()
+onMounted(async ()=>{
+  await getList()
+})
+
+onUnmounted(()=>{
+
+})
+
+const getList = async () => {
+  loading.value = true
+  const res = await toolTypeApi().getToolList(data.queryParams)
+  if(res.data.code == 200){
+    data.dataList = res.data.data
+    data.total = res.data.total
+  }else{
+    ElMessage.warning(res.data.msg)
+  }
+  loading.value = false
+}
+
+const openDialog = (type, value) => {
+  dialogRef.value.openDialog(type, value);
+}
+
+const handleDelete = (val) => {
+  ElMessageBox.confirm(
+      '确定删除此条数据？',
+      '提示',
+      {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      })
+      .then( async() => {
+        const res = await toolTypeApi().delTool(val.id)
+        if(res.data.code == 200){
+          ElMessage.success('数据删除成功')
+          await getList()
+        }else{
+          ElMessage.warning(res.data.msg)
+        }
+      })
+}
+// 分页改变
+const onHandleSizeChange = (val) => {
+  data.queryParams.pageSize = val;
+  getList()
+};
+// 分页改变
+const onHandleCurrentChange = (val) => {
+  data.queryParams.pageIndex = val;
+  getList()
+};
+
+</script>
+
+<style lang="scss" scoped>
+.pageBtn {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: right;
+
+  .demo-pagination-block + .demo-pagination-block {
+    margin-top: 10px;
+  }
+  .demo-pagination-block .demonstration {
+    margin-bottom: 16px;
+  }
+}
+</style>

@@ -209,6 +209,7 @@ export default defineComponent({
                 Cookies.set('projectId', '');
                 Cookies.set('uid', res.data.data.uid);
                 Cookies.set('depId', res.data.data.depId);
+                Cookies.set('roles', res.data.data.roles);
                 // Session.set('token', res.data.data.accessToken);
                 // Session.set('projectId', '');
                 // Session.set('uid', res.data.data.uid);
