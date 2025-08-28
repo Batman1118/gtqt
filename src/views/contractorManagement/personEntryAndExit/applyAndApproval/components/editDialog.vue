@@ -229,10 +229,31 @@ import Cookies from "js-cookie";
 import {teamManageApi} from "/@/api/systemManage/basicDateManage/personShiftManage/teamManage";
 import {personEntryAndExitApi} from "/@/api/contractorManagement/personEntryAndExit";
 import {personTypeApi} from "/@/api/contractorManagement/basicInfo/peopleType";
+import {verifyIdCard, verifyPhone} from "/@/utils/toolsValidate";
 
 const emit = defineEmits(["getList"]);
 const dialogVisible = ref(false)
 const busRef = ref();
+const checkCode = (rule, value, callback) => {
+  if (value == '') {
+    return callback(new Error('身份证不能为空'))
+  }
+  setTimeout(() => {
+    if (!verifyIdCard(value)) {
+      callback(new Error('身份证格式不正确'))
+    }else callback();
+  }, 400)
+}
+const checkPhone = (rule, value, callback) => {
+  if (value == '') {
+    return callback(new Error('手机号不能为空'))
+  }
+  setTimeout(() => {
+    if (!verifyPhone(value)) {
+      callback(new Error('手机号格式不正确'))
+    }else callback();
+  }, 400)
+}
 const state = reactive({
   title: '',
   form: {
@@ -263,9 +284,9 @@ const state = reactive({
   formRules:{
     name: [{ required: true, message: '请输入姓名', trigger: 'blur' }],
     contractId: [{ required: true, message: '请选择承包商', trigger: 'blur' }],
-    idcard: [{ required: true, message: '请输入身份证号', trigger: 'blur' }],
     userTypeId: [{ required: true, message: '请选择人员类型', trigger: 'blur' }],
-    phone: [{ required: true, message: '请输入手机号', trigger: 'blur' }],
+    idcard: [{ required: true, validator: checkCode, trigger: 'blur'}],
+    phone: [{ required: true, validator: checkPhone, trigger: 'blur' }],
     startTime: [{ required: true, message: '请输入开始时间', trigger: 'blur' }],
     endTime: [{ required: true, message: '请输入结束时间', trigger: 'blur' }],
     photoFiles: [{ required: true, message: '请上传免冠照片', trigger: 'blur' }],
