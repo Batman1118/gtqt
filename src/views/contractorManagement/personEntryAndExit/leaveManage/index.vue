@@ -41,6 +41,7 @@ import {ElMessage, ElMessageBox} from "element-plus";
 import editDialog from '/@/views/contractorManagement/personEntryAndExit/applyAndApproval/components/editDialog.vue'
 import Cookies from "js-cookie";
 import {personEntryAndExitApi} from "/@/api/contractorManagement/personEntryAndExit";
+import {contractBasicApi} from "/@/api/contractorManagement/contractInfo/basic";
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
 const dialogRef = ref();
@@ -49,14 +50,16 @@ const data = reactive({
     pageIndex: 1,
     pageSize: 10,
     searchParams: {
-      status: 3
+      status: 3,
+      deptId: null
     }
   },
   total: 0,
   dataList: [],
   companyList: [],
   isAdmin: false,
-  role:''
+  role:'',
+  contractorList: []
 });
 
 const { queryParams, total, dataList,companyList, isAdmin } = toRefs(data);
@@ -68,8 +71,10 @@ onMounted(async ()=>{
     data.role = 'admin'
   }else if(roles.value == '承包商负责人'){
     data.role = '承包商负责人'
+    data.queryParams.searchParams.deptId = Number(Cookies.get('depId'))
   }
   await getList()
+  await getAllDepartment()
 })
 
 onUnmounted(()=>{
@@ -80,16 +85,38 @@ const getList = async () => {
   loading.value = true
   const res = await personEntryAndExitApi().getPersonList(data.queryParams)
   if(res.data.code == 200){
-    data.dataList = res.data.data
+    data.dataList = res.data.data.map(item => {
+      return {
+        ...item,
+        createTime: item.createTime ? item.createTime.replace('T',' '):''
+      }
+    })
     data.total = res.data.total
   }else{
     ElMessage.warning(res.data.msg)
   }
   loading.value = false
 }
-
+const getAllDepartment = async () => {
+  const param = {
+    pageIndex: 1,
+    pageSize: 9999,
+    searchParams:{
+      deptId:data.queryParams.searchParams.deptId
+    }
+  }
+  let res = await contractBasicApi().getBasicList(param)
+  if (res.data.code === '200') {
+    data.contractorList = res.data.data
+  } else {
+    ElMessage({
+      type: 'warning',
+      message: res.data.msg
+    });
+  }
+};
 const openDialog = (type, value) => {
-  dialogRef.value.openDialog(type, value, [],data.role);
+  dialogRef.value.openDialog(type, value, data.contractorList,data.role);
 }
 
 const handleDelete = (val) => {

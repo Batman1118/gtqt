@@ -18,8 +18,8 @@
 
       <el-form  style="display: flex;align-items: center;flex-wrap: wrap;justify-content: space-between" >
         <el-form-item style="display:flex;margin-top: 20px">
-          <el-select v-model="data.queryParams.searchParams.contractId"  placeholder="请选择承包商" style="width:150px;margin-right: 5px" :disabled="data.role == '承包商负责人'">
-            <el-option v-for="(item, index) in data.contractorList"  :key="index" :label="item.depName" :value="item.depId" />
+          <el-select v-model="data.queryParams.searchParams.contractId"  placeholder="请选择承包商" style="width:150px;margin-right: 5px" >
+            <el-option v-for="(item, index) in data.contractorList"  :key="index" :label="item.contractName" :value="item.id" />
           </el-select>
           <el-input v-model.trim="data.queryParams.searchParams.name" style="width: 150px;margin-right: 10px" placeholder="请输入姓名"></el-input>
           <el-button
@@ -135,6 +135,7 @@ import uploadDialog from './components/upload.vue'
 import editDialog from '/@/views/contractorManagement/personEntryAndExit/applyAndApproval/components/editDialog.vue'
 import {teamManageApi} from "/@/api/systemManage/personShiftManage/teamManage";
 import {personEntryAndExitApi} from "/@/api/contractorManagement/personEntryAndExit";
+import {contractBasicApi} from "/@/api/contractorManagement/contractInfo/basic";
 const { proxy } = getCurrentInstance();
 const loading = ref(false);
 const dialogRef = ref();
@@ -148,7 +149,8 @@ const data = reactive({
     searchParams: {
       name: '',
       contractId: null,
-      status: 1
+      status: 1,
+      deptId: null
     }
   },
   total: 0,
@@ -190,7 +192,7 @@ onMounted(async ()=>{
     data.role = 'admin'
   }else if(roles.value == '承包商负责人'){
     data.role = '承包商负责人'
-    data.queryParams.searchParams.contractId = Number(Cookies.get('depId'))
+    data.queryParams.searchParams.deptId = Number(Cookies.get('depId'))
   }
   await getList()
   await getAllDepartment()
@@ -223,9 +225,16 @@ const getList = async () => {
 
 // 获取部门列表
 const getAllDepartment = async () => {
-  let res = await teamManageApi().getAllDepartment();
+  const param = {
+    pageIndex: 1,
+    pageSize: 9999,
+    searchParams:{
+      deptId:data.queryParams.searchParams.deptId
+    }
+  }
+  let res = await contractBasicApi().getBasicList(param)
   if (res.data.code === '200') {
-    data.contractorList = JSON.parse(JSON.stringify(res.data.data[1].children))
+    data.contractorList = res.data.data
   } else {
     ElMessage({
       type: 'warning',
@@ -274,11 +283,12 @@ const reset = () => {
     searchParams: {
       name: '',
       contractId: null,
-      status: 1
+      status: 1,
+      deptId: null
     }
   }
   if(data.role == '承包商负责人'){
-    data.queryParams.searchParams.contractId =  Number(Cookies.get('depId'))
+    data.queryParams.searchParams.deptId =  Number(Cookies.get('depId'))
   }
   getList()
 }

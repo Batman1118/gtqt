@@ -10,8 +10,8 @@
     >
       <el-form :model="state.form" size="default" ref="busRef" :rules="state.formRules" label-width="150px" >
         <el-form-item label="所属承包商:" prop="contractId">
-          <el-select v-model="state.form.contractId"  placeholder="请选择承包商" :disabled="state.role == '承包商负责人' || state.title == '查看'">
-            <el-option v-for="(item, index) in state.contractorList"  :key="index" :label="item.depName" :value="item.depId" />
+          <el-select v-model="state.form.contractId"  placeholder="请选择承包商" :disabled="state.role == '承包商负责人' || state.title == '查看'" @change="handleContract">
+            <el-option v-for="(item, index) in state.contractorList"  :key="index" :label="item.contractName" :value="item.id" />
           </el-select>
         </el-form-item>
         <el-row :gutter="24"  style="margin-bottom: 15px">
@@ -172,7 +172,7 @@
             <el-form-item label="资质证书：" prop="certificationFiles">
               <el-upload
                   :disabled="state.title =='查看'"
-                  accept=".pdf,.doc,.docx"
+                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
                   :action="state.uploadUrl"
                   :headers="state.header"
                   method="post"
@@ -182,7 +182,7 @@
                   :before-upload="picSize"
                   :on-remove="(file, uploadFiles)=>handleRemove(file, uploadFiles,'cert')"
                   :on-preview="handlePreview"
-                  limit="1"
+                  :limit="1"
                   style="width: 200px"
               >
                 <el-button type="primary">点击上传</el-button>
@@ -259,6 +259,7 @@ const state = reactive({
   form: {
     id: null,
     contractId: null,
+    deptId: null,
     name: "",
     idcard: "",
     userTypeId: "",
@@ -327,11 +328,10 @@ const openDialog = async (type, value,contractorList,role,status) => {
         state.form[key] = value[key]
       }
     })
-
     const tools = state.form.tools?.split('-')
     state.form.toolName = tools ?tools[0]:''
     state.form.toolNum = tools ?tools[1]:''
-    if (state.form.photoFiles !== '' && state.form.photoName != '') {
+    if (state.form.photoFiles && state.form.photoName) {
       state.fileListImg = state.form.photoFiles?.split(',').map((i, index) => {
         return {
           url: i,
@@ -340,7 +340,7 @@ const openDialog = async (type, value,contractorList,role,status) => {
       })
     }
 
-    if (state.form.pactFiles !== '' && state.form.pactName != '') {
+    if (state.form.pactFiles && state.form.pactName) {
       state.fileListPactFiles = state.form.pactFiles?.split(',').map((i, index) => {
         return {
           url: i,
@@ -348,7 +348,7 @@ const openDialog = async (type, value,contractorList,role,status) => {
         }
       })
     }
-    if (state.form.insuranceFiles !== '' && state.form.insuranceName != '') {
+    if (state.form.insuranceFiles  && state.form.insuranceName) {
       state.fileListInsuranceFiles = state.form.insuranceFiles?.split(',').map((i, index) => {
         return {
           url: i,
@@ -356,7 +356,7 @@ const openDialog = async (type, value,contractorList,role,status) => {
         }
       })
     }
-    if (state.form.physicalFiles !== '' && state.form.physicalName != '') {
+    if (state.form.physicalFiles  && state.form.physicalName) {
       state.fileListPhysicalFiles = state.form.physicalFiles?.split(',').map((i, index) => {
         return {
           url: i,
@@ -364,7 +364,7 @@ const openDialog = async (type, value,contractorList,role,status) => {
         }
       })
     }
-    if (state.form.certificationFiles !== '' && state.form.certificationName != '') {
+    if (state.form.certificationFiles && state.form.certificationName) {
       state.fileListCertFiles = state.form.certificationFiles?.split(',').map((i, index) => {
         return {
           url: i,
@@ -374,7 +374,7 @@ const openDialog = async (type, value,contractorList,role,status) => {
     }
   }
   if(state.role == '承包商负责人'){
-    state.form.contractId = Number(Cookies.get('depId'))
+    state.form.deptId = Number(Cookies.get('depId'))
   }
   dialogVisible.value = true
 }
@@ -437,6 +437,7 @@ const reset = () => {
   state.form = {
     id: null,
     contractId: null,
+    deptId: null,
     name: "",
     idcard: "",
     userTypeId: "",
@@ -530,6 +531,13 @@ const handlePreview = (file) => {
   //
   // }
 
+}
+const handleContract = (val) => {
+  state.contractorList.forEach(item => {
+    if(item.id == val){
+      state.form.deptId = item.deptId
+    }
+  })
 }
 defineExpose({
   openDialog
