@@ -31,7 +31,7 @@
               size="default"
           >查询</el-button>
         </el-form-item>
-        <div style="width: 350px;line-height: 30px;background-color: #FFDF25;border-radius: 10px;text-align: center" v-if="data.role=='承包商负责人'">
+        <div style="width: 350px;line-height: 30px;background-color: #FFDF25;border-radius: 10px;text-align: center" v-show="data.role=='承包商负责人' && data.isShow">
           <div style="font-size: 12px;color: red;display: flex;align-items: center;justify-content: center">资质临期提醒：您的资质距到期已不足30天，请及时更新。</div>
         </div>
       </el-form>
@@ -44,9 +44,9 @@
       <el-table-column label="类型" prop="typeName" align="center"/>
       <el-table-column label="主要负责人" prop="chargeUser" align="center"/>
       <el-table-column label="联系方式" prop="phone" align="center"/>
-      <el-table-column label="资质有效期" prop="name" align="center" width="130">
+      <el-table-column label="资质有效期" prop="name" align="center" width="190">
         <template #default="scope">
-          {{scope.row.validityStartTime.substring(0,10)}} 至 {{scope.row.validityEndTime.substring(0,10)}}
+          {{scope.row.validityStartTime}} 至 {{scope.row.validityEndTime}}
         </template>
       </el-table-column>
       <el-table-column label="临期提醒" prop="days" align="center">
@@ -175,7 +175,8 @@ const data = reactive({
   outFormRules: {
     lockoutTime: [{ required: true, message: '请选择停工时间', trigger: 'blur' }],
     typeId: [{ required: true, message: '请选择停工类型', trigger: 'blur' }],
-  }
+  },
+  isShow:false
 });
 
 const { queryParams, total, dataList } = toRefs(data);
@@ -204,6 +205,7 @@ const getList = async () => {
   if(res.data.code == 200){
     data.dataList = res.data.data
     data.total = res.data.total
+    data.isShow = data.dataList.some(i => i.days<=30)
   }else{
     ElMessage.warning(res.data.msg)
   }

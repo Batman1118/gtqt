@@ -10,7 +10,7 @@
     >
       <el-form :model="state.form" size="default" ref="busRef" :rules="state.formRules" label-width="150px" >
         <el-form-item label="所属承包商:" prop="contractId">
-          <el-select v-model="state.form.contractId"  placeholder="请选择承包商" :disabled="state.role == '承包商负责人' || state.title == '查看'" @change="handleContract">
+          <el-select v-model="state.form.contractId"  placeholder="请选择承包商" :disabled="state.title == '查看'" @change="handleContract">
             <el-option v-for="(item, index) in state.contractorList"  :key="index" :label="item.contractName" :value="item.id" />
           </el-select>
         </el-form-item>
