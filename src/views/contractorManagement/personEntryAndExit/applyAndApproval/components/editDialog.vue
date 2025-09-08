@@ -194,7 +194,7 @@
           </el-col>
           <el-col :span="12" >
             <el-form-item label="资质证书名称:" prop="certificationName">
-              <el-input v-model.trim="state.form.certificationName" :disabled="state.title =='查看'" placeholder="资质证书名称"></el-input>
+              <el-input v-model.trim="state.form.certificationName" :disabled="state.title =='查看'" placeholder=""></el-input>
             </el-form-item>
           </el-col>
         </el-row>
@@ -204,7 +204,7 @@
               v-model="state.form.certificationTime"
               value-format="YYYY-MM-DD HH:mm:ss"
               type="datetime"
-              placeholder="开始时间"
+              placeholder=""
               style="width: 200px" />
         </el-form-item>
       </el-form>

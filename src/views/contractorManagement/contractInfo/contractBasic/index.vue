@@ -65,7 +65,7 @@
           <el-button link type="primary" @click="openDialog('view',scope.row)">查看</el-button>
           <el-button link type="danger" v-if="scope.row.status == 0" @click="checkPer(scope.row)">下发停工</el-button>
           <el-button link type="primary" @click="openDialog('edit',scope.row)">编辑</el-button>
-          <el-button link type="danger" @click="handleDelete(scope.row)">删除</el-button>
+          <el-button link type="danger" v-if="data.role === 'admin'" @click="handleDelete(scope.row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
