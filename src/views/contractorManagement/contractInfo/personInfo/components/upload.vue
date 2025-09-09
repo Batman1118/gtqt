@@ -140,7 +140,7 @@ export default defineComponent({
           ElMessage({
             type: 'success',
             message: res.data.msg,
-            duration: 4000
+            duration: 6000
           })
           state.fileList = []
           state.isShowDialog = false
@@ -149,7 +149,7 @@ export default defineComponent({
           ElMessage({
             type: 'warning',
             message: res.data.msg,
-            duration: 4000
+            duration: 6000
           })
         }
       }

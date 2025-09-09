@@ -300,7 +300,7 @@ const openDialog = async (type, value,contractorList,role,status) => {
     }
   }
   if(state.role == '承包商负责人'){
-    state.form.contractId = Number(Cookies.get('depId'))
+    state.form.deptId = Number(Cookies.get('depId'))
   }
   dialogVisible.value = true
 }

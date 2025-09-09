@@ -20,7 +20,7 @@
         </el-row>
         <el-row :gutter="24" style="margin-bottom: 15px">
           <el-col :span="24">
-            <el-form-item label="工器具类型:" prop="projectName">
+            <el-form-item label="工器具类型:" prop="typeId">
               <el-select v-model="state.form.typeId"  placeholder="工器具类型" style="width: 100%;margin-right: 5px" :disabled="state.title == '查看'">
                 <el-option v-for="(item, index) in state.toolTypeList"  :key="index" :label="item.toolTypeName" :value="item.id" />
               </el-select>
