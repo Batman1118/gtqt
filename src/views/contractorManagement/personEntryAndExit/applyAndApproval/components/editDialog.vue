@@ -51,15 +51,15 @@
             <el-date-picker
                 :disabled="state.title =='查看'"
                 v-model="state.form.startTime"
-                value-format="YYYY-MM-DD HH:mm:ss"
-                type="datetime"
+                value-format="YYYY-MM-DD"
+                type="date"
                 placeholder="开始时间"
                 style="width: 100%" />
             <el-date-picker
                 :disabled="state.title =='查看'"
                 v-model="state.form.endTime"
-                value-format="YYYY-MM-DD HH:mm:ss"
-                type="datetime"
+                value-format="YYYY-MM-DD"
+                type="date"
                 placeholder="结束时间"
                 style="width: 100%;margin-left: 10px"
             />

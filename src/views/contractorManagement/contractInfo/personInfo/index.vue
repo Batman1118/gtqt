@@ -70,7 +70,7 @@
       </el-table-column>
       <el-table-column label="人员类型" prop="userTypeName" align="center"/>
       <el-table-column label="手机号" prop="phone" align="center"/>
-      <el-table-column label="入场许可期限" prop="name" align="center" width="190">
+      <el-table-column label="入场许可期限" prop="name" align="center" >
         <template #default="scope">
           {{scope.row.startTime}} 至 {{scope.row.endTime}}
         </template>

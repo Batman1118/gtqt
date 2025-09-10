@@ -31,7 +31,12 @@
       <el-table-column label="停工下发时间" prop="issueTime" align="center"/>
       <el-table-column label="停工类型" prop="lockoutTypeName" align="center"/>
       <el-table-column label="停工日期" prop="lockoutTime" align="center"/>
-      <el-table-column label="复工日期" prop="resumeTime" align="center"/>
+      <el-table-column label="复工日期" prop="resumeTime" align="center">
+        <template #default="scope">
+          <div v-if="scope.row.status == 2">{{scope.row.updateTime}}</div>
+          <div v-else>{{scope.row.resumeTime ?scope.row.resumeTime: '--' }}</div>
+        </template>
+      </el-table-column>
       <el-table-column label="承包商" prop="contractName" align="center"/>
       <el-table-column label="原因" prop="respon" align="center"/>
       <el-table-column label="状态" prop="status" align="center" >
@@ -170,7 +175,6 @@ const getList = async () => {
     data.dataList = res.data.data.map(item => {
       return {
         ...item,
-        resumeTime: item.resumeTime ? item.resumeTime : '--',
         updateTime: item.updateTime ? item.updateTime.replace('T',' ') : '--'
       }
     })
