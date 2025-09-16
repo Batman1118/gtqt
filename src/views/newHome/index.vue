@@ -154,16 +154,16 @@
                     </div>
                     <img class="bgImg" src="../../assets/newMenu/card-10.png" />
                 </div>
-              <div class="grid-content cont-bg-2" v-throttle @click="render('13')">
-                <div class="toplayer">
-                  <img class="iconImg" src="../../assets/newMenu/icon20.png" />
-                  <div>
-                    <div class="itemTit">承包商管理系统</div>
-                    <div class="enTit">Contractor Management System</div>
-                  </div>
-                </div>
-                <img class="bgImg" src="../../assets/newMenu/card-20.png" />
-              </div>
+<!--              <div class="grid-content cont-bg-2" v-throttle @click="render('13')">-->
+<!--                <div class="toplayer">-->
+<!--                  <img class="iconImg" src="../../assets/newMenu/icon20.png" />-->
+<!--                  <div>-->
+<!--                    <div class="itemTit">承包商管理系统</div>-->
+<!--                    <div class="enTit">Contractor Management System</div>-->
+<!--                  </div>-->
+<!--                </div>-->
+<!--                <img class="bgImg" src="../../assets/newMenu/card-20.png" />-->
+<!--              </div>-->
                 <div class="grid-content cont-bg-2" v-throttle @click="render('8')">
                     <div class="toplayer">
                         <img class="iconImg" src="../../assets/newMenu/icon10.png" />
