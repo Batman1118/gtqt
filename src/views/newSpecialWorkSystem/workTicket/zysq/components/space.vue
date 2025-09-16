@@ -55,9 +55,10 @@
             <!--            <el-cascader style="width: 100%" v-model="form.headUids" :options="lists.workerList" :props="casProps" @change="getStartEndIds" filterable :show-all-levels="false"/>-->
           </el-form-item>
         </el-col>
+      </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="作业交底人" prop="discloseUid">
+            <el-form-item label="安全交底人" prop="discloseUid">
               <el-select v-model="form.discloseUid" filterable clearable>
                 <el-option
                     v-for="item in lists.workerList"
@@ -69,7 +70,6 @@
             </el-form-item>
           </el-col>
         </el-row>
-      </el-row>
         <el-row>
           <el-col :span="12">
             <el-form-item label="作业地点" prop="workLocation">
@@ -360,6 +360,7 @@ import {userApi} from "/@/api/systemManage/user";
           expStartTime: '',
           expEndTime: '',
           discloseUid: null,
+          discloseName: '',
           operatorUids: [],
           headUids: [],
           analystUids: [],
@@ -701,6 +702,7 @@ import {userApi} from "/@/api/systemManage/user";
             data.startOrEndUids = transform2Arr(data.startOrEndUids)
             data.acceptUids = transform2Arr(data.acceptUids)
             data.lastApprover = transform2Obj(data.lastApprover)
+            data.discloseName = props.lists.workerList.find(i=>i.uid == data.discloseUid)?.username
             const res = await workApplyApi().submitSpaceApply(data)
             if (res.data.code === '200') {
               ElMessage({

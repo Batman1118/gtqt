@@ -177,7 +177,7 @@
         <div class="d-tit">作业负责人</div><div class="d-cont">{{details.headList.map(i=>{return i.userName + '(' + i.phone+ ')' }).join('、')}}</div>
       </div>
       <div class="d-row">
-        <div class="d-tit">作业交底人</div><div class="d-cont">{{ lists.workerList.find(i=>i.uid == details.discloseUid)?.username}}</div>
+        <div class="d-tit">安全交底人</div><div class="d-cont">{{ lists.workerList.find(i=>i.uid == details.discloseUid)?.username}}</div>
       </div>
       <div class="d-row" v-if="type == 1 || type == 2 || type == 7">
         <div class="d-tit">作业分析人</div><div class="d-cont">{{details.analystList.map(i=>{return i.userName + '(' + i.phone+ ')' }).join('、')}}</div>

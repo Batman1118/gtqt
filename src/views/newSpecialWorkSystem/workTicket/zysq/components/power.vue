@@ -91,7 +91,7 @@
           </el-form-item>
         </el-col>
           <el-col :span="12">
-            <el-form-item label="作业交底人" prop="discloseUid">
+            <el-form-item label="安全交底人" prop="discloseUid">
               <el-select v-model="form.discloseUid" filterable clearable>
                 <el-option
                     v-for="item in lists.workerList"
@@ -422,6 +422,7 @@
           headUids: [],
           analystUids: [],
           discloseUid: null,
+          discloseName: '',
           guardianUids: [],
           workDepIds: [],
           workContent: '',
@@ -781,6 +782,7 @@
             data.startOrEndUids = transform2Arr(data.startOrEndUids)
             data.acceptUids = transform2Arr(data.acceptUids)
             data.lastApprover = transform2Obj(data.lastApprover)
+            data.discloseName = props.lists.workerList.find(i=>i.uid == data.discloseUid)?.username
             const res = await workApplyApi().submitPowerApply(data)
             if (res.data.code === '200') {
               ElMessage({

@@ -79,7 +79,7 @@
       </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="作业交底人" prop="discloseUid">
+            <el-form-item label="安全交底人" prop="discloseUid">
               <el-select v-model="form.discloseUid" filterable clearable>
                 <el-option
                     v-for="item in lists.workerList"
@@ -426,6 +426,7 @@
           workContent: '',
           workLocation: '',
           discloseUid: null,
+          discloseName: '',
           riskIdentification: [],
           involveOtherWork: [],
           safetyMeasureUids: [],
@@ -668,6 +669,7 @@
           headUids: [],
           analystUids: [],
           discloseUid: null,
+          discloseName: '',
           guardianUids: [],
           workDepIds: [],
           workContent: '',
@@ -844,6 +846,7 @@
             data.startOrEndUids = transform2Arr(data.startOrEndUids)
             data.acceptUids = transform2Arr(data.acceptUids)
             data.lastApprover = transform2EObj(data.lastApprover)
+            data.discloseName = props.lists.workerList.find(i=>i.uid == data.discloseUid)?.username
             if(state.title == '修改'){
               const res = await workApplyApi().modFireApply(data)
               if (res.data.code === '200') {

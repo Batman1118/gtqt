@@ -52,6 +52,18 @@
               />
             </el-form-item>
           </el-col>
+          <el-col :span="12">
+            <el-form-item label="吊装指挥" prop="workDetail.commanderUid">
+              <el-select v-model="form.workDetail.commanderUid" filterable clearable @change="getCommand">
+                <el-option
+                    v-for="item in lists.workerList"
+                    :key="item.uid"
+                    :label="item.username"
+                    :value="item.uid"
+                />
+              </el-select>
+            </el-form-item>
+          </el-col>
         </el-row>
       <el-row>
         <el-col :span="12">
@@ -80,7 +92,7 @@
       </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="作业交底人" prop="discloseUid">
+            <el-form-item label="安全交底人" prop="discloseUid">
               <el-select v-model="form.discloseUid" filterable clearable>
                 <el-option
                     v-for="item in lists.workerList"
@@ -414,6 +426,7 @@
           expStartTime: '',
           expEndTime: '',
           discloseUid: null,
+          discloseName: '',
           operatorUids: [],
           headUids: [],
           analystUids: [],
@@ -431,6 +444,7 @@
           cameraIds: [],
           workDetail: {
             hoistingToolName: '',
+            commanderUid: null,
             weightMass: '',
             solicitorUids: []
           },
@@ -493,6 +507,7 @@
         lastApprover: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         startOrEndUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
 				"workDetail.hoistingToolName": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+        "workDetail.commanderUid": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         "workDetail.weightMass": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         "workDetail.solicitorUids": [{ required: true, message: '该内容不能为空', trigger: 'blur' }]
 			});
@@ -567,7 +582,6 @@
         state.form.analystUids = row.analystList.map(i=>i.userId)
         state.form.guardianUids = row.guardianList.map(i=>i.userId)
         state.form.involveOtherWork = row.otherWorkIds?.filter(i=>i!==state.filterId)
-        console.log(state.form.involveOtherWork,row.otherWorkList.map(i=>i.otherWorkApplyId),999)
         state.form.cameraIds = row.workApprovalDeviceList.map(i=>i.deviceId)
         state.form.safetyMeasureUids = row.safetyMeasureList.map(i=>i.userId)
         state.form.riskIdentification = row.riskIdentification.split(',')
@@ -613,6 +627,7 @@
           headUids: [],
           analystUids: [],
           discloseUid: null,
+          discloseName: '',
           guardianUids: [],
           workDepIds: [],
           workContent: '',
@@ -627,6 +642,7 @@
           cameraIds: [],
           workDetail: {
             hoistingToolName: '',
+            commanderUid: null,
             weightMass: '',
             solicitorUids: []
           },
@@ -704,6 +720,10 @@
         // state.form.approvalDepBasicList[0].approvalUids = [...new Set(state.form.headUids.map((i)=>i[0]))]
         state.form.startOrEndUids = state.form.headUids
         state.form.approvalDepBasicList[0].approvalUids = state.form.headUids
+      }
+
+      const getCommand =()=>{
+        state.form.approvalDepBasicList[0].approvalUids = [state.form.workDetail.commanderUid]
       }
 
       const getSafetyIds = ()=>{
@@ -792,6 +812,7 @@
             data.startOrEndUids = transform2Arr(data.startOrEndUids)
             data.acceptUids = transform2Arr(data.acceptUids)
             data.lastApprover = transform2Obj(data.lastApprover)
+            data.discloseName = props.lists.workerList.find(i=>i.uid == data.discloseUid)?.username
             if(state.title == '修改'){
               const res = await workApplyApi().modHoistApply(data)
               if (res.data.code === '200') {
@@ -859,6 +880,7 @@
         getBasicData,
         getWorkerList,
         getStartEndIds,
+        getCommand,
         getSafetyIds,
         isFirstRow,
         submitForm,

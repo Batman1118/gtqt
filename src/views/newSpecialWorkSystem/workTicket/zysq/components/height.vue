@@ -69,7 +69,7 @@
       </el-row>
         <el-row>
           <el-col :span="12">
-            <el-form-item label="作业交底人" prop="discloseUid">
+            <el-form-item label="安全交底人" prop="discloseUid">
               <el-select v-model="form.discloseUid" filterable clearable>
                 <el-option
                     v-for="item in lists.workerList"
@@ -347,6 +347,7 @@
           workDepIds: [],
           workContent: '',
           discloseUid: null,
+          discloseName: '',
           workLocation: '',
           riskIdentification: [],
           involveOtherWork: [],
@@ -695,6 +696,7 @@
             data.startOrEndUids = transform2Arr(data.startOrEndUids)
             data.acceptUids = transform2Arr(data.acceptUids)
             data.lastApprover = transform2Obj(data.lastApprover)
+            data.discloseName = props.lists.workerList.find(i=>i.uid == data.discloseUid)?.username
             const res = await workApplyApi().submitHeightApply(data)
             if (res.data.code === '200') {
               ElMessage({
