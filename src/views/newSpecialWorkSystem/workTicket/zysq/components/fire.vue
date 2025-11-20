@@ -1,6 +1,6 @@
 <template>
 	<div class="home-container">
-		<el-form :model="form" label-width="180px" :rules="applyRules" ref="ruleFormRef">
+		<el-form :model="form" label-width="190px" :rules="applyRules" ref="ruleFormRef">
 			<div class="homeCard">
       <el-row>
         <el-col :span="12">
@@ -117,6 +117,16 @@
           </el-form-item>
         </el-col>
 			</el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="作业单位统一社会信用代码" prop="applyDepCode">
+            <el-input
+                v-model="form.applyDepCode"
+                placeholder="请输入作业单位统一社会信用代码"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="分析人" prop="analystUids">
@@ -360,7 +370,7 @@
 </template>
 
 <script lang="ts">
-import {toRefs, reactive, defineComponent, ref, defineAsyncComponent, onMounted, onUpdated, nextTick} from 'vue';
+import {toRefs, reactive, defineComponent, ref, defineAsyncComponent, onMounted, onUpdated, nextTick, computed} from 'vue';
 	import { storeToRefs } from 'pinia';
 	import { initBackEndControlRoutes } from '/@/router/backEnd';
 	import {useUserInfo} from "/@/stores/userInfo";
@@ -403,6 +413,7 @@ import {toRefs, reactive, defineComponent, ref, defineAsyncComponent, onMounted,
           workLevel: null,
           depIdList: [],
           applyDepId: null,
+          applyDepCode:'',
           seDepId: null,
           expStartTime: '',
           expEndTime: '',
@@ -602,6 +613,7 @@ import {toRefs, reactive, defineComponent, ref, defineAsyncComponent, onMounted,
 			});
 			const ruleFormRef = ref<FormInstance>()
 			const applyRules = reactive<FormRules>({
+        applyDepCode: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         depIdList: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         workLevel: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         workContent: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
@@ -637,6 +649,7 @@ import {toRefs, reactive, defineComponent, ref, defineAsyncComponent, onMounted,
       })
 
       const getWorkerList = ()=>{
+
         let idList:Array<any> = []
         for(let i of state.form.workDepIds){
           idList = idList.concat(getListFromDep(getIdListsFormDepId(props.lists.departList,i)))
@@ -648,6 +661,17 @@ import {toRefs, reactive, defineComponent, ref, defineAsyncComponent, onMounted,
         }else{
           state.zyList = props.lists.spList.opList
         }
+
+      }
+      function hasValidNode(nodes,idArray) {
+        return nodes.some(node => {
+          const isMatch = (idArray.includes(node.depId) && node.parentDepId==89) || (idArray.includes(node.depId) && node.depId==89)
+          if (isMatch) return true;
+          if (node.children && Array.isArray(node.children)) {
+            return hasValidNode(node.children,idArray);
+          }
+          return false;
+        });
       }
 
       const getListFromDep = (dep) =>{

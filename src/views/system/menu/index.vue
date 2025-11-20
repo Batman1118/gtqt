@@ -96,7 +96,7 @@ export default defineComponent({
                 { id: '3', name: '智能安全特殊作业系统', key: 2 },
                 { id: '4', name: '智能安全巡检系统', key: 3 },
                 { id: '5', name: '智能安全风险综合预警预报平台', key: 4 },
-                { id: '13', name: '承包商管理系统', key: 12 },
+                // { id: '13', name: '承包商管理系统', key: 12 },
                 { id: '6', name: '应急管理系统', key: 5 },
                 { id: '12', name: '监管数据融合互通系统', key: 11 },
                 { id: '7', name: '安全目标责任管理系统', key: 6 },

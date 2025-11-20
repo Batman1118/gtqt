@@ -1,6 +1,6 @@
 <template>
 	<div class="home-container">
-		<el-form :model="form" label-width="180px" :rules="applyRules" ref="ruleFormRef">
+		<el-form :model="form" label-width="190px" :rules="applyRules" ref="ruleFormRef">
 			<div class="homeCard">
       <el-row>
         <el-col :span="12">
@@ -102,6 +102,16 @@
           </el-form-item>
         </el-col>
 			</el-row>
+      <el-row>
+        <el-col :span="12">
+          <el-form-item label="作业单位统一社会信用代码" prop="applyDepCode">
+            <el-input
+                v-model="form.applyDepCode"
+                placeholder="请输入作业单位统一社会信用代码"
+            />
+          </el-form-item>
+        </el-col>
+      </el-row>
       <el-row>
         <el-col :span="12">
           <el-form-item label="分析人" prop="analystUids">
@@ -359,6 +369,7 @@ import {userApi} from "/@/api/systemManage/user";
           seDepId: null,
           expStartTime: '',
           expEndTime: '',
+          applyDepCode:'',
           discloseUid: null,
           discloseName: '',
           operatorUids: [],
@@ -493,6 +504,7 @@ import {userApi} from "/@/api/systemManage/user";
 			});
 			const ruleFormRef = ref<FormInstance>()
 			const applyRules = reactive<FormRules>({
+        applyDepCode: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         depIdList: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         workLevel: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         workContent: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
@@ -536,6 +548,16 @@ import {userApi} from "/@/api/systemManage/user";
         }else{
           state.zyList = props.lists.spList.opList
         }
+      }
+      function hasValidNode(nodes,idArray) {
+        return nodes.some(node => {
+          const isMatch = (idArray.includes(node.depId) && node.parentDepId==89) || (idArray.includes(node.depId) && node.depId==89)
+          if (isMatch) return true;
+          if (node.children && Array.isArray(node.children)) {
+            return hasValidNode(node.children,idArray);
+          }
+          return false;
+        });
       }
 
       const getListFromDep = (dep) =>{
