@@ -104,10 +104,14 @@
         <el-row>
           <el-col :span="12">
             <el-form-item label="作业单位统一社会信用代码" prop="applyDepCode">
-              <el-input
-                  v-model="form.applyDepCode"
-                  placeholder="请输入作业单位统一社会信用代码"
-              />
+              <el-select v-model="form.applyDepCode" filterable allow-create clearable>
+                <el-option
+                    v-for="item in codeList"
+                    :key="item.id"
+                    :label="item.name"
+                    :value="item.id"
+                />
+              </el-select>
             </el-form-item>
           </el-col>
         </el-row>
@@ -317,9 +321,11 @@
 	import { workApplyApi } from '/@/api/specialWorkSystem/workApply';
   import workSelect from "/@/views/newSpecialWorkSystem/workTicket/zysq/components/workSelect.vue";
   import {userApi} from "/@/api/systemManage/user";
+  import codeList from "/@/utils/codeData";
 	interface stateType {
 		form: Object,
 		workLevelList: Array<any>,
+    codeList:Array<any>,
 		equipmentDialog: boolean,
     zyList: []
     props1:{},
@@ -342,6 +348,7 @@
         tabLoading: false,
 				equipmentDialog: false,
         safetyMeasureBasicList: [],
+        codeList:codeList,
         zyList: [],
 				form: {
           workType: 6,
@@ -500,9 +507,20 @@
           emitPath: false
         }
 			});
+      const validateCode = (rule: any, value: string, callback: any) => {
+        if (!value) {
+          return callback();
+        }
+        const reg = /^[A-Za-z0-9]+$/;
+        if (reg.test(value)) {
+          callback();
+        } else {
+          callback(new Error('请输入字母或数字'));
+        }
+      };
 			const ruleFormRef = ref<FormInstance>()
 			const applyRules = reactive<FormRules>({
-        applyDepCode: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+        applyDepCode: [{ required: true, message: '该内容不能为空', trigger: 'blur' },{ validator: validateCode, trigger: 'blur' } ],
         depIdList: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         workLevel: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         workContent: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
