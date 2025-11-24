@@ -105,7 +105,7 @@
       <el-row>
         <el-col :span="12">
           <el-form-item label="作业单位统一社会信用代码" prop="applyDepCode">
-            <el-select v-model="form.applyDepCode" filterable allow-create clearable>
+            <el-select v-model="form.applyDepCode" filterable  clearable>
               <el-option
                   v-for="item in codeList"
                   :key="item.id"
@@ -329,7 +329,7 @@
 </template>
 
 <script lang="ts">
-import {toRefs, reactive, defineComponent, ref, defineAsyncComponent, onMounted, onUnmounted} from 'vue';
+import {toRefs, reactive, defineComponent, ref, defineAsyncComponent, onMounted, onUnmounted, watch} from 'vue';
 	import { storeToRefs } from 'pinia';
 	import { initBackEndControlRoutes } from '/@/router/backEnd';
 	import {useUserInfo} from "/@/stores/userInfo";
@@ -509,6 +509,15 @@ import codeList from "/@/utils/codeData";
           }
         },
 			});
+      watch(
+          () => state.codeList,
+          (newVal) => {
+            if (newVal && newVal.length > 0) {
+              state.form.applyDepCode = newVal[0].id;
+            }
+          },
+          { immediate: true }
+      )
       const validateCode = (rule: any, value: string, callback: any) => {
         if (!value) {
           return callback();
