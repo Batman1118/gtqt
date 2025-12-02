@@ -550,7 +550,15 @@
         lastApprover: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         startOrEndUids: [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         "workDetail.pipingName": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
-        "workDetail.bpCode": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
+        "workDetail.bpCode": [
+            { required: true, message: '该内容不能为空', trigger: 'blur' },
+            {
+              max: 49,
+              message: '该内容不超过50个字符',
+              trigger: 'blur',
+              type: 'string'
+            }
+          ],
         "workDetail.media": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         "workDetail.temperature": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
         "workDetail.pressure": [{ required: true, message: '该内容不能为空', trigger: 'blur' }],
