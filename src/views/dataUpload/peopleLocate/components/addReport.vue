@@ -48,19 +48,19 @@
               <el-input v-model.trim="form.alarmLocation" :autosize="{ minRows: 1 }" type="textarea" placeholder="报警地点所在区域" clearable></el-input>
             </el-form-item>
           </el-col>
-          <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
-            <el-form-item label="">
-              <el-button type="primary" v-throttle @click="showMapLocation" size="default">获取经纬度</el-button>
-            </el-form-item>
-          </el-col>
+<!--          <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">-->
+<!--            <el-form-item label="">-->
+<!--              <el-button type="primary" v-throttle @click="showMapLocation" size="default">获取经纬度</el-button>-->
+<!--            </el-form-item>-->
+<!--          </el-col>-->
           <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
             <el-form-item label="经度">
-              <el-input v-model.trim="form.longitude" placeholder="经度(支持手动输入)" clearable></el-input>
+              <el-input v-model.trim="form.longitude" placeholder="经度" clearable></el-input>
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
             <el-form-item label="纬度">
-              <el-input v-model.trim="form.latitude" placeholder="纬度(支持手动输入)" clearable></el-input>
+              <el-input v-model.trim="form.latitude" placeholder="纬度" clearable></el-input>
             </el-form-item>
           </el-col>
           <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
@@ -102,7 +102,6 @@
         </span>
       </template>
     </el-dialog>
-    <mapLocation ref="mapLocation" @giveLatLng="achieveLatLng"></mapLocation>
   </div>
 </template>
 
@@ -111,7 +110,7 @@ import { reactive, toRefs, onMounted, defineComponent, ref } from 'vue';
 import { ElMessageBox, ElMessage } from 'element-plus';
 import axios from "axios";
 import {judgeReportApi} from "/@/api/dataUpload/saftyBaseInfo/judgeReport";
-import mapLocation from "./mapLocation.vue"
+
 
 // 定义接口来定义对象的类型
 interface DataState {
