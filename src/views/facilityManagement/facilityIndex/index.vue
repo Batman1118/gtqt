@@ -82,7 +82,7 @@
           <el-table :data="wdsbData" style="width: 100%" stripe border :header-cell-style="{ background: '#fafafa' }">
             <el-table-column prop="num" label="设备位号" align="center"/>
             <el-table-column prop="name" label="设备名称" align="center"/>
-            <el-table-column prop="dep" label="所属事业部" align="center"/>
+            <el-table-column prop="dep" label="所属分厂" align="center"/>
             <el-table-column prop="temRange" label="温度敏感范围" align="center"/>
             <el-table-column prop="tem" label="当前气温" align="center"/>
             <el-table-column prop="status" label="状态" align="center" width="180">
@@ -260,31 +260,31 @@ export default defineComponent({
         {
           num: '111',
           name: '设备1',
-          dep: '事业部1',
+          dep: '分厂1',
           count: 58
         },
         {
           num: '222',
           name: '设备2',
-          dep: '事业部2',
+          dep: '分厂2',
           count: 58
         },
         {
           num: '333',
           name: '设备3',
-          dep: '事业部3',
+          dep: '分厂3',
           count: 58
         },
         {
           num: '444',
           name: '设备4',
-          dep: '事业部4',
+          dep: '分厂4',
           count: 58
         },
         {
           num: '555',
           name: '设备5',
-          dep: '事业部5',
+          dep: '分厂5',
           count: 58
         }
       ],
@@ -292,7 +292,7 @@ export default defineComponent({
         {
           num: '111',
           name: '设备1',
-          dep: '事业部1',
+          dep: '分厂1',
           temRange: '>=35摄氏度',
           tem: '38摄氏度',
           status: '2'
@@ -300,7 +300,7 @@ export default defineComponent({
         {
           num: '222',
           name: '设备1',
-          dep: '事业部1',
+          dep: '分厂1',
           temRange: '<=55摄氏度',
           tem: '38摄氏度',
           status: '1'
@@ -308,7 +308,7 @@ export default defineComponent({
         {
           num: '333',
           name: '设备1',
-          dep: '事业部1',
+          dep: '分厂1',
           temRange: '>=55摄氏度',
           tem: '38摄氏度',
           status: '0'

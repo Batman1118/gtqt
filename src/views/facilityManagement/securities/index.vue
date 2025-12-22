@@ -247,7 +247,7 @@ export default defineComponent({
                 {
                     id: '001',
                     type: '安全防护',
-                    depName: '甲醛事业部',
+                    depName: '甲醛分厂',
                     name: '安全帽',
                     consumable: 0,
                     stock: 109
@@ -255,7 +255,7 @@ export default defineComponent({
                 {
                     id: '002',
                     type: '消防',
-                    depName: '甲醛事业部',
+                    depName: '甲醛分厂',
                     name: '干粉灭火器',
                     consumable: 1,
                     stock: 223

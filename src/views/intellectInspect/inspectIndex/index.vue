@@ -288,19 +288,19 @@ export default {
             searchDepId: null,
             depList: [
               {
-                name: '电石事业部',
+                name: '电石分厂',
                 depId: 49
               },
               {
-                name: '电力事业部',
+                name: '电力分厂',
                 id: 50
               },
               {
-                name: '有机化工事业部',
+                name: '有机化工分厂',
                 id: 48
               },
               {
-                name: '甲醇事业部',
+                name: '甲醇分厂',
                 id: 32
               }
             ],
@@ -466,7 +466,7 @@ export default {
               trigger: 'axis'
             },
             legend: {
-              data: ['总趋势', '事业部'],
+              data: ['总趋势', '分厂'],
               height: '15%',
               top: 0,
               bottom: 0,
@@ -531,7 +531,7 @@ export default {
                 }
               },
               {
-                name: '事业部',
+                name: '分厂',
                 type: 'line',
                 stack: 'Total',
                 data: [220, 182, 191, 234, 290, 220, 182, 191, 234, 290, 330, 310],

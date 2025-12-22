@@ -121,7 +121,7 @@
             </div>
           </el-col>
           <el-col :span="4" style="display:flex;align-items: center">
-            <span style="white-space: nowrap">申请事业部：</span>
+            <span style="white-space: nowrap">申请分厂：</span>
             <div class="grid-content topInfo">
               <el-cascader :teleported="false" v-model="searchParams.seDepId" @change="changeDep4()" :options="depList" :props="casProps" :show-all-levels="false" size="small"/>
             </div>

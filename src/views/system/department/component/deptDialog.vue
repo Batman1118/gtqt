@@ -93,7 +93,7 @@ export default defineComponent({
             deptData: [], // 部门数据
             depLevelList: [
                 {id:1,name:'公司'},
-                {id:2,name:'事业部'},
+                {id:2,name:'分厂'},
                 {id:3,name:'车间'},
             ] // 部门数据
         });

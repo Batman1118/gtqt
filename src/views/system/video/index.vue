@@ -7,7 +7,7 @@
                     :props="props"
                     :options="departmentList"
                     :show-all-levels="false"
-                    placeholder="请选择部门(事业部级别)"
+                    placeholder="请选择部门(分厂级别)"
                     clearable
                     size="default"
                 ></el-cascader>

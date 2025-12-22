@@ -13,7 +13,7 @@
                         <el-input v-model="searPara.headUserName" placeholder="负责人"/>
                       </div>
                       <div class="basic-line">
-                        <span>事业部：</span>
+                        <span>分厂：</span>
                         <el-select v-model="searPara.secondDepId">
                           <el-option
                               v-for="item in dep4List"
@@ -61,7 +61,7 @@
                                     {{scope.row.workPermitNo?scope.row.workPermitNo:'—'}}
                                   </template>
                                 </el-table-column>
-                                <el-table-column property="seDepName" label="事业部" align="center"/>
+                                <el-table-column property="seDepName" label="分厂" align="center"/>
                                 <el-table-column property="applyDepName" label="作业所在车间" align="center"/>
                                 <el-table-column property="workContent" label="作业内容" align="center"/>
                                 <el-table-column property="workTypeDesc" label="作业类型" align="center"/>
@@ -294,10 +294,10 @@ export default defineComponent({
             riskList: []
           },
           dep4List: [
-            {id:49,name:'电石事业部'},
-            {id:50,name:'电力事业部'},
-            {id:48,name:'有机化工事业部'},
-            {id:32,name:'甲醇事业部'}
+            {id:49,name:'电石分厂'},
+            {id:50,name:'电力分厂'},
+            {id:48,name:'有机化工分厂'},
+            {id:32,name:'甲醇分厂'}
           ],
           statusList: [
             {

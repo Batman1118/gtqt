@@ -18,7 +18,7 @@
             <div class="topChart">
               <div class="chart-item">
                 <div class="chart-tit">
-                  <span class="tit">各事业部申报特殊作业情况</span>
+                  <span class="tit">各分厂申报特殊作业情况</span>
                   <div class="filter-part">
                     <el-select v-model="days2" size="large" :teleported="false" @change="changeTime2()">
                       <el-option
@@ -31,7 +31,7 @@
                   </div>
                 </div>
                 <el-table :data="tableData" style="width: 100%" :header-cell-style="{ background: '#fafafa' }">
-                  <el-table-column property="seDepName" label="事业部" align="center"/>
+                  <el-table-column property="seDepName" label="分厂" align="center"/>
                   <el-table-column property="totalCount" label="总数" align="center"/>
                   <el-table-column v-for="workType in workTypes" :key="workType.workType" :label="workType.workTypeDesc" :prop="`list.${workType.workType - 1}.count`"></el-table-column>
                 </el-table>
